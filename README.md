@@ -1,2 +1,45 @@
-# yamrajproject
-bus
+# Aavya Atelier Storefront
+
+A responsive premium Indian occasionwear storefront with product discovery, product detail pages, browser-saved bag and wishlist, a SQLite catalog and order database, cash-on-delivery order capture, and a protected admin dashboard.
+
+The brand, catalogue, prices, and stock seeded on first run are **demo content** for this implementation. Replace them with authorized brand copy, product details, and inventory before operating a real shop. Product photography references Unsplash image URLs; use images you are authorized to publish for production.
+
+## Requirements
+
+- Node.js 22.13 or newer (uses the built-in `node:sqlite` module)
+- No npm dependencies
+
+## Run locally
+
+```powershell
+npm start
+```
+
+Open `http://localhost:3000`. Data persists in `data/store.sqlite`, created on first launch.
+
+## Admin dashboard
+
+Set a private admin password and a persistent session secret before starting the server. Do not commit either value.
+
+```powershell
+$env:ADMIN_PASSWORD = 'use-a-long-private-password'
+$env:SESSION_SECRET = 'use-a-long-random-secret'
+npm start
+```
+
+Visit `http://localhost:3000/admin` and sign in as `admin`. If `ADMIN_PASSWORD` is absent, admin sign-in remains disabled. The app stores a scrypt password hash and uses an HTTP-only, SameSite session cookie. `SESSION_SECRET` should remain stable across restarts to retain sessions.
+
+## Storefront behavior
+
+- Shop, new arrivals, best sellers, collections, search, category, price, and sort views
+- Product detail with image gallery, sizes, quantity and stock-aware add to bag
+- Local-storage bag and wishlist; order total and quantity controls
+- Checkout validates item stock, records a customer and order, decrements inventory, and uses cash on delivery
+- Newsletter email subscriptions are stored in SQLite
+- Contact form validates and stores messages locally, but is not connected to an email service
+- Admin overview, product/category fields, inventory, order status, customers and recorded sales
+- Policy pages disclose the current demo limitations
+
+## Integrations not configured
+
+There is no online payment provider, email delivery, carrier/fulfilment integration, customer account system, external identity provider, or deployed database service configured. Checkout records a cash-on-delivery order in the local SQLite database only; it does not charge a payment method. Contact form acknowledgement does not send an email. For production, configure and test these services, deploy behind HTTPS, set secure environment secrets, and review privacy, tax, shipping and consumer policies for the operating business.
