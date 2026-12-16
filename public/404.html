@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Returning to Aavya Atelier</title></head>
+<body>
+<script>
+  const base = '/yamrajproject';
+  const path = location.pathname.startsWith(base) ? location.pathname.slice(base.length) : location.pathname;
+  const route = `${path || '/'}${location.search}${location.hash}`;
+  location.replace(`${base}/?redirect=${encodeURIComponent(route)}`);
+</script>
+<noscript><a href="/yamrajproject/">Return to Aavya Atelier</a></noscript>
+</body>
+</html>

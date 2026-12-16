@@ -19,7 +19,9 @@ Open `http://localhost:3000`. Data persists in `data/store.sqlite`, created on f
 
 ## Static frontend build
 
-`npm run build` writes the public frontend into `dist/`; `vercel.json` uses that folder for static hosting and rewrites page routes to the app shell. When the API is not connected, the storefront labels itself as a preview and checkout/API actions fail clearly instead of pretending an order succeeded. Set `AAVYA_API_BASE` at build time only when a separately hosted API is available and permits the storefront origin. This static deployment does not host `server.js` or SQLite.
+`npm run build` writes the public frontend into `dist/`. For the GitHub Pages project site, set `PUBLIC_BASE_PATH=/yamrajproject`; the deployment workflow gets this path from GitHub Pages metadata. The build prefixes static assets and app navigation with the repository path. A `404.html` redirect restores client-side routes after a direct visit or refresh.
+
+When the API is not connected, the storefront labels itself as a preview and loads clearly identified sample catalogue data. Bag and wishlist browsing remain available, while checkout and API actions report that store services are offline instead of pretending an order succeeded. GitHub Pages serves static files only: it does not run `server.js` or SQLite. Full ordering, inventory, admin, newsletter and contact handling need the existing Node/SQLite backend hosted separately and configured with an API URL and appropriate cross-origin access.
 
 ## Admin dashboard
 
