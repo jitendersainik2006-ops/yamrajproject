@@ -7,11 +7,12 @@ await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
 await cp(join(root, 'public'), output, { recursive: true });
 const basePath = (process.env.PUBLIC_BASE_PATH || '').replace(/\/$/, '');
+const assetVersion = process.env.PUBLIC_ASSET_VERSION || 'dev';
 const indexPath = join(output, 'index.html');
 let html = await readFile(indexPath, 'utf8');
 for (const asset of ['styles.css', 'runtime-config.js', 'app.js']) {
-  html = html.replaceAll(`"/${asset}"`, `"${basePath}/${asset}"`);
+  html = html.replaceAll(`"/${asset}"`, `"${basePath}/${asset}?v=${assetVersion}"`);
 }
 await writeFile(indexPath, html);
-await writeFile(join(output, 'runtime-config.js'), `window.AAVYA_BASE_PATH=${JSON.stringify(basePath)};\nwindow.AAVYA_API_BASE=${JSON.stringify(process.env.AAVYA_API_BASE || '')};\n`);
+await writeFile(join(output, 'runtime-config.js'), `window.AAVYA_BASE_PATH=${JSON.stringify(basePath)};\nwindow.AAVYA_API_BASE=${JSON.stringify(process.env.AAVYA_API_BASE || '')};\nwindow.AAVYA_ASSET_VERSION=${JSON.stringify(assetVersion)};\n`);
 console.log(`Static frontend built into dist/ (base path: ${basePath || '/'}).`);
