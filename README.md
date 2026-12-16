@@ -17,6 +17,10 @@ npm start
 
 Open `http://localhost:3000`. Data persists in `data/store.sqlite`, created on first launch.
 
+## Static frontend build
+
+`npm run build` writes the public frontend into `dist/`; `vercel.json` uses that folder for static hosting and rewrites page routes to the app shell. When the API is not connected, the storefront labels itself as a preview and checkout/API actions fail clearly instead of pretending an order succeeded. Set `AAVYA_API_BASE` at build time only when a separately hosted API is available and permits the storefront origin. This static deployment does not host `server.js` or SQLite.
+
 ## Admin dashboard
 
 Set a private admin password and a persistent session secret before starting the server. Do not commit either value.
