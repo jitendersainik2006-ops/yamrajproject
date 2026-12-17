@@ -1,11 +1,14 @@
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { demoProducts, categoryGroups } from './public/catalog-data.js';
 
 const root = process.cwd();
 const output = join(root, 'dist');
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
 await cp(join(root, 'public'), output, { recursive: true });
+await writeFile(join(output, 'catalog-preview.json'), JSON.stringify(demoProducts, null, 2));
+await writeFile(join(output, 'category-groups.json'), JSON.stringify(categoryGroups, null, 2));
 const basePath = (process.env.PUBLIC_BASE_PATH || '').replace(/\/$/, '');
 const assetVersion = process.env.PUBLIC_ASSET_VERSION || 'dev';
 const indexPath = join(output, 'index.html');
@@ -16,3 +19,4 @@ for (const asset of ['styles.css', 'runtime-config.js', 'app.js']) {
 await writeFile(indexPath, html);
 await writeFile(join(output, 'runtime-config.js'), `window.AAVYA_BASE_PATH=${JSON.stringify(basePath)};\nwindow.AAVYA_API_BASE=${JSON.stringify(process.env.AAVYA_API_BASE || '')};\nwindow.AAVYA_ASSET_VERSION=${JSON.stringify(assetVersion)};\n`);
 console.log(`Static frontend built into dist/ (base path: ${basePath || '/'}).`);
+

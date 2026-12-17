@@ -642,3 +642,80 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .reveal { transform: none; opacity: 1; }
 }
 
+/* Women's fashion directory and category mega menu */
+.topbar { grid-template-columns: minmax(0,1fr) auto auto; gap: 18px; padding-inline: clamp(20px,4.2vw,68px); }
+.premium-nav { min-width: 0; justify-content: space-between; gap: clamp(8px,1vw,16px); }
+.premium-nav > a, .nav-mega > a { white-space: nowrap; font-size: 7px; letter-spacing: .08em; }
+.nav-mega { position: relative; display: flex; align-items: center; height: 100%; }
+.nav-mega > a span { padding-left: 3px; color: var(--gold); }
+.mega-panel { position: absolute; top: calc(100% - 1px); left: 0; z-index: 30; display: grid; grid-template-columns: repeat(4,minmax(145px,1fr)); gap: 26px; width: min(960px,calc(100vw - 80px)); padding: 31px 34px 25px; border: 1px solid var(--line); background: var(--paper); box-shadow: 0 18px 40px #1e211b20; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .2s ease, transform .2s ease, visibility .2s; }
+.nav-mega:hover .mega-panel, .nav-mega:focus-within .mega-panel { opacity: 1; visibility: visible; transform: translateY(0); }
+.mega-panel section { display: flex; flex-direction: column; gap: 9px; }
+.mega-panel h3, .directory-groups h3 { margin: 0 0 5px; color: var(--forest); font: 500 18px var(--serif); }
+.mega-panel section a, .directory-groups a { padding: 0; border: 0; color: var(--muted); font-size: 10px; letter-spacing: .01em; text-transform: none; }
+.mega-panel section a:hover, .directory-groups a:hover { color: var(--clay); }
+.mega-panel .mega-all { grid-column: 1/-1; padding-top: 15px; border-top: 1px solid var(--line); color: var(--forest); }
+.mega-panel.single { width: 250px; grid-template-columns: 1fr; }
+.mega-panel.single .mega-all { display: none; }
+.category-section { padding-top: 72px; padding-bottom: 80px; background: var(--cream); }
+.category-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 12px; }
+.category-card { position: relative; min-height: 230px; overflow: hidden; background: #c9bdaa; }
+.category-card:after { position:absolute; inset:35% 0 0; content:''; background:linear-gradient(transparent,#171913a8); }
+.category-card img { width:100%; height:100%; min-height:230px; object-fit:cover; transition:transform .7s var(--ease); }
+.category-card:hover img { transform:scale(1.05); }
+.category-card span { position:absolute; z-index:1; inset:auto 15px 15px; display:flex; flex-direction:column; gap:8px; color:#fff; font:24px var(--serif); }
+.category-card b { font:600 8px var(--sans); letter-spacing:.15em; text-transform:uppercase; }
+.arrivals-section { background: var(--paper); }
+.best-section { background: #eee8dd; }
+.demo-label { display:inline-block; margin:15px 0; padding:8px 10px; background:#ede5d6; color:#715c3c; font-size:9px; letter-spacing:.11em; text-transform:uppercase; }
+.rating { margin:16px 0 24px; color:#a77c41; letter-spacing:.12em; }
+.rating span { color:var(--muted); font-size:10px; letter-spacing:0; }
+.swatch-row { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 22px; }
+.swatch { padding:8px 13px; border:1px solid var(--line); background:#fffdf9; font-size:10px; }
+.swatch.selected { border-color:var(--forest); box-shadow:inset 0 0 0 1px var(--forest); }
+.premium-filters { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-items:end; }
+.premium-filters > label { display:flex; flex-direction:column; gap:5px; min-width:0; color:var(--muted); font-size:9px; }
+.premium-filters > label select, .premium-filters > label input { width:100%; min-width:0; }
+.premium-filters > input#search { min-width:0; width:100%; }
+.premium-filters .check-filter { flex-direction:row; align-items:center; min-height:42px; }
+.premium-filters .check-filter input { width:auto; min-height:0; accent-color:var(--forest); }
+.directory-groups { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:28px; }
+.directory-groups > div { display:flex; flex-direction:column; gap:9px; }
+.occasion-band { display:grid; grid-template-columns:1fr 1fr; min-height:430px; background:#363b31; color:#fffaf1; }
+.occasion-band > div { align-self:center; padding:clamp(35px,7vw,100px); }
+.occasion-band h2 { font:400 clamp(43px,5vw,72px)/.95 var(--serif); }
+.occasion-band img { width:100%; height:100%; max-height:560px; object-fit:cover; }
+.btn-light { border-color:#fff4dc; background:transparent; color:#fff4dc; }
+@media(max-width:1050px) {
+  .topbar { gap:10px; padding-inline:20px; }
+  .premium-nav { gap:8px; }
+  .premium-nav > a, .nav-mega > a { font-size:6px; letter-spacing:.03em; }
+  .actions { gap:10px; }
+  .premium-nav > a:nth-child(4), .premium-nav > a:nth-child(5), .premium-nav > a:nth-child(7), .premium-nav > a:nth-child(9) { display:none; }
+  .category-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .directory-groups { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media(max-width:760px) {
+  .topbar { grid-template-columns:40px minmax(0,1fr) auto; }
+  .premium-nav { display:none; }
+  .category-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .category-card,.category-card img { min-height:190px; }
+  .category-card span { font-size:21px; }
+  .directory-groups { grid-template-columns:repeat(2,minmax(0,1fr)); gap:25px 18px; }
+  .occasion-band { grid-template-columns:1fr; }
+  .occasion-band img { max-height:420px; }
+  .premium-filters { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .mobile-drawer { overflow-y:auto; }
+  .mobile-drawer details { border-bottom:1px solid #ffffff33; }
+  .mobile-drawer summary { padding:13px 0; font:27px var(--serif); cursor:pointer; list-style:none; }
+  .mobile-drawer summary:after { content:'+'; float:right; font:18px var(--sans); }
+  .mobile-drawer details[open] summary:after { content:'−'; }
+  .mobile-drawer details div { display:grid; grid-template-columns:1fr 1fr; gap:0 15px; padding-bottom:12px; }
+  .mobile-drawer details a { padding:9px 0; font:13px var(--sans); }
+}
+@media(max-width:400px) {
+  .premium-filters { grid-template-columns:1fr 1fr; }
+  .directory-groups { grid-template-columns:1fr 1fr; }
+  .category-card,.category-card img { min-height:160px; }
+}
+
