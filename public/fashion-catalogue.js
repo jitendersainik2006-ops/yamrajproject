@@ -1,4 +1,5 @@
 // Original, fictional styling concepts. Photography is editorial reference imagery.
+import { qualityTier } from './quality-tier.js';
 const collections = [
   {
     category: 'Designer Suits', count: 100,
@@ -100,7 +101,7 @@ export const fashionProducts = collections.flatMap((group, groupIndex) =>
     const [name, color, detail] = designs[designIndex];
     const subcategory = group.cuts[cutIndex];
     const fabric = group.fabrics[cutIndex];
-    const price = group.base + cutIndex * 130 + designIndex * 170;
+    const price = Math.max(1500, Math.min(30000, group.base + cutIndex * 130 + designIndex * 170));
     const id = 'fashion-' + String(++serial).padStart(4, '0');
     const image = group.category === 'Accessories' ? accessoryPhotos[cutIndex] :
       group.images[(cutIndex + designIndex) % group.images.length];
@@ -124,7 +125,7 @@ export const fashionProducts = collections.flatMap((group, groupIndex) =>
       category: group.category, subcategory, brand: labels[(groupIndex + cutIndex + designIndex) % labels.length],
       description: 'A fictional ' + subcategory.toLowerCase() + ' styling concept in ' +
         fabric.toLowerCase() + ' with ' + detail + '. Editorial imagery is illustrative and does not depict a sellable item.',
-      price, compare_price: index % 3 === 0 ? Math.round(price * 1.25) : 0,
+      price, quality:qualityTier(price), compare_price: index % 3 === 0 ? Math.round(price * 1.25) : 0,
       image, images: [image, alternate],
       sizes: group.category === 'Accessories' ? cutIndex >= 10 ? ['36','37','38','39','40'] : ['One size'] : fitSizes.slice(0, 5 + index % 2),
       colors: [color, 'Ivory', 'Midnight'].filter((value, i, all) => all.indexOf(value) === i),

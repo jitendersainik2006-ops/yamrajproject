@@ -3,9 +3,14 @@ export const categoryGroups = [
   { name: 'Western Wear', items: ['Dresses','Tops','Jeans','Trousers','Skirts','Jumpsuits','Co-ord Sets','Shirts','Blazers'] },
   { name: 'Occasion Wear', items: ['Wedding Wear','Bridal Wear','Party Wear','Festive Wear','Engagement Wear','Reception Wear'] },
   { name: 'Daily Wear', items: ['Casual Wear','Office Wear','Cotton Wear','Nightwear','Loungewear','Everyday Kurtis'] },
-  { name: 'Collections', items: ['New Arrivals','Best Sellers','Trending Now','Premium Collection','Summer Collection','Winter Collection','Under ₹499','Under ₹999'] },
+  { name: 'Collections', items: ['New Arrivals','Best Sellers','Trending Now','Premium Collection','Summer Collection','Winter Collection','Under ₹2,500','Under ₹6,000'] },
   { name: 'Accessories', items: ['Handbags','Clutches','Earrings','Necklaces','Bangles','Bracelets','Watches','Sunglasses','Belts','Hair Accessories'] },
   { name: 'Footwear', items: ['Heels','Flats','Sandals','Sneakers','Juttis'] }
+  ,{ name: 'Regional Indian', items: ['Punjabi Patiala Suits','Phulkari','Punjabi Juttis','Haryanvi Traditional','Rajasthani Poshak','Bandhani','Gota Patti','Ghagra Choli','Gujarati Traditional','Bengali Sarees','South Indian Sarees','Maharashtrian Traditional','Kashmiri Fashion','Regional Indian'] }
+  ,{ name: 'Jewellery', items: ['Earrings','Necklaces','Bangles and Choodiyan','Bracelets','Rings','Anklets','Bridal Jewellery','Silver Jewellery','Gold-Plated Jewellery','Premium Artificial Jewellery'] }
+  ,{ name: 'Beauty', items: ['Skincare','Makeup','Haircare','Perfumes','Beauty Accessories'] }
+  ,{ name: 'Kitchen and Dining', items: ['Cookware','Kitchen Appliances','Dinner Sets','Tea Sets','Storage','Organizers','Kitchen Tools','Bakeware'] }
+  ,{ name: 'Home and Lifestyle', items: ['Home Decor','Bedsheets','Curtains','Home Accessories','Premium Lifestyle'] }
 ];
 
 // Unsplash images are editorial/demo styling references, not photographs of the seeded products.
@@ -16,7 +21,7 @@ export const demoImageIds = [
 ];
 
 const specs = [
-  ['Sarees','Aarohi Handwoven Banarasi Silk Saree',4299,'Silk','Wedding'],['Kurtis','Ira Mul Cotton Embroidered Kurti',1599,'Cotton','Everyday'],['Anarkali','Meher Rose Anarkali Suit Set',3899,'Georgette','Festive'],['Salwar Suits','Noor Chikankari Salwar Suit',2799,'Cotton','Festive'],['Sharara','Zoya Mustard Sharara Set',2799,'Georgette','Celebration'],['Gharara','Noorani Mirrorwork Gharara Set',3499,'Chiffon','Wedding'],['Lehengas','Aanya Crimson Raw Silk Lehenga',4999,'Raw silk','Wedding'],['Chaniya Choli','Navratri Bandhani Chaniya Choli',3799,'Cotton silk','Festive'],['Dupattas','Gulabi Hand-Embroidered Dupatta',899,'Chiffon','Celebration'],
+  ['Sarees','Aarohi Handwoven Banarasi Silk Saree',4299,'Silk','Wedding'],['Kurtis','Ira Mul Cotton Embroidered Kurti',1599,'Cotton','Everyday'],['Anarkali','Meher Rose Anarkali Suit Set',3899,'Georgette','Festive'],['Salwar Suits','Noor Chikankari Salwar Suit',2799,'Cotton','Festive'],['Sharara','Zoya Mustard Sharara Set',2799,'Georgette','Celebration'],['Gharara','Noorani Mirrorwork Gharara Set',3499,'Chiffon','Wedding'],['Lehengas','Aanya Crimson Raw Silk Lehenga',4999,'Raw silk','Wedding'],['Chaniya Choli','Navratri Bandhani Chaniya Choli',3799,'Cotton silk','Festive'],['Dupattas','Gulabi Hand-Embroidered Dupatta',1599,'Chiffon','Celebration'],
   ['Dresses','Sienna Sculpted Midi Dress',2299,'Linen blend','Party'],['Tops','Mira Pleated Satin Top',1199,'Satin','Everyday'],['Jeans','Indigo Straight-Leg Denim',1899,'Denim','Everyday'],['Trousers','Aster Tailored Wide-Leg Trousers',1799,'Linen blend','Office'],['Skirts','Elara Soft Pleat Midi Skirt',1699,'Viscose','Everyday'],['Jumpsuits','Cleo Belted Evening Jumpsuit',2799,'Crepe','Party'],['Co-ord Sets','Soleil Relaxed Co-ord Set',2499,'Cotton','Everyday'],['Shirts','Thea Relaxed Cotton Shirt',1399,'Cotton','Office'],['Blazers','Amara Soft-Shoulder Blazer',3299,'Twill','Office'],
   ['Wedding Wear','Saanvi Zari Wedding Ensemble',6999,'Silk blend','Wedding'],['Bridal Wear','Ruhani Bridal Lehenga Edit',12999,'Silk blend','Bridal'],['Party Wear','Noir Beaded Party Dress',3299,'Crepe','Party'],['Festive Wear','Diya Gold Thread Festive Set',4299,'Chanderi','Festive'],['Engagement Wear','Aurelia Rose Engagement Saree',5999,'Organza','Engagement'],['Reception Wear','Maharani Evening Lehenga Set',8999,'Velvet','Reception'],
   ['Casual Wear','Mira Easy Day Dress',1499,'Cotton','Everyday'],['Office Wear','Nila Linen Office Co-ord',2399,'Linen','Office'],['Cotton Wear','Suhana Airy Cotton Kurta',1299,'Cotton','Everyday'],['Nightwear','Mysa Printed Cotton Night Set',1199,'Cotton','Lounge'],['Loungewear','Sunday Soft Knit Lounge Set',1699,'Modal','Lounge'],['Everyday Kurtis','Tara Everyday Block-Print Kurti',999,'Cotton','Everyday'],
@@ -30,7 +35,7 @@ export const demoProducts = specs.map(([category,name,price,fabric,occasion],ind
   id: `demo-${String(index+1).padStart(2,'0')}`,
   name,
   category,
-  price,
+  price: Math.max(1500, Math.min(30000, price)),
   compare_price: index % 4 === 0 ? 0 : Math.round(price * (1.25 + (index % 3) * .1)),
   description: `Demo catalogue styling reference in ${fabric.toLowerCase()}, curated for ${occasion.toLowerCase()} moments. This image and listing are illustrative and do not represent sellable inventory.`,
   image: demoImageIds[index % demoImageIds.length],

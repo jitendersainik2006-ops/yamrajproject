@@ -3,6 +3,6 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "scripts": {"start": "node server.js", "dev": "node --watch server.js", "check": "node --check server.js && node --check public/app.js && node --check public/fashion-ui.js && node --check public/trending-slider.js && node scripts/check-fashion.mjs && node --check build.mjs", "build": "node build.mjs"},
+  "scripts": {"start": "node server.js", "dev": "node --watch server.js", "check": "node --check server.js && node --check public/app.js && node --check public/fashion-ui.js && node --check public/fashion-videos.js && node --check public/lifestyle-catalogue.js && node --check public/quality-tier.js && node --check public/stock-match.js && node --check public/customization-ui.js && node --check public/customization-admin.js && node scripts/check-fashion.mjs && node scripts/check-backend.mjs && node --check build.mjs", "test": "node scripts/check-fashion.mjs && node scripts/check-backend.mjs", "build": "node build.mjs"},
   "engines": {"node": ">=22.13"}
 }

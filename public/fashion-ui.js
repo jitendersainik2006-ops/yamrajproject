@@ -1,5 +1,6 @@
 import { fashionCategories, suitSubcategories, discoveryBrands, demoBrands } from './fashion-catalogue.js';
 import { trendingSlider } from './trending-slider.js';
+import { fashionVideosPage } from './fashion-videos.js';
 
 export function createFashionUI({ shell, productGrid, getCatalog, url, image, bind, reveal, slug }) {
   const visibleProducts = () => getCatalog().filter(p => !p.legacy);
@@ -34,6 +35,8 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
       <section class="section fashion-section"><div class="section-head"><div><span class="kicker">BRAND DISCOVERY</span>
       <h2>Explore the names.</h2><p>Discover fashion brands. Verified brand inventory is coming later.</p></div></div>
       <div class="brand-tiles">${discoveryBrands.map(b => link('/brands/' + slug(b), b + ' ↗', 'brand-tile')).join('')}</div></section>
+      <div class="brand-tiles demo-brand-links">${demoBrands.map(b => link('/brands/' + slug(b), b + ' · Aavya demo ↗', 'brand-tile')).join('')}</div>
+      <section class="section atelier-services"><article><span class="kicker">YOUR DESIGN, YOUR DETAILS</span><h2>Customize your own.</h2><p>Bring your measurements, material preferences and references to the atelier.</p>${link('/customize','START A DESIGN REQUEST ↗','btn')}</article><article><span class="kicker">THE STYLE JOURNAL</span><h2>See the details move.</h2><p>Licensed editorial clips for traditional, bridal and jewellery inspiration.</p>${link('/fashion-videos','WATCH STYLE VIDEOS ↗','btn btn-light')}</article></section>
       ${section('FRESH FROM THE ATELIER', 'New arrivals.', '/new-arrivals', products.filter(p => p.isNew && p.inventory > 0).slice(0, 4))}
       <section class="occasion-band"><div><span class="kicker">THE CELEBRATION EDIT</span><h2>Wedding and festive styles.</h2>
       ${link('/category/wedding-wear', 'EXPLORE THE EDIT ↗', 'btn btn-light')}</div>
@@ -50,7 +53,7 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
 
   function listing(title, subtitle, base, initialCategory = 'All', initialSub = 'All', mode = 'all') {
     let limit = 24;
-    const fields = { q:'', brand:'All', category:initialCategory, subcategory:initialSub, size:'All',
+    const fields = { q:'', brand:'All', category:initialCategory, subcategory:initialSub, quality:'All', size:'All',
       color:'All', fabric:'All', occasion:'All', min:0, max:50000, discount:false, available:false,
       isNew:mode === 'new', bestseller:mode === 'best', trending:mode === 'trending', sort:'featured' };
     const values = key => [...new Set(base.flatMap(p => Array.isArray(p[key]) ? p[key] : [p[key]]).filter(Boolean))].sort();
@@ -59,14 +62,15 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
       </select></label>`;
     const checks = [['discount','On sale'],['available','In stock'],['isNew','New arrivals'],['bestseller','Best sellers'],['trending','Trending']];
     shell(`<main class="page-wrap fashion-listing"><span class="kicker">AAVYA ATELIER · DEMO CATALOGUE</span>
-      <h1 class="page-title">${title}</h1><p>${subtitle}</p>
+      <h1 class="page-title">${title}</h1><p>${subtitle}</p><p class="catalog-range">Curated price range · ₹1,500–₹30,000</p>
       <form class="filters fashion-filters" id="fashion-filters">
         <label>Search<input name="q" placeholder="Search styles"></label>
         ${select('brand','Demo collection label',values('brand').length ? values('brand') : demoBrands)}
         ${select('category','Category',values('category'))}
         ${select('subcategory','Subcategory',values('subcategory'))}
-        <label>Min ₹<input name="min" type="number" min="0" placeholder="0"></label>
-        <label>Max ₹<input name="max" type="number" min="0" placeholder="50,000"></label>
+        ${select('quality','Price tier',values('quality'))}
+        <label>Min ₹<input name="min" type="number" min="1500" max="30000" placeholder="1,500"></label>
+        <label>Max ₹<input name="max" type="number" min="1500" max="30000" placeholder="30,000"></label>
         ${select('size','Size',values('sizes'))}${select('color','Color',values('colors'))}
         ${select('fabric','Fabric',values('fabric'))}${select('occasion','Occasion',values('occasion'))}
         <label>Sort<select name="sort"><option value="featured">Featured</option><option value="price-asc">Price: low to high</option>
@@ -88,8 +92,8 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
       }
     };
     const update = () => {
-      let out = base.filter(p => (p.name + ' ' + (p.subcategory || '') + ' ' + p.category).toLowerCase().includes(fields.q.toLowerCase()) &&
-        ['brand','category','subcategory','fabric','occasion'].every(k => fields[k] === 'All' || fields[k] === p[k]) &&
+      let out = base.filter(p => p.price >= 1500 && p.price <= 30000 && (p.name + ' ' + (p.subcategory || '') + ' ' + p.category + ' ' + (p.brand || '') + ' ' + (p.fabric || '')).toLowerCase().includes(fields.q.toLowerCase()) &&
+        ['brand','category','subcategory','quality','fabric','occasion'].every(k => fields[k] === 'All' || fields[k] === p[k]) &&
         (fields.size === 'All' || (p.sizes || []).includes(fields.size)) &&
         (fields.color === 'All' || (p.colors || []).includes(fields.color)) &&
         p.price >= fields.min && p.price <= fields.max &&
@@ -113,6 +117,7 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
   function route(path) {
     const all = visibleProducts();
     if (path === '/') { home(); return true; }
+    if (path === '/fashion-videos') { fashionVideosPage({shell,url,image}); return true; }
     if (path === '/shop') { listing('Shop all', 'A considered wardrobe of illustrative demo styles.', all); return true; }
     if (path === '/premium') {
       listing('Premium collection', 'Explore the higher priced pieces in the illustrative demo edit.',
@@ -132,6 +137,8 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
       return true;
     }
     if (path.startsWith('/brands/')) {
+      const catalogueBrand=all.map(p=>p.brand).find(b=>b&&slug(b)===path.split('/')[2]);
+      if(catalogueBrand){listing(catalogueBrand,'Aavya Atelier demo label · illustrative catalogue concepts.',all.filter(p=>p.brand===catalogueBrand));return true;}
       const brand = discoveryBrands.find(b => slug(b) === path.split('/')[2]);
       if (!brand) return false;
       shell(`<main class="page-wrap brand-discovery"><span class="kicker">BRAND DISCOVERY</span>

@@ -1,0 +1,8 @@
+const videos=[
+  {title:'Traditional Indian drape',theme:'Traditional Indian outfits',author:'RDNE Stock project',src:'https://www.pexels.com/video/a-woman-wearing-a-beautiful-traditional-clothing-7684808/',image:'photo-1610030469983-98e550d6193c'},
+  {title:'Bridal details',theme:'Wedding and bridal inspiration',author:'Vikash Singh',src:'https://www.pexels.com/video/indian-girl-in-indian-traditional-bridal-wear-27239910/',image:'photo-1597983073493-88cd35cf93b0'},
+  {title:'Jewellery styling',theme:'Jewellery styling',author:'Tima Miroshnichenko',src:'https://www.pexels.com/video/woman-wearing-earrings-posing-7205327/',image:'photo-1535632066927-ab7c9ab60908'}
+];
+export function fashionVideosPage({shell,url,image}){
+  shell(`<main class="page-wrap fashion-videos"><span class="kicker">THE STYLE JOURNAL</span><h1 class="page-title">Fashion videos.</h1><p class="page-intro">A small collection of licensed editorial inspiration. Select play to open the creator-hosted video.</p><div class="video-grid">${videos.map(v=>`<article class="video-card"><a class="video-poster" href="${v.src}" target="_blank" rel="noopener noreferrer" aria-label="Play ${v.title} on Pexels"><img loading="lazy" src="${image(v.image,900)}" alt="Editorial reference for ${v.theme}"><span class="video-play" aria-hidden="true">▶</span></a><div><span class="kicker">${v.theme}</span><h2>${v.title}</h2><p>Video by ${v.author} · Pexels</p><a class="text-link" href="${v.src}" target="_blank" rel="noopener noreferrer">Play video ↗</a></div></article>`).join('')}</div><p class="fine video-license">Media links open on Pexels. Videos are not downloaded, rehosted or autoplayed here.</p></main>`);
+}

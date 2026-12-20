@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict';
 import { fashionProducts, fashionCategories, suitSubcategories, discoveryBrands } from '../public/fashion-catalogue.js';
+import { lifestyleProducts } from '../public/lifestyle-catalogue.js';
+import { demoProducts } from '../public/catalog-data.js';
+import { findStockAlternative } from '../public/stock-match.js';
+import { qualityTier } from '../public/quality-tier.js';
 
 const expected = [100,70,70,70,50,50,40,30,20];
 assert.equal(fashionProducts.length, 500);
@@ -11,8 +15,18 @@ assert.equal(discoveryBrands.length, 7);
 for (const p of fashionProducts) {
   for (const key of ['id','name','category','subcategory','brand','description','fabric','occasion','badge'])
     assert.ok(typeof p[key] === 'string' && p[key].length, p.id + ' missing ' + key);
-  assert.ok(p.price > 0 && p.inventory >= 0 && p.demo, p.id);
+  assert.ok(p.price >= 1500 && p.price <= 30000 && p.inventory >= 0 && p.demo, p.id);
   assert.ok(p.sizes.length && p.colors.length && p.images.length >= 2, p.id);
   assert.ok(p.images.every(id => /^photo-[a-z0-9-]+$/.test(id)), p.id);
 }
-console.log('Fashion catalogue verified: 500 unique styles across 9 categories.');
+const all=[...fashionProducts,...lifestyleProducts,...demoProducts];
+assert.equal(lifestyleProducts.length,192);
+assert.equal(new Set(all.map(p=>p.id)).size,all.length);
+assert.ok(all.every(p=>p.price>=1500&&p.price<=30000),'Every demo product must satisfy the price range.');
+assert.deepEqual([qualityTier(1500),qualityTier(2500),qualityTier(2501),qualityTier(6000),qualityTier(6001),qualityTier(15000),qualityTier(15001)],['Entry premium','Entry premium','Stylish premium','Stylish premium','Designer','Designer','Luxury']);
+const out={id:'sold',category:'Sarees',subcategory:'Silk Sarees',fabric:'Silk',occasion:'Wedding',colors:['Rose'],brand:'Studio',price:5000,inventory:0};
+const similar={...out,id:'available',price:5300,inventory:3};
+assert.equal(findStockAlternative(out,[out,similar])?.id,'available');
+assert.equal(findStockAlternative(out,[out,{...similar,id:'invalid-price',price:31000}]),null);
+assert.equal(findStockAlternative(out,[out,{...similar,id:'wrong-category',category:'Cookware',subcategory:'Cookware',fabric:'Steel',occasion:'Kitchen',colors:['Black'],price:5000}]),null);
+console.log(`Catalogue verified: ${fashionProducts.length} fashion styles, ${lifestyleProducts.length} lifestyle styles and ${demoProducts.length} base concepts. Price range and stock matching pass.`);

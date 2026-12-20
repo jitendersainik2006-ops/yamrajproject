@@ -2,13 +2,14 @@ import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { categoryGroups } from './public/catalog-data.js';
 import { fashionProducts as demoProducts } from './public/fashion-catalogue.js';
+import { lifestyleProducts } from './public/lifestyle-catalogue.js';
 
 const root = process.cwd();
 const output = join(root, 'dist');
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
 await cp(join(root, 'public'), output, { recursive: true });
-await writeFile(join(output, 'catalog-preview.json'), JSON.stringify(demoProducts, null, 2));
+await writeFile(join(output, 'catalog-preview.json'), JSON.stringify([...demoProducts, ...lifestyleProducts], null, 2));
 await writeFile(join(output, 'category-groups.json'), JSON.stringify(categoryGroups, null, 2));
 const basePath = (process.env.PUBLIC_BASE_PATH || '').replace(/\/$/, '');
 const assetVersion = process.env.PUBLIC_ASSET_VERSION || 'dev';
