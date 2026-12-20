@@ -114,6 +114,11 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
     const all = visibleProducts();
     if (path === '/') { home(); return true; }
     if (path === '/shop') { listing('Shop all', 'A considered wardrobe of illustrative demo styles.', all); return true; }
+    if (path === '/premium') {
+      listing('Premium collection', 'Explore the higher priced pieces in the illustrative demo edit.',
+        all.filter(p => p.price >= 5000));
+      return true;
+    }
     const modes = { '/new-arrivals':['New arrivals','new'], '/best-sellers':['Best sellers','best'], '/trending':['Trending now','trending'] };
     if (modes[path]) {
       const [title, mode] = modes[path];
@@ -141,7 +146,7 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
     if (match) {
       const key = match[1];
       const virtual = { 'new-arrivals':'/new-arrivals', 'best-sellers':'/best-sellers',
-        'trending-now':'/trending', 'premium-collection':'/designer-suits' };
+        'trending-now':'/trending', 'premium-collection':'/premium' };
       if (virtual[key]) { location.replace(url(virtual[key])); return true; }
       if (key === 'under-499' || key === 'under-999' || key === 'summer-collection' || key === 'winter-collection') {
         const limit = key === 'under-499' ? 499 : key === 'under-999' ? 999 : Infinity;

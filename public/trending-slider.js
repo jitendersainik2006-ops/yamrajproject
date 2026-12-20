@@ -66,8 +66,9 @@ export function initTrendingSlider() {
   on(pause, 'click', () => { paused = !paused; updatePause(); });
   on(root, 'mouseenter', () => { hovered = true; schedule(); });
   on(root, 'mouseleave', () => { hovered = false; schedule(); });
-  on(root, 'focusin', () => { focused = true; schedule(); });
-  on(root, 'focusout', event => { focused = root.contains(event.relatedTarget); schedule(); });
+  on(root, 'focusin', event => { focused = event.target.matches(':focus-visible'); schedule(); });
+  on(root, 'focusout', event => { focused = !!event.relatedTarget && root.contains(event.relatedTarget) &&
+    event.relatedTarget.matches(':focus-visible'); schedule(); });
   on(root, 'touchstart', event => { startX = event.changedTouches[0].clientX; startY = event.changedTouches[0].clientY; }, { passive: true });
   on(root, 'touchend', event => {
     if (startX === null) return;
