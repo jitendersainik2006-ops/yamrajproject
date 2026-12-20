@@ -1,6 +1,7 @@
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { demoProducts, categoryGroups } from './public/catalog-data.js';
+import { categoryGroups } from './public/catalog-data.js';
+import { fashionProducts as demoProducts } from './public/fashion-catalogue.js';
 
 const root = process.cwd();
 const output = join(root, 'dist');
@@ -19,4 +20,3 @@ for (const asset of ['styles.css', 'runtime-config.js', 'app.js']) {
 await writeFile(indexPath, html);
 await writeFile(join(output, 'runtime-config.js'), `window.AAVYA_BASE_PATH=${JSON.stringify(basePath)};\nwindow.AAVYA_API_BASE=${JSON.stringify(process.env.AAVYA_API_BASE || '')};\nwindow.AAVYA_ASSET_VERSION=${JSON.stringify(assetVersion)};\n`);
 console.log(`Static frontend built into dist/ (base path: ${basePath || '/'}).`);
-
