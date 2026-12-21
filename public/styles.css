@@ -281,6 +281,19 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 .product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 38px 20px; }
 .product-card { min-width: 0; }
+.product-card { perspective: 1100px; perspective-origin: 50% 42%; }
+.product-card .product-photo { transform: translateZ(0) rotateX(0); transform-style: preserve-3d; box-shadow: 0 9px 24px rgba(47,43,35,.08), 0 2px 5px rgba(47,43,35,.05); transition: transform .48s cubic-bezier(.2,.7,.2,1), box-shadow .48s ease; }
+.product-card .product-photo:after { content:""; position:absolute; inset:0; z-index:2; border:1px solid rgba(255,250,238,.22); box-shadow:inset 0 0 0 7px rgba(255,250,238,.035); pointer-events:none; transition:inset .48s ease, border-color .48s ease; }
+.product-card:hover .product-photo, .product-card:focus-within .product-photo { transform: translateY(-7px) rotateX(2deg) rotateY(-1deg); box-shadow: 0 22px 38px rgba(47,43,35,.17), 0 5px 12px rgba(47,43,35,.08); }
+.product-card:hover .product-photo:after, .product-card:focus-within .product-photo:after { inset:8px; border-color:rgba(255,250,238,.5); }
+.hero-art { isolation: isolate; }
+.hero-art:before { content:""; position:absolute; z-index:1; inset:7% 6% auto auto; width:23%; aspect-ratio:1; border:1px solid rgba(255,248,232,.48); border-radius:50%; box-shadow:0 0 0 1px rgba(255,248,232,.08), 0 0 0 18px rgba(255,248,232,.05), 0 0 0 38px rgba(255,248,232,.028), 0 18px 55px rgba(36,31,24,.14); transform:translateZ(24px); pointer-events:none; }
+.trending-slide { perspective:1200px; transform-style:preserve-3d; }
+.trending-slide:after { content:""; position:absolute; inset:16px; z-index:0; border:1px solid rgba(255,248,232,.22); box-shadow:inset 0 0 70px rgba(25,23,19,.12); pointer-events:none; }
+.trending-copy { transform:translateZ(30px); text-shadow:0 3px 22px rgba(20,18,15,.2); }
+@media (hover:none) { .product-card .product-photo:after { inset:5px; } }
+@media (prefers-reduced-motion: reduce) { .product-card .product-photo { transition:none; } .product-card:hover .product-photo, .product-card:focus-within .product-photo { transform:none; } }
+@media (max-width: 760px) { .product-card:hover .product-photo, .product-card:focus-within .product-photo { transform:none; } .hero-art:before { width:18%; opacity:.65; } }
 .product-photo {
   position: relative;
   overflow: hidden;

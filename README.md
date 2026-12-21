@@ -7,7 +7,7 @@ The brand, catalogue, prices, and stock seeded on first run are **demo content**
 ## Requirements
 
 - Node.js 22.13 or newer (uses the built-in `node:sqlite` module)
-- No npm dependencies
+- Playwright is used for browser verification (`npm install`)
 
 ## Run locally
 
@@ -39,16 +39,17 @@ Visit `http://localhost:3000/admin` and sign in as `admin`. If `ADMIN_PASSWORD` 
 
 - Shop, new arrivals, best sellers, collections, search, category, price, and sort views
 - Product detail with image gallery, sizes, quantity and stock-aware add to bag
-- Local-storage bag and wishlist; order total and quantity controls
-- Checkout validates item stock, records a customer and order, decrements inventory, and uses cash on delivery
+- Local-storage guest bag/wishlist; signed-in bag and wishlist persist in SQLite
+- Customer registration/login, profile, addresses, account-scoped orders and customization history
+- Checkout recomputes subtotal/coupon/tax/shipping on the server and records COD orders transactionally
 - Newsletter email subscriptions are stored in SQLite
 - Contact form validates and stores messages locally, but is not connected to an email service
-- Admin overview, product/category fields, inventory, order status, customers and recorded sales
+- Admin overview, product/category management, image uploads, per-variant inventory, orders, banners, coupons and returns review
 - Policy pages disclose the current demo limitations
 
 ## Integrations not configured
 
-There is no online payment provider, email delivery, carrier/fulfilment integration, customer account system, external identity provider, or deployed database service configured. Checkout records a cash-on-delivery order in the local SQLite database only; it does not charge a payment method. Contact form acknowledgement does not send an email. For production, configure and test these services, deploy behind HTTPS, set secure environment secrets, and review privacy, tax, shipping and consumer policies for the operating business.
+There is no online payment provider, email delivery, carrier/fulfilment integration, external identity provider, or deployed database service configured. Checkout records a cash-on-delivery order in local SQLite only and does not charge a payment method. Contact form acknowledgement does not send email. Tax and shipping values are configurable estimates and remain unverified. Admin access is one configured admin identity, not a multi-role staff system.
 # Backend deployment (Railway Free)
 
 The Node server uses the built-in `node:sqlite` module and stores customization uploads beside the configured database. Railway is the current low-cost option that can run this existing server without converting it to a Worker API. Its Free plan currently includes usage credits and one 0.5 GB persistent volume; services may sleep while idle. Confirm the current limits in the [Railway pricing page](https://railway.com/pricing) before creating a service.
@@ -70,7 +71,7 @@ Do not commit production passwords, session secrets, customer uploads, or a live
 
 - Account APIs support registration, sign-in, profile, saved addresses, account-scoped order history, and SQLite-backed cart/wishlist state. Password recovery remains unavailable without verified email delivery.
 - Customization requests save private reference files outside the public directory with restrictive file permissions. Admins can set status, a ₹1,500–₹30,000 quote, and a customer-visible update.
-- COD creates a local SQLite order and decrements verified non-demo inventory inside a write transaction. It does not arrange shipping, collect payment, send an email, or start fulfilment. Online payment, coupons, returns/refunds, banners, per-variant inventory, and product-image upload workflows are not configured.
-- API origin enforcement and in-memory request/login rate limits are implemented. The rate limiter is per process, resets on restart, and needs trusted proxy configuration for accurate client IPs behind a reverse proxy. It is not a substitute for a production WAF or multi-instance rate-limit store.
+- COD creates a local SQLite order and decrements non-demo per-size inventory inside a write transaction. Coupon quotes, configurable tax/shipping, return review, banners, variant inventory, and product-image uploads are implemented locally; rates are unverified, refunds and fulfilment are manual, and no provider is contacted.
+- API origin enforcement and SQLite-backed request/login rate limits are implemented. Multi-process behavior is covered by the local test suite. Configure trusted proxy handling only when the actual reverse-proxy setup is known; production abuse monitoring and backup/recovery still need deployment-specific validation.
 - Production startup requires `SESSION_SECRET`, `ADMIN_PASSWORD`, and an exact HTTPS `FRONTEND_ORIGIN`.
 - The 500 fashion and 120 fashion-adjacent records are generated demo concepts. Across the full sample catalogue, only 28 image IDs are used; prices, descriptions, sizes, availability and imagery are not supplier-verified.
