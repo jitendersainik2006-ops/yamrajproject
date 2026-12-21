@@ -1,4 +1,4 @@
-# Aavya Atelier Storefront
+# YAMRAJ Storefront
 
 A responsive premium Indian occasionwear storefront with product discovery, product detail pages, browser-saved bag and wishlist, a SQLite catalog and order database, cash-on-delivery order capture, and a protected admin dashboard.
 
@@ -61,7 +61,7 @@ The Node server uses the built-in `node:sqlite` module and stores customization 
    - `FRONTEND_ORIGIN=https://jitendersainik2006-ops.github.io`
    - `ADMIN_PASSWORD` set to a unique long password
    - `SESSION_SECRET` set to a separate random secret
-4. Wait for the service health check to pass, then set the public service URL (without a trailing slash) as the GitHub repository variable `AAVYA_API_BASE`. This is a public API origin, not a secret.
+4. Wait for the service health check to pass, then set the public service URL (without a trailing slash) as the GitHub repository variable `YAMRAJ_API_BASE`. This is a public API origin, not a secret.
 5. Rerun the Pages workflow. The frontend sends API requests to that URL. Production session cookies use `SameSite=None; Secure` so cross-origin requests from GitHub Pages can include them.
 
 Do not commit production passwords, session secrets, customer uploads, or a live database. Password recovery and email delivery remain unavailable until a verified email service is configured. Checkout records orders as payment due on delivery; no online payment provider is configured.

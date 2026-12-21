@@ -1,2 +1,2 @@
-window.AAVYA_BASE_PATH = window.AAVYA_BASE_PATH || '';
-window.AAVYA_API_BASE = window.AAVYA_API_BASE || '';
+window.YAMRAJ_BASE_PATH = window.YAMRAJ_BASE_PATH || '';
+window.YAMRAJ_API_BASE = window.YAMRAJ_API_BASE || '';

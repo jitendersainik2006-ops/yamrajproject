@@ -19,5 +19,5 @@ for (const asset of ['styles.css', 'runtime-config.js', 'app.js']) {
   html = html.replaceAll(`"/${asset}"`, `"${basePath}/${asset}?v=${assetVersion}"`);
 }
 await writeFile(indexPath, html);
-await writeFile(join(output, 'runtime-config.js'), `window.AAVYA_BASE_PATH=${JSON.stringify(basePath)};\nwindow.AAVYA_API_BASE=${JSON.stringify(process.env.AAVYA_API_BASE || '')};\nwindow.AAVYA_ASSET_VERSION=${JSON.stringify(assetVersion)};\n`);
+await writeFile(join(output, 'runtime-config.js'), `window.YAMRAJ_BASE_PATH=${JSON.stringify(basePath)};\nwindow.YAMRAJ_API_BASE=${JSON.stringify(process.env.YAMRAJ_API_BASE || '')};\nwindow.YAMRAJ_ASSET_VERSION=${JSON.stringify(assetVersion)};\n`);
 console.log(`Static frontend built into dist/ (base path: ${basePath || '/'}).`);

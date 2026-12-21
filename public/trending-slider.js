@@ -1,6 +1,6 @@
 const slides = [
   ['Trending Women’s Fashion','A considered edit of the styles catching our eye.','photo-1749317776467-6dcf2bfbd26b','/trending','THE TRENDING EDIT'],
-  ['Designer Suits Collection','Discover graceful cuts, rich textiles and intricate details.','photo-1597983073493-88cd35cf93b0','/designer-suits','THE SUIT EDIT'],
+  ['Salwar Suit Collection','Discover graceful cuts, rich textiles and intricate details.','photo-1597983073493-88cd35cf93b0','/category/salwar-suits','THE ETHNIC EDIT'],
   ['Wedding and Festive Collection','Celebration pieces with an enduring sense of occasion.','photo-1610030469983-98e550d6193c','/category/wedding-wear','THE CELEBRATION EDIT'],
   ['Party Wear Dresses','From sculptural silhouettes to evening shimmer.','photo-1728403905706-ea497d26262c','/category/party-wear','AFTER DARK'],
   ['New Arrivals','Meet the latest additions to the atelier edit.','photo-1624214390234-2849d6a888c0','/new-arrivals','FRESH FROM THE ATELIER'],

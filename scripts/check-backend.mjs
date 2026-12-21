@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createServer } from 'node:net';
 
-const dir=await mkdtemp(join(tmpdir(),'aavya-phase2-'));
+const dir=await mkdtemp(join(tmpdir(),'yamraj-phase2-'));
 const port=await new Promise((resolve,reject)=>{const s=createServer();s.once('error',reject);s.listen(0,'127.0.0.1',()=>{const p=s.address().port;s.close(()=>resolve(p));});});
 const child=spawn(process.execPath,['server.js'],{cwd:process.cwd(),env:{...process.env,PORT:String(port),DB_PATH:join(dir,'store.sqlite'),ADMIN_PASSWORD:'phase2-check-password',SESSION_SECRET:'phase2-check-secret'},stdio:'ignore'});
 const base=`http://127.0.0.1:${port}`;
@@ -37,11 +37,11 @@ try{
   assert.equal(publicStatus.status,'In Review');
   const badPrice=await fetch(`${base}/api/admin/catalog-products`,{method:'POST',headers:{cookie,'content-type':'application/json'},body:JSON.stringify({name:'Too cheap',category:'Sarees',price:1499,image:'photo-test'})});
   assert.equal(badPrice.status,400,'Admin cannot save a customer product below ₹1,500.');
-  const saveBrand=await fetch(`${base}/api/admin/catalog-products`,{method:'POST',headers:{cookie,'content-type':'application/json'},body:JSON.stringify({name:'Verified Atelier Sample',category:'Sarees',brand:'Aavya Atelier · Demo',price:1500,image:'photo-test',inventory:2,sizes:['One size'],demo:true})});
+  const saveBrand=await fetch(`${base}/api/admin/catalog-products`,{method:'POST',headers:{cookie,'content-type':'application/json'},body:JSON.stringify({name:'Verified Atelier Sample',category:'Sarees',brand:'YAMRAJ · Demo',price:1500,image:'photo-test',inventory:2,sizes:['One size'],demo:true})});
   assert.equal(saveBrand.status,200,'Admin can save a valid catalogue entry with its brand label.');
   const saved=await saveBrand.json();
   const product=await fetch(`${base}/api/products/${saved.id}`).then(r=>r.json());
-  assert.equal(product.brand,'Aavya Atelier · Demo','Brand label persists and appears in the customer API.');
+  assert.equal(product.brand,'YAMRAJ · Demo','Brand label persists and appears in the customer API.');
   const unauthorizedImage=await fetch(`${base}/api/admin/customization-uploads/${stored.uploads[0].id}`);
   assert.equal(unauthorizedImage.status,401,'Private upload cannot be read without admin auth.');
   console.log('Backend verified: range validation, customization request, MIME/signature checks, admin-only upload access and status updates.');

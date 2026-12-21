@@ -21,21 +21,17 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
     ${productGrid(products.slice(0, 4))}</section>`;
   function home() {
     const products = visibleProducts();
-    const routes = ['/designer-suits','/category/kurtis','/category/sarees','/category/western-dresses',
+    const routes = ['/category/salwar-suits','/category/kurtis','/category/sarees','/category/western-dresses',
       '/category/lehengas','/category/party-wear','/category/co-ord-sets','/category/tops-and-bottoms','/category/accessories'];
     shell(`<main>${trendingSlider(url, image)}
       <div class="promise-bar"><span>✳ CONSIDERED STYLE</span><span>✳ DEMO CATALOGUE</span><span>✳ MADE FOR EVERY MOMENT</span></div>
       <section class="section fashion-section"><div class="section-head"><div><span class="kicker">THE WARDROBE EDIT</span>
       <h2>Shop by category.</h2><p>Explore nine fashion collections.</p></div>${link('/shop', 'SHOP ALL ↗')}</div>
       <div class="fashion-tiles">${fashionCategories.map((c, i) => card(routes[i], c, photos[i])).join('')}</div></section>
-      <section class="section fashion-section champagne-section"><div class="section-head"><div><span class="kicker">THE SUIT EDIT</span>
-      <h2>Designer suits.</h2><p>From everyday cotton to wedding and festive styles.</p></div>${link('/designer-suits', 'EXPLORE SUITS ↗')}</div>
-      <div class="suit-chips">${suitSubcategories.map(c => link('/designer-suits/' + slug(c), c + ' ↗', 'collection-chip')).join('')}</div>
-      ${productGrid(products.filter(p => p.category === 'Designer Suits' && p.inventory > 0).slice(0, 4))}</section>
       <section class="section fashion-section"><div class="section-head"><div><span class="kicker">BRAND DISCOVERY</span>
       <h2>Explore the names.</h2><p>Discover fashion brands. Verified brand inventory is coming later.</p></div></div>
       <div class="brand-tiles">${discoveryBrands.map(b => link('/brands/' + slug(b), b + ' ↗', 'brand-tile')).join('')}</div></section>
-      <div class="brand-tiles demo-brand-links">${demoBrands.map(b => link('/brands/' + slug(b), b + ' · Aavya demo ↗', 'brand-tile')).join('')}</div>
+      <div class="brand-tiles demo-brand-links">${demoBrands.map(b => link('/brands/' + slug(b), b + ' · YAMRAJ demo ↗', 'brand-tile')).join('')}</div>
       <section class="section atelier-services"><article><span class="kicker">YOUR DESIGN, YOUR DETAILS</span><h2>Customize your own.</h2><p>Bring your measurements, material preferences and references to the atelier.</p>${link('/customize','START A DESIGN REQUEST ↗','btn')}</article><article><span class="kicker">THE STYLE JOURNAL</span><h2>See the details move.</h2><p>Licensed editorial clips for traditional, bridal and jewellery inspiration.</p>${link('/fashion-videos','WATCH STYLE VIDEOS ↗','btn btn-light')}</article></section>
       ${section('FRESH FROM THE ATELIER', 'New arrivals.', '/new-arrivals', products.filter(p => p.isNew && p.inventory > 0).slice(0, 4))}
       <section class="occasion-band"><div><span class="kicker">THE CELEBRATION EDIT</span><h2>Wedding and festive styles.</h2>
@@ -61,7 +57,7 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
       <option value="All">All</option>${options.map(v => `<option value="${v}" ${fields[key] === v ? 'selected' : ''}>${v}</option>`).join('')}
       </select></label>`;
     const checks = [['discount','On sale'],['available','In stock'],['isNew','New arrivals'],['bestseller','Best sellers'],['trending','Trending']];
-    shell(`<main class="page-wrap fashion-listing"><span class="kicker">AAVYA ATELIER · DEMO CATALOGUE</span>
+    shell(`<main class="page-wrap fashion-listing"><span class="kicker">YAMRAJ ATELIER · DEMO CATALOGUE</span>
       <h1 class="page-title">${title}</h1><p>${subtitle}</p><p class="catalog-range">Curated price range · ₹1,500–₹30,000</p>
       <form class="filters fashion-filters" id="fashion-filters">
         <label>Search<input name="q" placeholder="Search styles"></label>
@@ -129,23 +125,14 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
       const [title, mode] = modes[path];
       listing(title, 'Explore the current demo edit.', all, 'All', 'All', mode); return true;
     }
-    if (path === '/designer-suits' || path.startsWith('/designer-suits/')) {
-      const cut = suitSubcategories.find(s => slug(s) === path.split('/')[2]);
-      if (path !== '/designer-suits' && !cut) return false;
-      const base = all.filter(p => p.category === 'Designer Suits');
-      listing(cut || 'Designer suits', 'Explore the suit edit and filter by cut, fabric or occasion.', base, 'Designer Suits', cut || 'All');
-      return true;
-    }
     if (path.startsWith('/brands/')) {
       const catalogueBrand=all.map(p=>p.brand).find(b=>b&&slug(b)===path.split('/')[2]);
-      if(catalogueBrand){listing(catalogueBrand,'Aavya Atelier demo label · illustrative catalogue concepts.',all.filter(p=>p.brand===catalogueBrand));return true;}
+      if(catalogueBrand){listing(catalogueBrand,'YAMRAJ demo label · illustrative catalogue concepts.',all.filter(p=>p.brand===catalogueBrand));return true;}
       const brand = discoveryBrands.find(b => slug(b) === path.split('/')[2]);
       if (!brand) return false;
       shell(`<main class="page-wrap brand-discovery"><span class="kicker">BRAND DISCOVERY</span>
         <h1 class="page-title">${brand}</h1><p>This discovery page introduces the brand name. Verified ${brand} inventory and imagery are not available here.</p>
-        <div class="brand-notice"><b>Independent demo styles</b><p>The styles below belong to the fictional Aavya demo collection and are not ${brand} products.</p>
-        ${link('/designer-suits', 'EXPLORE AAVYA SUITS ↗', 'btn')}</div>
-        ${productGrid(all.filter(p => p.category === 'Designer Suits' && p.inventory > 0).slice(0,4))}
+        <div class="brand-notice"><b>Independent demo styles</b><p>The styles below belong to the fictional YAMRAJ demo collection and are not ${brand} products.</p></div>
         <div class="brand-tiles">${discoveryBrands.map(b => link('/brands/' + slug(b), b + ' ↗', 'brand-tile')).join('')}</div></main>`);
       return true;
     }
@@ -179,7 +166,7 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
       if (group[1] === 'collections') {
         shell(`<main class="page-wrap"><span class="kicker">THE ATELIER EDITS</span><h1 class="page-title">Collections</h1>
           <div class="suit-chips">${[['/new-arrivals','New arrivals'],['/best-sellers','Best sellers'],
-            ['/trending','Trending'],['/designer-suits','Designer suits'],['/category/wedding-wear','Wedding wear'],
+            ['/trending','Trending'],['/category/salwar-suits','Salwar suits'],['/category/wedding-wear','Wedding wear'],
             ['/category/summer-collection','Summer collection'],['/category/winter-collection','Winter collection']]
             .map(([route,label]) => link(route, label + ' ↗', 'collection-chip')).join('')}</div></main>`);
         return true;

@@ -2,7 +2,7 @@
 import { qualityTier } from './quality-tier.js';
 const collections = [
   {
-    category: 'Designer Suits', count: 100,
+    category: 'Salwar Suits', count: 100,
     cuts: ['Anarkali Suits','Palazzo Suits','Straight-Cut Suits','Sharara Suits','Gharara Suits','Pakistani-Style Suits','Churidar Suits','Cotton Suits','Silk Suits','Embroidered Suits','Party Wear Suits','Wedding Suits','Festive Suits'],
     fabrics: ['Georgette','Cotton','Viscose','Georgette','Chiffon','Organza','Silk blend','Cotton','Silk','Chanderi','Crepe','Raw silk','Silk blend'],
     tags: ['Salwar Suits','Ethnic Wear'],
@@ -82,7 +82,7 @@ const designs = [
   ['Aaranya','Terracotta','block print'], ['Noor','Crimson','border detailing'],
   ['Ira','Lilac','subtle stripes'], ['Zoya','Mustard','mirror accents']
 ];
-const labels = ['Aavya Studio','Aavya Occasion','Aavya Everyday'];
+const labels = ['YAMRAJ Studio','YAMRAJ Occasion','YAMRAJ Everyday'];
 const fitSizes = ['XS','S','M','L','XL','XXL'];
 const accessoryPhotos = [
   'photo-1548036328-c9fa89d128fa','photo-1548036328-c9fa89d128fa',
@@ -108,8 +108,8 @@ export const fashionProducts = collections.flatMap((group, groupIndex) =>
     const alternate = group.category === 'Accessories' ?
       [...accessoryPhotos.slice(cutIndex + 1), ...accessoryPhotos.slice(0, cutIndex + 1)].find(photo => photo !== image) :
       group.images[(cutIndex + designIndex + 1) % group.images.length];
-    const specificTags = group.category === 'Designer Suits'
-      ? ['Designer Suits', ...(subcategory.includes('Anarkali') ? ['Anarkali'] : []),
+    const specificTags = group.category === 'Salwar Suits'
+      ? ['Salwar Suits', ...(subcategory.includes('Anarkali') ? ['Anarkali'] : []),
           ...(subcategory.includes('Wedding') ? ['Wedding Wear','Occasion Wear'] : []),
           ...(subcategory.includes('Party') ? ['Party Wear','Occasion Wear'] : []),
           ...(subcategory.includes('Festive') ? ['Festive Wear','Occasion Wear'] : [])]

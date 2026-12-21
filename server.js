@@ -49,8 +49,8 @@ if (db.prepare('SELECT COUNT(*) n FROM products').get().n === 0) {
 const addDemo=db.prepare('INSERT OR IGNORE INTO products(id,name,category,price,compare_price,description,image,images,sizes,inventory,badge,colors,fabric,occasion,rating,demo) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,1)');
 for(const p of demoProducts)addDemo.run(p.id,p.name,p.category,p.price,p.compare_price||null,p.description,p.image,JSON.stringify(p.images),JSON.stringify(p.sizes),p.inventory,p.badge,JSON.stringify(p.colors),p.fabric,p.occasion,p.rating);
 for(const p of [...fashionProducts,...lifestyleProducts])addDemo.run(p.id,p.name,p.category,Math.max(1500,Math.min(30000,p.price)),p.compare_price||null,p.description,p.image,JSON.stringify(p.images),JSON.stringify(p.sizes),p.inventory,p.badge,JSON.stringify(p.colors),p.fabric,p.occasion,Number(p.rating)||0);
-for(const p of [...demoProducts,...fashionProducts,...lifestyleProducts])db.prepare('UPDATE products SET brand=? WHERE id=?').run(p.brand||'Aavya Atelier · Demo',p.id);
-db.prepare("UPDATE products SET demo=1,brand='Aavya Atelier · Demo' WHERE id IN ('aanya-crimson','noor-ivory','meera-blue','sitara-emerald','gulabi-rose','zoya-mustard')").run();
+for(const p of [...demoProducts,...fashionProducts,...lifestyleProducts])db.prepare('UPDATE products SET brand=? WHERE id=?').run(p.brand||'YAMRAJ · Demo',p.id);
+db.prepare("UPDATE products SET demo=1,brand='YAMRAJ · Demo' WHERE id IN ('aanya-crimson','noor-ivory','meera-blue','sitara-emerald','gulabi-rose','zoya-mustard')").run();
 
 const json = (res, code, body, headers={}) => {res.writeHead(code,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store',...headers});res.end(JSON.stringify(body));};
 const parseBody = (req,limit=1e6) => new Promise((resolve,reject)=>{let b='';let tooLarge=false;req.on('data',c=>{if(tooLarge)return;b+=c;if(b.length>limit){tooLarge=true;b='';}});req.on('end',()=>{if(tooLarge){reject(Error('Request too large'));return;}try{resolve(JSON.parse(b||'{}'));}catch{reject(Error('Invalid JSON'));}});});
@@ -125,5 +125,5 @@ const server=http.createServer(async(req,res)=>{
 });
 
 if(process.env.ADMIN_PASSWORD){const salt=randomBytes(16).toString('hex'),hash=scryptSync(process.env.ADMIN_PASSWORD,salt,64).toString('hex');db.prepare('INSERT INTO admins(username,password_hash,salt) VALUES(?,?,?) ON CONFLICT(username) DO UPDATE SET password_hash=excluded.password_hash,salt=excluded.salt').run('admin',hash,salt);}
-const port=Number(process.env.PORT)||3000;server.listen(port,()=>console.log(`Aavya Atelier running at http://localhost:${port}${process.env.ADMIN_PASSWORD?' (admin enabled)':' (admin disabled: set ADMIN_PASSWORD)'}`));
+const port=Number(process.env.PORT)||3000;server.listen(port,()=>console.log(`YAMRAJ running at http://localhost:${port}${process.env.ADMIN_PASSWORD?' (admin enabled)':' (admin disabled: set ADMIN_PASSWORD)'}`));
 
