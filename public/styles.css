@@ -815,6 +815,54 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .trending-track,.fashion-tile img { transition:none; }
 }
 
+/* Compact shop-first navigation with a visible search on touch layouts. */
+.sr-only { position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.header-search { display:flex; align-items:center; min-width:0; width:min(28vw,340px); height:38px; border:1px solid #cfc4b2; background:#fffdf8; }
+.header-search input { flex:1; min-width:0; width:100%; height:100%; padding:0 12px; border:0; background:transparent; color:var(--ink); font-size:12px; }
+.header-search input:focus-visible { outline:2px solid var(--gold); outline-offset:-3px; }
+.header-search button { width:40px; height:100%; border:0; background:#e8deca; color:var(--forest); font-size:22px; cursor:pointer; }
+.quick-category-nav { display:none; }
+.popular-searches { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:16px; }
+@media(min-width:901px) {
+  .topbar > .header-search { grid-column:1; grid-row:1; justify-self:start; }
+  .topbar > .quick-category-nav { display:none; }
+}
+@media(max-width:900px) {
+  .topbar { grid-template-columns:40px minmax(0,1fr) auto; grid-template-rows:50px 39px 37px; min-height:0; gap:0 9px; padding:0 14px 7px; }
+  .topbar > .mobile-menu { grid-column:1; grid-row:1; }
+  .topbar > .brand { grid-column:2; grid-row:1; justify-self:center; font-size:27px; }
+  .topbar > .brand small { font-size:6px; margin-top:5px; }
+  .topbar > .actions { grid-column:3; grid-row:1; gap:8px; }
+  .topbar > .actions button { font-size:14px; }
+  .topbar > .actions .desktop-search-trigger { display:none; }
+  .topbar > .header-search { grid-column:1/-1; grid-row:2; width:100%; height:35px; }
+  .topbar > .quick-category-nav { grid-column:1/-1; grid-row:3; display:flex; align-items:center; gap:17px; min-width:0; overflow-x:auto; overscroll-behavior-inline:contain; scrollbar-width:none; white-space:nowrap; }
+  .quick-category-nav::-webkit-scrollbar { display:none; }
+  .quick-category-nav a { flex:none; padding:6px 0; color:#514434; font-size:10px; letter-spacing:.03em; }
+  .quick-category-nav a:first-child { color:#8d6e3c; }
+}
+@media(max-width:760px) {
+  .trending-slide { height:clamp(290px,76vw,380px); }
+  .trending-copy { padding-bottom:62px; }
+  .trending-copy h1 { font-size:clamp(40px,10vw,57px); }
+  .promise-bar { padding-block:8px; }
+  .home-category-section,.brand-discovery-section,.demo-brand-links,.home-services,.home-occasion-band,.home-editor-note { display:none; }
+  .home-extra-products { display:none; }
+  .home-product-section { padding-block:24px; }
+  .home-product-section .section-head { margin-bottom:16px; }
+  .home-product-section .section-head h2 { font-size:31px; }
+  .home-product-section .product-card p { display:none; }
+  .home-product-section .product-grid { gap:18px 9px; }
+  .announcement { min-height:24px; padding-block:4px; font-size:7px; letter-spacing:.12em; }
+}
+@media(max-width:390px) {
+  .topbar { padding-inline:10px; gap:0 6px; }
+  .topbar > .brand { font-size:24px; letter-spacing:.15em; }
+  .topbar > .actions { gap:6px; }
+  .topbar > .actions button { font-size:12px; }
+  .quick-category-nav { gap:14px; }
+}
+
 .catalog-range { color:var(--gold,#9a7b43); font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; }
 .mega-panel:not(.single) { max-height:min(76vh,720px); overflow:auto; overscroll-behavior:contain; }
 .atelier-services { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
@@ -855,3 +903,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .video-card h2 { margin:8px 0; font-size:24px; }
 .video-card p,.video-license { color:var(--muted); font-size:13px; }
 @media(max-width:760px) { .atelier-services,.customize-layout,.video-grid { grid-template-columns:1fr; } .customize-summary { position:static; } .custom-request { grid-template-columns:1fr; gap:12px; } }
+
+@media(max-width:760px) {
+  .home-category-section,.brand-discovery-section,.demo-brand-links,.home-services,.home-occasion-band,.home-editor-note,.home-extra-products { display:none; }
+}

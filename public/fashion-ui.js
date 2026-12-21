@@ -2,7 +2,7 @@ import { fashionCategories, discoveryBrands, demoBrands } from './fashion-catalo
 import { trendingSlider } from './trending-slider.js';
 import { fashionVideosPage } from './fashion-videos.js';
 
-export function createFashionUI({ shell, productGrid, getCatalog, url, image, bind, reveal, slug }) {
+export function createFashionUI({ shell, productGrid, getCatalog, url, image, bind, reveal, slug, getSearchQuery = () => '' }) {
   const visibleProducts = () => getCatalog().filter(p => !p.legacy);
   const link = (route, label, cls = 'text-link') =>
     `<a class="${cls}" href="${url(route)}" data-go="${route}">${label}</a>`;
@@ -16,7 +16,7 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
       <span><b>${title}</b><small>${caption} ↗</small></span>
     </a>`;
   const section = (eyebrow, title, route, products) => `
-    <section class="section fashion-section"><div class="section-head"><div><span class="kicker">${eyebrow}</span>
+    <section class="section fashion-section home-product-section ${title === 'New arrivals.' ? 'home-new-arrivals' : title === 'Bestselling fashion.' ? 'home-best-sellers' : 'home-extra-products'}"><div class="section-head"><div><span class="kicker">${eyebrow}</span>
     <h2>${title}</h2><p>Explore our illustrative demo catalogue.</p></div>${link(route, 'VIEW ALL ↗')}</div>
     ${productGrid(products.slice(0, 4))}</section>`;
   function home() {
@@ -25,22 +25,22 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
       '/category/lehengas','/category/party-wear','/category/co-ord-sets','/category/tops-and-bottoms','/category/accessories'];
     shell(`<main>${trendingSlider(url, image)}
       <div class="promise-bar"><span>✳ CONSIDERED STYLE</span><span>✳ DEMO CATALOGUE</span><span>✳ MADE FOR EVERY MOMENT</span></div>
-      <section class="section fashion-section"><div class="section-head"><div><span class="kicker">THE WARDROBE EDIT</span>
+      <section class="section fashion-section home-category-section"><div class="section-head"><div><span class="kicker">THE WARDROBE EDIT</span>
       <h2>Shop by category.</h2><p>Explore nine fashion collections.</p></div>${link('/shop', 'SHOP ALL ↗')}</div>
       <div class="fashion-tiles">${fashionCategories.map((c, i) => card(routes[i], c, photos[i])).join('')}</div></section>
-      <section class="section fashion-section"><div class="section-head"><div><span class="kicker">BRAND DISCOVERY</span>
+      <section class="section fashion-section brand-discovery-section"><div class="section-head"><div><span class="kicker">BRAND DISCOVERY</span>
       <h2>Explore the names.</h2><p>Discover fashion brands. Verified brand inventory is coming later.</p></div></div>
       <div class="brand-tiles">${discoveryBrands.map(b => link('/brands/' + slug(b), b + ' ↗', 'brand-tile')).join('')}</div></section>
       <div class="brand-tiles demo-brand-links">${demoBrands.map(b => link('/brands/' + slug(b), b + ' · YAMRAJ demo ↗', 'brand-tile')).join('')}</div>
-      <section class="section atelier-services"><article><span class="kicker">YOUR DESIGN, YOUR DETAILS</span><h2>Customize your own.</h2><p>Bring your measurements, material preferences and references to the atelier.</p>${link('/customize','START A DESIGN REQUEST ↗','btn')}</article><article><span class="kicker">THE STYLE JOURNAL</span><h2>See the details move.</h2><p>Licensed editorial clips for traditional, bridal and jewellery inspiration.</p>${link('/fashion-videos','WATCH STYLE VIDEOS ↗','btn btn-light')}</article></section>
+      <section class="section atelier-services home-services"><article><span class="kicker">YOUR DESIGN, YOUR DETAILS</span><h2>Customize your own.</h2><p>Bring your measurements, material preferences and references to the atelier.</p>${link('/customize','START A DESIGN REQUEST ↗','btn')}</article><article><span class="kicker">THE STYLE JOURNAL</span><h2>See the details move.</h2><p>Licensed editorial clips for traditional, bridal and jewellery inspiration.</p>${link('/fashion-videos','WATCH STYLE VIDEOS ↗','btn btn-light')}</article></section>
       ${section('FRESH FROM THE ATELIER', 'New arrivals.', '/new-arrivals', products.filter(p => p.isNew && p.inventory > 0).slice(0, 4))}
-      <section class="occasion-band"><div><span class="kicker">THE CELEBRATION EDIT</span><h2>Wedding and festive styles.</h2>
+      <section class="occasion-band home-occasion-band"><div><span class="kicker">THE CELEBRATION EDIT</span><h2>Wedding and festive styles.</h2>
       ${link('/category/wedding-wear', 'EXPLORE THE EDIT ↗', 'btn btn-light')}</div>
       <img loading="lazy" src="${image(photos[4], 1200)}" alt="Editorial wedding fashion reference"></section>
       ${section('AFTER DARK', 'Party wear.', '/category/party-wear', products.filter(p => p.category === 'Party Wear' && p.inventory > 0))}
       ${section('THE ETHNIC EDIT', 'Premium ethnic wear.', '/category-group/ethnic-wear', products.filter(p => ['Sarees','Lehengas','Kurtis'].includes(p.category) && p.inventory > 0))}
       ${section('THE MOST LOVED', 'Bestselling fashion.', '/best-sellers', products.filter(p => p.bestseller && p.inventory > 0))}
-      <section class="section atelier-note"><span class="kicker">CUSTOMER FAVOURITES</span>
+      <section class="section atelier-note home-editor-note"><span class="kicker">CUSTOMER FAVOURITES</span>
       <blockquote>“Style should feel like a return to yourself.”</blockquote>
       <p>Our editorial point of view. Verified customer reviews will appear when available.</p>
       ${link('/trending', 'EXPLORE TRENDING ↗')}</section>
@@ -49,7 +49,7 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
 
   function listing(title, subtitle, base, initialCategory = 'All', initialSub = 'All', mode = 'all') {
     let limit = 24;
-    const fields = { q:'', brand:'All', category:initialCategory, subcategory:initialSub, quality:'All', size:'All',
+    const fields = { q:getSearchQuery(), brand:'All', category:initialCategory, subcategory:initialSub, quality:'All', size:'All',
       color:'All', fabric:'All', occasion:'All', min:0, max:50000, discount:false, available:false,
       isNew:mode === 'new', bestseller:mode === 'best', trending:mode === 'trending', sort:'featured' };
     const values = key => [...new Set(base.flatMap(p => Array.isArray(p[key]) ? p[key] : [p[key]]).filter(Boolean))].sort();
@@ -76,6 +76,7 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
       </form><p class="fine" id="fashion-count" aria-live="polite"></p>
       <div id="fashion-results"></div><button type="button" class="btn load-more" id="fashion-more">Show more styles</button></main>`);
     const form = document.querySelector('#fashion-filters');
+    form.elements.q.value = getSearchQuery();
     const results = document.querySelector('#fashion-results');
     const more = document.querySelector('#fashion-more');
     const sync = () => {
@@ -88,12 +89,12 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
       }
     };
     const update = () => {
-      let out = base.filter(p => p.price >= 1500 && p.price <= 30000 && (p.name + ' ' + (p.subcategory || '') + ' ' + p.category + ' ' + (p.brand || '') + ' ' + (p.fabric || '')).toLowerCase().includes(fields.q.toLowerCase()) &&
+      let out = base.filter(p => p.price >= 1500 && p.price <= 30000 && [p.name,p.subcategory,p.category,p.brand,p.fabric,p.occasion,...(p.colors||[]),...(p.tags||[])].filter(Boolean).join(' ').toLocaleLowerCase().includes(fields.q.toLocaleLowerCase()) &&
         ['brand','category','subcategory','quality','fabric','occasion'].every(k => fields[k] === 'All' || fields[k] === p[k]) &&
         (fields.size === 'All' || (p.sizes || []).includes(fields.size)) &&
         (fields.color === 'All' || (p.colors || []).includes(fields.color)) &&
         p.price >= fields.min && p.price <= fields.max &&
-        (!fields.discount || p.compare_price > p.price) && (!fields.available || p.inventory > 0) &&
+        (!fields.discount || (p.demo !== true && p.compare_price > p.price)) && (!fields.available || p.inventory > 0) &&
         (!fields.isNew || p.isNew) && (!fields.bestseller || p.bestseller) && (!fields.trending || p.trending));
       if (fields.sort === 'price-asc') out.sort((a,b) => a.price - b.price);
       if (fields.sort === 'price-desc') out.sort((a,b) => b.price - a.price);
@@ -150,15 +151,22 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
           all.filter(p => p.price <= limit && (!season || season.includes(p.fabric))));
         return true;
       }
+      const aliases = {
+        'suits':['Salwar Suits'], 'salwar-kameez':['Salwar Suits'], 'suit-sets':['Salwar Suits'],
+        'anarkali-suits':['Anarkali'], 'daily-wear':['Daily Wear','Everyday Kurtis'],
+        'bangles-and-choodiyan':['Bangles'], 'choodiyan':['Bangles'], 'kangan':['Bangles'], 'jhumka':['Earrings'], 'jhumkas':['Earrings'],
+        'other-womens-fashion-accessories':['Accessories'],
+        'jewellery-sets':[], 'jewelry-sets':[]
+      };
       const direct = fashionCategories.find(c => slug(c) === key);
       const tag = all.flatMap(p => [...(p.tags || []), p.subcategory || '']).find(t => slug(t) === key);
       const special = { 'wedding-wear': 'Wedding Wear', 'party-wear':'Party Wear' };
+      const labels = aliases[key] || [direct || tag || special[key]].filter(Boolean);
       const label = direct || tag || special[key] ||
         getCatalog().filter(p => p.legacy).map(p => p.category).find(c => slug(c) === key);
-      if (label) {
-        let base = all.filter(p => p.category === label || p.subcategory === label || (p.tags || []).includes(label));
-        if (!base.length) base = getCatalog().filter(p => p.legacy && p.category === label);
-        listing(label, 'Explore this illustrative fashion collection.', base); return true;
+      if (label || Object.hasOwn(aliases,key)) {
+        const base = all.filter(p => labels.some(name => p.category === name || p.subcategory === name || (p.tags || []).includes(name)));
+        listing(label || key.replaceAll('-',' '), 'Explore this illustrative fashion collection.', base); return true;
       }
     }
     const group = path.match(/^\/category-group\/([^/]+)$/);
