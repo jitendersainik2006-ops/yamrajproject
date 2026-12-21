@@ -1,13 +1,14 @@
 export const categoryGroups = [
-  { name: 'Ethnic Wear', items: ['Sarees','Kurtis','Anarkali','Salwar Suits','Sharara','Gharara','Lehengas','Chaniya Choli','Dupattas'] },
+  { name: 'Ethnic Wear', items: ['Sarees','Banarasi Sarees','Rajasthani Sarees','Punjabi Suits','Salwar Kameez','Patiala Suits','Anarkali Suits','Kurtis','Lehengas','Gharara Suits','Sharara Suits','Dupattas','Blouse Designs','Traditional Skirts','Anarkali','Salwar Suits','Sharara','Gharara','Chaniya Choli'] },
   { name: 'Western Wear', items: ['Dresses','Tops','Jeans','Trousers','Skirts','Jumpsuits','Co-ord Sets','Shirts','Blazers'] },
-  { name: 'Occasion Wear', items: ['Wedding Wear','Bridal Wear','Party Wear','Festive Wear','Engagement Wear','Reception Wear'] },
+  { name: 'Occasion Wear', items: ['Bridal Wear','Wedding Wear','Haldi','Mehndi','Sangeet','Reception','Festival Wear','Party Wear','Daily Wear','Office Wear','Casual Wear','Family Functions','Festive Wear','Engagement Wear','Reception Wear'] },
   { name: 'Daily Wear', items: ['Casual Wear','Office Wear','Cotton Wear','Nightwear','Loungewear','Everyday Kurtis'] },
   { name: 'Collections', items: ['New Arrivals','Best Sellers','Trending Now','Premium Collection','Summer Collection','Winter Collection','Under ₹2,500','Under ₹6,000'] },
-  { name: 'Accessories', items: ['Handbags','Clutches','Earrings','Necklaces','Bangles','Bracelets','Watches','Sunglasses','Belts','Hair Accessories'] },
-  { name: 'Footwear', items: ['Heels','Flats','Sandals','Sneakers','Juttis'] }
-  ,{ name: 'Regional Indian', items: ['Punjabi Patiala Suits','Phulkari','Punjabi Juttis','Haryanvi Traditional','Rajasthani Poshak','Bandhani','Gota Patti','Ghagra Choli','Gujarati Traditional','Bengali Sarees','South Indian Sarees','Maharashtrian Traditional','Kashmiri Fashion','Regional Indian'] }
-  ,{ name: 'Jewellery', items: ['Earrings','Necklaces','Bangles and Choodiyan','Bracelets','Rings','Anklets','Bridal Jewellery','Silver Jewellery','Gold-Plated Jewellery','Premium Artificial Jewellery'] }
+  { name: 'Accessories', items: ['Handbags','Clutches','Wallets','Women’s Sunglasses','Watches','Belts','Hair Accessories','Hair Clips','Hair Bands'] },
+  { name: 'Footwear', items: ['Footwear','Punjabi Juttis','Mojaris','Sandals','Heels','Flats','Women’s Shoes','Sneakers','Juttis'] },
+  { name: 'Regional Indian', items: ['Punjabi Patiala Suits','Phulkari','Punjabi Juttis','Haryanvi Traditional','Rajasthani Poshak','Bandhani','Gota Patti','Ghagra Choli','Gujarati Traditional','Bengali Sarees','South Indian Sarees','Maharashtrian Traditional','Kashmiri Fashion','Regional Indian'] },
+  { name: 'Jewellery', items: ['Earrings','Jhumkas','Stud Earrings','Necklaces','Traditional Haar','Jewellery Sets','Mangalsutra','Maang Tikka','Matha Patti','Nose Rings','Nath','Bangles','Choodiyan','Kangan','Bracelets','Rings','Anklets / Payal','Toe Rings','Sindoor','Bichhiya','Bangles and Choodiyan','Anklets','Bridal Jewellery','Silver Jewellery','Gold-Plated Jewellery','Premium Artificial Jewellery'] },
+  { name: 'Regional Collections', items: ['Rajasthani Fashion','Haryanvi Fashion','Punjabi Fashion','Gujarati Fashion','South Indian Fashion','Bengali Fashion','Maharashtrian Fashion','Other Indian Regional Fashion'] }
 ];
 
 // Unsplash images are editorial/demo styling references, not photographs of the seeded products.
@@ -47,4 +48,4 @@ export const demoProducts = specs.map(([category,name,price,fabric,occasion],ind
   demo: true
 }));
 
-export const categoryNames = categoryGroups.flatMap(group => group.items);
+export const categoryNames = [...new Set(categoryGroups.flatMap(group => group.items))];

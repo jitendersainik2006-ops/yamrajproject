@@ -17,6 +17,16 @@ npm start
 
 Open `http://localhost:3000`. Data persists in `data/store.sqlite`, created on first launch.
 
+To preview the static production build separately, build first and then run:
+
+```powershell
+$env:PUBLIC_BASE_PATH = '/yamrajproject'
+npm run build
+npm run preview -- --host 127.0.0.1 --port 4173
+```
+
+Open `http://127.0.0.1:4173/yamrajproject/`. This preview serves static files only; it does not start or connect the Node/SQLite API.
+
 ## Static frontend build
 
 `npm run build` writes the public frontend into `dist/`. For the GitHub Pages project site, set `PUBLIC_BASE_PATH=/yamrajproject`; the deployment workflow gets this path from GitHub Pages metadata. The build prefixes static assets and app navigation with the repository path. A `404.html` redirect restores client-side routes after a direct visit or refresh.

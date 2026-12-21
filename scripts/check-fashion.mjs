@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { fashionProducts, fashionCategories, salwarSubcategories, discoveryBrands } from '../public/fashion-catalogue.js';
 import { lifestyleProducts } from '../public/lifestyle-catalogue.js';
-import { demoProducts } from '../public/catalog-data.js';
+import { demoProducts, categoryGroups, categoryNames } from '../public/catalog-data.js';
 import { findStockAlternative } from '../public/stock-match.js';
 import { qualityTier } from '../public/quality-tier.js';
 
@@ -12,6 +12,9 @@ assert.equal(new Set(fashionProducts.map(p => p.name)).size, 500);
 assert.deepEqual(fashionCategories.map(c => fashionProducts.filter(p => p.category === c).length), expected);
 assert.equal(salwarSubcategories.length, 13);
 assert.equal(discoveryBrands.length, 7);
+assert.equal(new Set(categoryNames).size,categoryNames.length,'Navigation category names should be unique.');
+for(const name of ['Banarasi Sarees','Salwar Kameez','Patiala Suits','Blouse Designs','Traditional Skirts','Rajasthani Fashion','Haryanvi Fashion','Gujarati Fashion','Haldi','Mehndi','Sangeet','Jhumkas','Stud Earrings','Jewellery Sets','Mangalsutra','Kangan','Anklets / Payal','Wallets','Mojaris','Women’s Sunglasses'])assert.ok(categoryNames.includes(name),`Missing requested women’s category: ${name}`);
+assert.ok(categoryGroups.every(group=>group.items.every(item=>categoryNames.includes(item))));
 for (const p of fashionProducts) {
   for (const key of ['id','name','category','subcategory','brand','description','fabric','occasion','badge'])
     assert.ok(typeof p[key] === 'string' && p[key].length, p.id + ' missing ' + key);

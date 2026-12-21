@@ -156,7 +156,19 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
         'anarkali-suits':['Anarkali'], 'daily-wear':['Daily Wear','Everyday Kurtis'],
         'bangles-and-choodiyan':['Bangles'], 'choodiyan':['Bangles'], 'kangan':['Bangles'], 'jhumka':['Earrings'], 'jhumkas':['Earrings'],
         'other-womens-fashion-accessories':['Accessories'],
-        'jewellery-sets':[], 'jewelry-sets':[]
+        'punjabi-suits':['Punjabi Patiala Suits','Phulkari'], 'patiala-suits':['Punjabi Patiala Suits'],
+        'festival-wear':['Festive Wear'], 'reception':['Reception Wear'], 'haldi':['Wedding Wear','Festive Wear'],
+        'mehndi':['Wedding Wear','Festive Wear'], 'sangeet':['Wedding Wear','Party Wear'], 'family-functions':['Wedding Wear','Festive Wear','Party Wear'],
+        'jhumkas':['Earrings'], 'stud-earrings':['Earrings'], 'traditional-haar':['Necklaces'],
+        'hair-clips':['Hair Accessories'], 'hair-bands':['Hair Accessories'], 'women-s-sunglasses':['Sunglasses'],
+        'anklets-payal':['Anklets'], 'mojaris':['Juttis'], 'womens-shoes':['Heels','Flats','Sandals','Sneakers','Juttis'],
+        'rajasthani-fashion':['Rajasthani Poshak','Bandhani','Gota Patti','Ghagra Choli'],
+        'haryanvi-fashion':['Haryanvi Traditional'], 'punjabi-fashion':['Punjabi Patiala Suits','Phulkari','Punjabi Juttis'],
+        'gujarati-fashion':['Gujarati Traditional','Bandhani','Ghagra Choli'], 'south-indian-fashion':['South Indian Sarees'],
+        'bengali-fashion':['Bengali Sarees'], 'maharashtrian-fashion':['Maharashtrian Traditional'],
+        'other-indian-regional-fashion':['Kashmiri Fashion','Regional Indian'],
+        'rajasthani-sarees':[], 'traditional-skirts':[], 'wallets':[], 'jewellery-sets':[], 'jewelry-sets':[],
+        'mangalsutra':[], 'maang-tikka':[], 'matha-patti':[], 'nose-rings':[], 'nath':[], 'toe-rings':[], 'sindoor':[], 'bichhiya':[]
       };
       const direct = fashionCategories.find(c => slug(c) === key);
       const tag = all.flatMap(p => [...(p.tags || []), p.subcategory || '']).find(t => slug(t) === key);
@@ -179,10 +191,10 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
             .map(([route,label]) => link(route, label + ' ↗', 'collection-chip')).join('')}</div></main>`);
         return true;
       }
-      const labels = ['Ethnic Wear','Western Wear','Occasion Wear','Daily Wear','Accessories','Footwear'];
+      const labels = ['Ethnic Wear','Western Wear','Occasion Wear','Daily Wear','Accessories','Footwear','Regional Indian','Jewellery','Regional Collections'];
       const label = labels.find(c => slug(c) === group[1]);
       if (label) {
-        const base = all.filter(p => p.category === label || (p.tags || []).includes(label));
+        const base = label === 'Regional Collections' ? all.filter(p => p.category === 'Regional Indian') : all.filter(p => p.category === label || (p.tags || []).includes(label));
         listing(label, 'Explore this curated demo collection.', base); return true;
       }
     }

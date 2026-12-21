@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "check": "node --check server.js && node --check public/app.js && node --check public/catalog-data.js && node --check public/trending-slider.js && node --check public/runtime-config.js && node --check public/fashion-ui.js && node --check public/fashion-videos.js && node --check public/lifestyle-catalogue.js && node --check public/quality-tier.js && node --check public/stock-match.js && node --check public/customization-ui.js && node --check public/customization-admin.js && node scripts/check-fashion.mjs && node scripts/check-backend.mjs && node --check build.mjs",
+    "preview": "node scripts/preview.mjs",
+    "check": "node --check server.js && node --check public/app.js && node --check public/catalog-data.js && node --check public/trending-slider.js && node --check public/runtime-config.js && node --check public/fashion-ui.js && node --check public/fashion-videos.js && node --check public/lifestyle-catalogue.js && node --check public/quality-tier.js && node --check public/stock-match.js && node --check public/customization-ui.js && node --check public/customization-admin.js && node scripts/check-fashion.mjs && node scripts/check-backend.mjs && node --check build.mjs && node --check scripts/preview.mjs",
     "test": "node scripts/check-fashion.mjs && node scripts/check-backend.mjs",
     "build": "node build.mjs",
     "test:browser": "node scripts/check-browser.mjs"
