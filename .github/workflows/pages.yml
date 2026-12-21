@@ -32,6 +32,7 @@ jobs:
         env:
           PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           PUBLIC_ASSET_VERSION: ${{ github.sha }}
+          AAVYA_API_BASE: ${{ vars.AAVYA_API_BASE }}
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

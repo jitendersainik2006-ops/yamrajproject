@@ -49,3 +49,19 @@ Visit `http://localhost:3000/admin` and sign in as `admin`. If `ADMIN_PASSWORD` 
 ## Integrations not configured
 
 There is no online payment provider, email delivery, carrier/fulfilment integration, customer account system, external identity provider, or deployed database service configured. Checkout records a cash-on-delivery order in the local SQLite database only; it does not charge a payment method. Contact form acknowledgement does not send an email. For production, configure and test these services, deploy behind HTTPS, set secure environment secrets, and review privacy, tax, shipping and consumer policies for the operating business.
+# Backend deployment (Railway Free)
+
+The Node server uses the built-in `node:sqlite` module and stores customization uploads beside the configured database. Railway is the current low-cost option that can run this existing server without converting it to a Worker API. Its Free plan currently includes usage credits and one 0.5 GB persistent volume; services may sleep while idle. Confirm the current limits in the [Railway pricing page](https://railway.com/pricing) before creating a service.
+
+1. Deploy this repository as a Railway service. The included `railway.json` selects `npm start` and checks `/api/health`.
+2. Attach a persistent volume mounted at `/data` (the free allowance is 0.5 GB).
+3. Add these service variables in Railway's private variable settings:
+   - `NODE_ENV=production`
+   - `DB_PATH=/data/store.sqlite`
+   - `FRONTEND_ORIGIN=https://jitendersainik2006-ops.github.io`
+   - `ADMIN_PASSWORD` set to a unique long password
+   - `SESSION_SECRET` set to a separate random secret
+4. Wait for the service health check to pass, then set the public service URL (without a trailing slash) as the GitHub repository variable `AAVYA_API_BASE`. This is a public API origin, not a secret.
+5. Rerun the Pages workflow. The frontend sends API requests to that URL. Production session cookies use `SameSite=None; Secure` so cross-origin requests from GitHub Pages can include them.
+
+Do not commit production passwords, session secrets, customer uploads, or a live database. Password recovery and email delivery remain unavailable until a verified email service is configured. Checkout records orders as payment due on delivery; no online payment provider is configured.
