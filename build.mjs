@@ -15,7 +15,7 @@ const basePath = (process.env.PUBLIC_BASE_PATH || '').replace(/\/$/, '');
 const assetVersion = process.env.PUBLIC_ASSET_VERSION || 'dev';
 const indexPath = join(output, 'index.html');
 let html = await readFile(indexPath, 'utf8');
-for (const asset of ['styles.css', 'runtime-config.js', 'app.js']) {
+for (const asset of ['styles.css', 'runtime-config.js', 'app.js', 'favicon.svg']) {
   html = html.replaceAll(`"/${asset}"`, `"${basePath}/${asset}?v=${assetVersion}"`);
 }
 await writeFile(indexPath, html);

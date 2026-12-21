@@ -137,6 +137,6 @@ export const fashionProducts = collections.flatMap((group, groupIndex) =>
   })
 );
 export const fashionCategories = collections.map(group => group.category);
-export const suitSubcategories = collections[0].cuts;
+export const salwarSubcategories = collections[0].cuts;
 export const discoveryBrands = ['Biba','W','Libas','Aurelia','Fabindia','AND','Global Desi'];
 export const demoBrands = labels;

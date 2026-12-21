@@ -4,3 +4,9 @@ data/*.sqlite-wal
 node_modules/
 dist/
 .env
+
+# Local test uploads and generated browser evidence
+/public/uploads/
+/artifacts/
+/tatus -sb
+/ersjitendersaini2006DocumentsCodex2026-12-16project-premium-e-commerce-website-kaveworkyamrajproject*

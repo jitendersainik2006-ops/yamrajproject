@@ -1,4 +1,4 @@
-import { fashionCategories, suitSubcategories, discoveryBrands, demoBrands } from './fashion-catalogue.js';
+import { fashionCategories, discoveryBrands, demoBrands } from './fashion-catalogue.js';
 import { trendingSlider } from './trending-slider.js';
 import { fashionVideosPage } from './fashion-videos.js';
 
@@ -99,7 +99,7 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
       if (fields.sort === 'price-desc') out.sort((a,b) => b.price - a.price);
       if (fields.sort === 'name') out.sort((a,b) => a.name.localeCompare(b.name));
       document.querySelector('#fashion-count').textContent = out.length + ' styles · showing ' + Math.min(limit, out.length);
-      results.innerHTML = productGrid(out.slice(0, limit));
+      results.innerHTML = out.length ? productGrid(out.slice(0, limit)) : '<div class="empty"><h2>No sample items in this selection.</h2><p>This category or filter has no catalogue records right now. No stock or product has been invented for it.</p></div>';
       more.hidden = out.length <= limit;
       bind(results); reveal();
     };

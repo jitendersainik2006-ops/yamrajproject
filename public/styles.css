@@ -706,12 +706,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .occasion-band img { max-height:420px; }
   .premium-filters { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .mobile-drawer { overflow-y:auto; }
-  .mobile-drawer details { border-bottom:1px solid #ffffff33; }
-  .mobile-drawer summary { padding:13px 0; font:27px var(--serif); cursor:pointer; list-style:none; }
-  .mobile-drawer summary:after { content:'+'; float:right; font:18px var(--sans); }
-  .mobile-drawer details[open] summary:after { content:'−'; }
-  .mobile-drawer details div { display:grid; grid-template-columns:1fr 1fr; gap:0 15px; padding-bottom:12px; }
-  .mobile-drawer details a { padding:9px 0; font:13px var(--sans); }
+  .mobile-category { border-bottom:1px solid #ffffff33; }
+  .mobile-category-toggle { width:100%; padding:13px 0; border:0; background:transparent; color:inherit; text-align:left; font:27px var(--serif); cursor:pointer; }
+  .mobile-category-toggle:after { content:'+'; float:right; font:18px var(--sans); }
+  .mobile-category-toggle[aria-expanded="true"]:after { content:'−'; }
+  .mobile-category-links { display:grid; grid-template-columns:1fr 1fr; gap:0 15px; padding-bottom:12px; }
+  .mobile-category-links a { padding:9px 0; font:13px var(--sans); }
 }
 @media(max-width:400px) {
   .premium-filters { grid-template-columns:1fr 1fr; }

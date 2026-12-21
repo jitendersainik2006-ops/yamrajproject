@@ -65,3 +65,12 @@ The Node server uses the built-in `node:sqlite` module and stores customization 
 5. Rerun the Pages workflow. The frontend sends API requests to that URL. Production session cookies use `SameSite=None; Secure` so cross-origin requests from GitHub Pages can include them.
 
 Do not commit production passwords, session secrets, customer uploads, or a live database. Password recovery and email delivery remain unavailable until a verified email service is configured. Checkout records orders as payment due on delivery; no online payment provider is configured.
+
+## Local implementation status
+
+- Account APIs support registration, sign-in, profile, saved addresses, account-scoped order history, and SQLite-backed cart/wishlist state. Password recovery remains unavailable without verified email delivery.
+- Customization requests save private reference files outside the public directory with restrictive file permissions. Admins can set status, a ₹1,500–₹30,000 quote, and a customer-visible update.
+- COD creates a local SQLite order and decrements verified non-demo inventory inside a write transaction. It does not arrange shipping, collect payment, send an email, or start fulfilment. Online payment, coupons, returns/refunds, banners, per-variant inventory, and product-image upload workflows are not configured.
+- API origin enforcement and in-memory request/login rate limits are implemented. The rate limiter is per process, resets on restart, and needs trusted proxy configuration for accurate client IPs behind a reverse proxy. It is not a substitute for a production WAF or multi-instance rate-limit store.
+- Production startup requires `SESSION_SECRET`, `ADMIN_PASSWORD`, and an exact HTTPS `FRONTEND_ORIGIN`.
+- The 500 fashion and 120 fashion-adjacent records are generated demo concepts. Across the full sample catalogue, only 28 image IDs are used; prices, descriptions, sizes, availability and imagery are not supplier-verified.

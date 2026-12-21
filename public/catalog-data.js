@@ -8,9 +8,6 @@ export const categoryGroups = [
   { name: 'Footwear', items: ['Heels','Flats','Sandals','Sneakers','Juttis'] }
   ,{ name: 'Regional Indian', items: ['Punjabi Patiala Suits','Phulkari','Punjabi Juttis','Haryanvi Traditional','Rajasthani Poshak','Bandhani','Gota Patti','Ghagra Choli','Gujarati Traditional','Bengali Sarees','South Indian Sarees','Maharashtrian Traditional','Kashmiri Fashion','Regional Indian'] }
   ,{ name: 'Jewellery', items: ['Earrings','Necklaces','Bangles and Choodiyan','Bracelets','Rings','Anklets','Bridal Jewellery','Silver Jewellery','Gold-Plated Jewellery','Premium Artificial Jewellery'] }
-  ,{ name: 'Beauty', items: ['Skincare','Makeup','Haircare','Perfumes','Beauty Accessories'] }
-  ,{ name: 'Kitchen and Dining', items: ['Cookware','Kitchen Appliances','Dinner Sets','Tea Sets','Storage','Organizers','Kitchen Tools','Bakeware'] }
-  ,{ name: 'Home and Lifestyle', items: ['Home Decor','Bedsheets','Curtains','Home Accessories','Premium Lifestyle'] }
 ];
 
 // Unsplash images are editorial/demo styling references, not photographs of the seeded products.
@@ -45,7 +42,7 @@ export const demoProducts = specs.map(([category,name,price,fabric,occasion],ind
   fabric,
   occasion,
   inventory: 4 + index % 8,
-  rating: 4.2 + (index % 8) / 10,
+  rating: 0,
   badge: index % 7 === 0 ? 'DEMO BESTSELLER' : index % 5 === 0 ? 'DEMO NEW' : 'DEMO STYLE',
   demo: true
 }));

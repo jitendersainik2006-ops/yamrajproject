@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { fashionProducts, fashionCategories, suitSubcategories, discoveryBrands } from '../public/fashion-catalogue.js';
+import { fashionProducts, fashionCategories, salwarSubcategories, discoveryBrands } from '../public/fashion-catalogue.js';
 import { lifestyleProducts } from '../public/lifestyle-catalogue.js';
 import { demoProducts } from '../public/catalog-data.js';
 import { findStockAlternative } from '../public/stock-match.js';
@@ -10,7 +10,7 @@ assert.equal(fashionProducts.length, 500);
 assert.equal(new Set(fashionProducts.map(p => p.id)).size, 500);
 assert.equal(new Set(fashionProducts.map(p => p.name)).size, 500);
 assert.deepEqual(fashionCategories.map(c => fashionProducts.filter(p => p.category === c).length), expected);
-assert.equal(suitSubcategories.length, 13);
+assert.equal(salwarSubcategories.length, 13);
 assert.equal(discoveryBrands.length, 7);
 for (const p of fashionProducts) {
   for (const key of ['id','name','category','subcategory','brand','description','fabric','occasion','badge'])
@@ -20,7 +20,11 @@ for (const p of fashionProducts) {
   assert.ok(p.images.every(id => /^photo-[a-z0-9-]+$/.test(id)), p.id);
 }
 const all=[...fashionProducts,...lifestyleProducts,...demoProducts];
-assert.equal(lifestyleProducts.length,192);
+const distinctImageIds=new Set(all.flatMap(p=>p.images||[p.image]));
+assert.ok(distinctImageIds.size<fashionProducts.length,'The synthetic catalogue must not be mistaken for individually photographed products.');
+assert.equal(lifestyleProducts.length,120);
+assert.ok(all.every(p=>!(/^(Beauty|Kitchen and Dining|Home and Lifestyle)$/.test(p.category))),'The storefront catalogue stays within women’s fashion, accessories, footwear and jewellery.');
+assert.ok(all.every(p=>!/\b(menswear|men’s fashion|men’s wear)\b/i.test(p.category+' '+p.subcategory)),'No menswear department exists.');
 assert.equal(new Set(all.map(p=>p.id)).size,all.length);
 assert.ok(all.every(p=>p.price>=1500&&p.price<=30000),'Every demo product must satisfy the price range.');
 assert.deepEqual([qualityTier(1500),qualityTier(2500),qualityTier(2501),qualityTier(6000),qualityTier(6001),qualityTier(15000),qualityTier(15001)],['Entry premium','Entry premium','Stylish premium','Stylish premium','Designer','Designer','Luxury']);
@@ -29,4 +33,4 @@ const similar={...out,id:'available',price:5300,inventory:3};
 assert.equal(findStockAlternative(out,[out,similar])?.id,'available');
 assert.equal(findStockAlternative(out,[out,{...similar,id:'invalid-price',price:31000}]),null);
 assert.equal(findStockAlternative(out,[out,{...similar,id:'wrong-category',category:'Cookware',subcategory:'Cookware',fabric:'Steel',occasion:'Kitchen',colors:['Black'],price:5000}]),null);
-console.log(`Catalogue verified: ${fashionProducts.length} fashion styles, ${lifestyleProducts.length} lifestyle styles and ${demoProducts.length} base concepts. Price range and stock matching pass.`);
+console.log(`Catalogue verified: ${fashionProducts.length} generated fashion concepts, ${lifestyleProducts.length} generated lifestyle concepts and ${demoProducts.length} base concepts. Only ${distinctImageIds.size} image IDs are reused; these are demo records, not verified unique product photographs. Price range and stock matching pass.`);
