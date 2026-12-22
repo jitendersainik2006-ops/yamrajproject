@@ -1,6 +1,6 @@
 export const categoryGroups = [
-  { name: 'Ethnic Wear', items: ['Sarees','Banarasi Sarees','Rajasthani Sarees','Punjabi Suits','Salwar Kameez','Patiala Suits','Anarkali Suits','Kurtis','Lehengas','Gharara Suits','Sharara Suits','Dupattas','Blouse Designs','Traditional Skirts','Anarkali','Salwar Suits','Sharara','Gharara','Chaniya Choli'] },
-  { name: 'Western Wear', items: ['Dresses','Tops','Jeans','Trousers','Skirts','Jumpsuits','Co-ord Sets','Shirts','Blazers'] },
+  { name: 'Ethnic Wear', items: ['Sarees','Banarasi Sarees','Designer Sarees','Cotton Sarees','Silk Sarees','Rajasthani Sarees','Punjabi Suits','Salwar Kameez','Patiala Suits','Anarkali Suits','Kurtis','Lehengas','Gharara Suits','Sharara Suits','Dupattas','Blouse Designs','Traditional Skirts','Anarkali','Salwar Suits','Sharara','Gharara','Chaniya Choli'] },
+  { name: 'Western Wear', items: ['Western Dresses','Tops and Bottoms','Dresses','Tops','Jeans','Trousers','Skirts','Jumpsuits','Co-ord Sets','Shirts','Blazers'] },
   { name: 'Occasion Wear', items: ['Bridal Wear','Wedding Wear','Haldi','Mehndi','Sangeet','Reception','Festival Wear','Party Wear','Daily Wear','Office Wear','Casual Wear','Family Functions','Festive Wear','Engagement Wear','Reception Wear'] },
   { name: 'Daily Wear', items: ['Casual Wear','Office Wear','Cotton Wear','Nightwear','Loungewear','Everyday Kurtis'] },
   { name: 'Collections', items: ['New Arrivals','Best Sellers','Trending Now','Premium Collection','Summer Collection','Winter Collection','Under ₹2,500','Under ₹6,000'] },

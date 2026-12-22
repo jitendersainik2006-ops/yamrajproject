@@ -167,6 +167,8 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
         'gujarati-fashion':['Gujarati Traditional','Bandhani','Ghagra Choli'], 'south-indian-fashion':['South Indian Sarees'],
         'bengali-fashion':['Bengali Sarees'], 'maharashtrian-fashion':['Maharashtrian Traditional'],
         'other-indian-regional-fashion':['Kashmiri Fashion','Regional Indian'],
+        'designer-sarees':['Sarees'], 'western-dresses':['Western Dresses'],
+        'tops-and-bottoms':['Tops and Bottoms'], 'payal':['Anklets'],
         'rajasthani-sarees':[], 'traditional-skirts':[], 'wallets':[], 'jewellery-sets':[], 'jewelry-sets':[],
         'mangalsutra':[], 'maang-tikka':[], 'matha-patti':[], 'nose-rings':[], 'nath':[], 'toe-rings':[], 'sindoor':[], 'bichhiya':[]
       };
@@ -176,8 +178,10 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
       const labels = aliases[key] || [direct || tag || special[key]].filter(Boolean);
       const label = direct || tag || special[key] ||
         getCatalog().filter(p => p.legacy).map(p => p.category).find(c => slug(c) === key);
+      const fabricFilter = key === 'cotton-sarees' ? p => /cotton/i.test(`${p.fabric || ''} ${p.subcategory || ''}`) :
+        key === 'silk-sarees' ? p => /silk/i.test(`${p.fabric || ''} ${p.subcategory || ''}`) : null;
       if (label || Object.hasOwn(aliases,key)) {
-        const base = all.filter(p => labels.some(name => p.category === name || p.subcategory === name || (p.tags || []).includes(name)));
+        const base = all.filter(p => (fabricFilter ? (p.category === 'Sarees' && fabricFilter(p)) : labels.some(name => p.category === name || p.subcategory === name || (p.tags || []).includes(name))));
         listing(label || key.replaceAll('-',' '), 'Explore this illustrative fashion collection.', base); return true;
       }
     }

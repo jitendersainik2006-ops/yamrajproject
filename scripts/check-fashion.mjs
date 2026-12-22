@@ -13,7 +13,7 @@ assert.deepEqual(fashionCategories.map(c => fashionProducts.filter(p => p.catego
 assert.equal(salwarSubcategories.length, 13);
 assert.equal(discoveryBrands.length, 7);
 assert.equal(new Set(categoryNames).size,categoryNames.length,'Navigation category names should be unique.');
-for(const name of ['Banarasi Sarees','Salwar Kameez','Patiala Suits','Blouse Designs','Traditional Skirts','Rajasthani Fashion','Haryanvi Fashion','Gujarati Fashion','Haldi','Mehndi','Sangeet','Jhumkas','Stud Earrings','Jewellery Sets','Mangalsutra','Kangan','Anklets / Payal','Wallets','Mojaris','Women’s Sunglasses'])assert.ok(categoryNames.includes(name),`Missing requested women’s category: ${name}`);
+for(const name of ['Banarasi Sarees','Designer Sarees','Cotton Sarees','Silk Sarees','Salwar Kameez','Patiala Suits','Blouse Designs','Traditional Skirts','Western Dresses','Tops and Bottoms','Rajasthani Fashion','Haryanvi Fashion','Gujarati Fashion','Haldi','Mehndi','Sangeet','Jhumkas','Stud Earrings','Jewellery Sets','Mangalsutra','Kangan','Anklets / Payal','Wallets','Mojaris','Women’s Sunglasses'])assert.ok(categoryNames.includes(name),`Missing requested women’s category: ${name}`);
 assert.ok(categoryGroups.every(group=>group.items.every(item=>categoryNames.includes(item))));
 for (const p of fashionProducts) {
   for (const key of ['id','name','category','subcategory','brand','description','fabric','occasion','badge'])
