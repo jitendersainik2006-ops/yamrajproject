@@ -1,0 +1,15 @@
+import { createHmac, timingSafeEqual } from 'node:crypto';
+export class ShiprocketClient {
+ constructor({email=process.env.SHIPROCKET_EMAIL,password=process.env.SHIPROCKET_PASSWORD,baseUrl='https://apiv2.shiprocket.in/v1/external',fetchImpl=fetch}={}){this.email=email||'';this.password=password||'';this.baseUrl=baseUrl;this.fetch=fetchImpl;this.token=null;this.tokenExpiry=0;}
+ get configured(){return Boolean(this.email&&this.password);}
+ async request(path,{method='GET',body,auth=true}={}){if(auth&&(!this.token||Date.now()>this.tokenExpiry))await this.authenticate();const r=await this.fetch(`${this.baseUrl}${path}`,{method,headers:{'content-type':'application/json',...(auth?{authorization:`Bearer ${this.token}`}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});if(!r.ok)throw new Error(`Shiprocket request failed (${r.status}).`);return r.json();}
+ async authenticate(){if(!this.configured)throw new Error('Shiprocket credentials are not configured.');const data=await this.request('/auth/login',{method:'POST',auth:false,body:{email:this.email,password:this.password}});if(typeof data.token!=='string')throw new Error('Shiprocket authentication response is invalid.');this.token=data.token;this.tokenExpiry=Date.now()+8*24*60*60*1000;return true;}
+ serviceability(input={}){if(!input||typeof input!=='object'||Array.isArray(input))throw new Error('Valid postcodes and parcel weight are required.');const {pickupPostcode,deliveryPostcode,weight,cod=false}=input;const validation={keys:Object.keys(input),pickupType:typeof pickupPostcode,deliveryType:typeof deliveryPostcode,weightType:typeof weight,pickupValid:typeof pickupPostcode==='string'&&/^[0-9]{6}$/.test(pickupPostcode),deliveryValid:typeof deliveryPostcode==='string'&&/^[0-9]{6}$/.test(deliveryPostcode),weightValid:typeof weight==='number'&&Number.isFinite(weight)&&weight>0};if(!validation.pickupValid||!validation.deliveryValid||!validation.weightValid)throw new Error('Valid postcodes and parcel weight are required.');return this.request(`/courier/serviceability/?pickup_postcode=${pickupPostcode}&delivery_postcode=${deliveryPostcode}&weight=${weight}&cod=${cod?1:0}`);}
+ createShipment(input){if(!input||!Array.isArray(input.order_items)||!input.order_items.length)throw new Error('Shipment line items are required.');return this.request('/orders/create/adhoc',{method:'POST',body:input});}
+ tracking(awb){if(!/^\d{6,20}$/.test(String(awb)))throw new Error('Invalid AWB.');return this.request(`/courier/track/awb/${encodeURIComponent(awb)}`);}
+ cancel(shipmentId){if(!Number.isSafeInteger(Number(shipmentId))||Number(shipmentId)<=0)throw new Error('Invalid shipment ID.');return this.request('/orders/cancel/shipment/awbs',{method:'POST',body:{awbs:[String(shipmentId)]}});}
+ verifyWebhook(raw,provided,secret=process.env.SHIPROCKET_WEBHOOK_SECRET){if(!Buffer.isBuffer(raw)||!secret||!provided)return false;const expected=createHmac('sha256',secret).update(raw).digest();let actual;try{actual=Buffer.from(provided,'hex');}catch{return false;}return actual.length===expected.length&&timingSafeEqual(actual,expected);}
+}
+
+
+

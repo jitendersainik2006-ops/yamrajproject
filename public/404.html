@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Returning to YAMRAJ</title></head>
 <body>
 <script>
-  const base = '/yamrajproject';
+  const base = '__YAMRAJ_BASE_PATH__';
   const path = location.pathname.startsWith(base) ? location.pathname.slice(base.length) : location.pathname;
   const route = `${path || '/'}${location.search}${location.hash}`;
   location.replace(`${base}/?redirect=${encodeURIComponent(route)}`);

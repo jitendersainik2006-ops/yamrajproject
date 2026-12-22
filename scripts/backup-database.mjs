@@ -1,0 +1,8 @@
+import { DatabaseSync } from 'node:sqlite';
+import { chmod, mkdir, readFile, rename, rm } from 'node:fs/promises';
+import { dirname, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { createHash, randomBytes } from 'node:crypto';
+
+export async function backupDatabase(sourcePath,outputPath){const source=resolve(sourcePath),output=resolve(outputPath);if(source===output)throw Error('Backup destination must be different from DB_PATH.');await mkdir(dirname(output),{recursive:true});const temporary=`${output}.${randomBytes(8).toString('hex')}.tmp`;try{const database=new DatabaseSync(source);try{database.exec(`VACUUM INTO '${temporary.replaceAll("'","''")}'`);}finally{database.close();}await chmod(temporary,0o600);const verify=new DatabaseSync(temporary,{readOnly:true});try{if(verify.prepare('PRAGMA integrity_check').get().integrity_check!=='ok')throw Error('Serialized backup failed SQLite integrity_check.');}finally{verify.close();}const bytes=await readFile(temporary);await rename(temporary,output);return {backup:output,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex'),integrity:'ok',permissions:'owner read/write'};}catch(error){await rm(temporary,{force:true});throw error;}}
+if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){if(!process.argv[2]){console.error('Usage: node scripts/backup-database.mjs <new-backup-file.sqlite>');process.exit(2);}try{console.log(JSON.stringify(await backupDatabase(process.env.DB_PATH||'data/store.sqlite',process.argv[2])));}catch(error){console.error(error.message);process.exitCode=1;}}

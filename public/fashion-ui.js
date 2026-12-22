@@ -2,6 +2,41 @@ import { fashionCategories, discoveryBrands, demoBrands } from './fashion-catalo
 import { trendingSlider } from './trending-slider.js';
 import { fashionVideosPage } from './fashion-videos.js';
 
+const stateDirectory = [
+  ['andhra-pradesh','Andhra Pradesh','AP'],['arunachal-pradesh','Arunachal Pradesh','AR'],['assam','Assam','AS'],['bihar','Bihar','BR'],
+  ['chhattisgarh','Chhattisgarh','CG'],['goa','Goa','GA'],['gujarat','Gujarat','GJ'],['haryana','Haryana','HR'],['himachal-pradesh','Himachal Pradesh','HP'],
+  ['jharkhand','Jharkhand','JH'],['karnataka','Karnataka','KA'],['kerala','Kerala','KL'],['madhya-pradesh','Madhya Pradesh','MP'],['maharashtra','Maharashtra','MH'],
+  ['manipur','Manipur','MN'],['meghalaya','Meghalaya','ML'],['mizoram','Mizoram','MZ'],['nagaland','Nagaland','NL'],['odisha','Odisha','OD'],['punjab','Punjab','PB'],
+  ['rajasthan','Rajasthan','RJ'],['sikkim','Sikkim','SK'],['tamil-nadu','Tamil Nadu','TN'],['telangana','Telangana','TS'],['tripura','Tripura','TR'],
+  ['uttar-pradesh','Uttar Pradesh','UP'],['uttarakhand','Uttarakhand','UK'],['west-bengal','West Bengal','WB'],
+  ['andaman-and-nicobar-islands','Andaman and Nicobar Islands','AN','UT'],['chandigarh','Chandigarh','CH','UT'],
+  ['dadra-and-nagar-haveli-and-daman-and-diu','Dadra and Nagar Haveli and Daman and Diu','DN','UT'],['delhi','Delhi (NCT)','DL','UT'],
+  ['jammu-and-kashmir','Jammu and Kashmir','JK','UT'],['ladakh','Ladakh','LA','UT'],['lakshadweep','Lakshadweep','LD','UT'],['puducherry','Puducherry','PY','UT']
+].map(([slug,name,mark,type='State'])=>({slug,name,mark,type}));
+const stateCities = {
+  'andhra-pradesh': ['Visakhapatnam','Vijayawada','Tirupati'],
+  'arunachal-pradesh': ['Itanagar'], assam: ['Guwahati','Dibrugarh'], bihar: ['Patna','Gaya'],
+  chhattisgarh: ['Raipur','Bilaspur'], goa: ['Panaji','Margao'], gujarat: ['Ahmedabad','Surat','Vadodara'],
+  rajasthan: ['Jaipur','Udaipur','Jodhpur','Bikaner','Jaisalmer','Kota','Ajmer','Pushkar'],
+  punjab: ['Amritsar','Ludhiana','Patiala','Jalandhar','Bathinda'],
+  haryana: ['Rohtak','Hisar','Gurugram','Karnal','Kurukshetra','Panipat'],
+  'himachal-pradesh': ['Shimla','Dharamshala'], jharkhand: ['Ranchi','Jamshedpur'], karnataka: ['Bengaluru','Mysuru'],
+  kerala: ['Thiruvananthapuram','Kochi','Kozhikode'], 'madhya-pradesh': ['Bhopal','Indore','Jabalpur'],
+  maharashtra: ['Mumbai','Pune','Nagpur'], manipur: ['Imphal'], meghalaya: ['Shillong'], mizoram: ['Aizawl'],
+  nagaland: ['Kohima','Dimapur'], odisha: ['Bhubaneswar','Cuttack'], sikkim: ['Gangtok'],
+  'tamil-nadu': ['Chennai','Coimbatore','Madurai'], telangana: ['Hyderabad','Warangal'], tripura: ['Agartala'],
+  'uttar-pradesh': ['Lucknow','Varanasi','Kanpur'], uttarakhand: ['Dehradun','Gairsain'], 'west-bengal': ['Kolkata','Darjeeling'],
+  'andaman-and-nicobar-islands': ['Sri Vijaya Puram'], chandigarh: ['Chandigarh'],
+  'dadra-and-nagar-haveli-and-daman-and-diu': ['Silvassa','Daman','Diu'], delhi: ['New Delhi'],
+  'jammu-and-kashmir': ['Srinagar','Jammu'], ladakh: ['Leh','Kargil'], lakshadweep: ['Kavaratti'], puducherry: ['Puducherry']
+};
+const stateCategories = {
+  rajasthan: ['Sarees','Rajasthani Poshak','Ghagra Choli','Bandhani','Lehengas','Kurtis','Suits','Salwar Kameez','Dupattas','Chunni','Traditional Jewellery'],
+  punjab: ['Punjabi Suits','Patiala Suits','Phulkari Dupattas','Punjabi Salwar','Punjabi Traditional Dresses','Kurtis','Sarees','Lehengas'],
+  haryana: ['Traditional Haryanvi Dresses','Ghagra and Chunni','Suits','Salwar','Kurtis','Sarees','Traditional Jewellery']
+};
+const generalCityCategories = ['Sarees','Kurtis','Salwar Kameez','Lehengas','Dupattas','Western Dresses','Tops','Bottoms','Co-ord Sets','Bridal Wear','Party Wear','Daily Wear','Office Wear','Festival Wear'];
+
 export function createFashionUI({ shell, productGrid, getCatalog, url, image, bind, reveal, slug, getSearchQuery = () => '' }) {
   const visibleProducts = () => getCatalog().filter(p => !p.legacy);
   const link = (route, label, cls = 'text-link') =>
@@ -26,7 +61,7 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
     shell(`<main>${trendingSlider(url, image)}
       <div class="promise-bar"><span>✳ CONSIDERED STYLE</span><span>✳ DEMO CATALOGUE</span><span>✳ MADE FOR EVERY MOMENT</span></div>
       <section class="section fashion-section home-category-section"><div class="section-head"><div><span class="kicker">THE WARDROBE EDIT</span>
-      <h2>Shop by category.</h2><p>Explore nine fashion collections.</p></div>${link('/shop', 'SHOP ALL ↗')}</div>
+      <h2>Shop by category.</h2><p>Explore nine fashion collections.</p></div><div class="discovery-actions">${link('/states', 'SHOP BY STATE ↗', 'collection-chip')}${link('/shop', 'SHOP ALL ↗')}</div></div>
       <div class="fashion-tiles">${fashionCategories.map((c, i) => card(routes[i], c, photos[i])).join('')}</div></section>
       <section class="section fashion-section brand-discovery-section"><div class="section-head"><div><span class="kicker">BRAND DISCOVERY</span>
       <h2>Explore the names.</h2><p>Discover fashion brands. Verified brand inventory is coming later.</p></div></div>
@@ -114,6 +149,40 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
   function route(path) {
     const all = visibleProducts();
     if (path === '/') { home(); return true; }
+    if (path === '/states') {
+      shell(`<main class="page-wrap state-directory"><span class="kicker">SHOP BY REGION</span><h1 class="page-title">Choose a state or union territory.</h1><p>Continue to city and clothing categories where regional catalogue data is available. Regional product styles and photography are not yet verified; sample products remain separate.</p><div class="region-grid">${stateDirectory.map(state=>`<a class="region-card" href="${url(`/states/${state.slug}`)}" data-go="/states/${state.slug}"><span class="region-card-visual" aria-hidden="true"><b>${state.mark}</b><small>REGIONAL IMAGE PENDING</small></span><span class="region-card-copy"><small>${state.type.toUpperCase()}</small><strong>${state.name}</strong><span>Explore collection ↗</span></span></a>`).join('')}</div></main>`);
+      return true;
+    }
+    const regionalCategory = path.match(/^\/states\/([^/]+)\/([^/]+)\/category\/([^/]+)$/);
+    if (regionalCategory) {
+      const state = stateDirectory.find(item=>item.slug===regionalCategory[1]);
+      const city = stateCities[state?.slug]?.find(item=>slug(item)===regionalCategory[2]);
+      const category = (stateCategories[state?.slug]||generalCityCategories).find(item=>slug(item)===regionalCategory[3]);
+      if (!state || !city || !category) return false;
+      const regionalProducts = all.filter(p => (p.regionVerified===true||p.region_verified===true||p.region_verified===1) &&
+        slug(p.regionState||p.region_state||'')===state.slug && slug(p.regionCity||p.region_city||'')===regionalCategory[2] &&
+        [p.category,p.subcategory,...(p.tags||[])].some(value=>slug(value||'')===slug(category)));
+      listing(`${city} · ${category}`, 'Only products with explicit state, city and regional-verification metadata appear here. No city-verified sample items are currently available.', regionalProducts);
+      return true;
+    }
+    const cityRoute = path.match(/^\/states\/([^/]+)\/([^/]+)$/);
+    if (cityRoute) {
+      const state = stateDirectory.find(item=>item.slug===cityRoute[1]);
+      const city = stateCities[state?.slug]?.find(item=>slug(item)===cityRoute[2]);
+      if (!state || !city) return false;
+      const stateSpecific = Object.hasOwn(stateCategories,state.slug);
+      const categories = stateCategories[state.slug]||generalCityCategories;
+      shell(`<main class="page-wrap regional-selection"><span class="kicker">${state.name.toUpperCase()} · CITY DIRECTORY</span><h1 class="page-title">${city}</h1><p>${stateSpecific?'Explore the requested regional clothing categories.':'Choose a general clothing category; this is a location directory and does not make regional style claims.'} Products appear only after their state and city metadata is verified.</p><div class="region-category-grid">${categories.map(category=>link(`/states/${state.slug}/${cityRoute[2]}/category/${slug(category)}`,category+' ↗','collection-chip')).join('')}</div><div class="region-empty"><b>Regional product data pending</b><p>There are no products with verified state and city metadata for ${city}. Sample catalogue styles remain separate.</p></div>${link(`/states/${state.slug}`,'← Back to '+state.name,'text-link')}</main>`);
+      return true;
+    }
+    const stateRoute = path.match(/^\/states\/([^/]+)$/);
+    if (stateRoute) {
+      const state = stateDirectory.find(item=>item.slug===stateRoute[1]);
+      if (!state) return false;
+      const cities = stateCities[state.slug]||[];
+      shell(`<main class="page-wrap regional-selection"><span class="kicker">STATE-WISE COLLECTION</span><h1 class="page-title">${state.name}</h1><p>${state.type} collection directory. Choose a listed city to continue; city-level product assignments require verified regional records.</p>${cities.length?`<div class="region-city-grid">${cities.map(city=>`<a class="region-city-card" href="${url(`/states/${state.slug}/${slug(city)}`)}" data-go="/states/${state.slug}/${slug(city)}"><span class="kicker">${state.name}</span><strong>${city}</strong><span>Choose clothing category ↗</span></a>`).join('')}</div>`:`<div class="region-empty"><b>No city collections verified yet</b><p>This directory entry is available, but regional products and suitable imagery have not been verified for it.</p></div>`}${link('/states','← All states and union territories','text-link')}</main>`);
+      return true;
+    }
     if (path === '/fashion-videos') { fashionVideosPage({shell,url,image}); return true; }
     if (path === '/shop') { listing('Shop all', 'A considered wardrobe of illustrative demo styles.', all); return true; }
     if (path === '/premium') {
@@ -142,7 +211,7 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
       const key = match[1];
       const virtual = { 'new-arrivals':'/new-arrivals', 'best-sellers':'/best-sellers',
         'trending-now':'/trending', 'premium-collection':'/premium' };
-      if (virtual[key]) { location.replace(url(virtual[key])); return true; }
+      if (virtual[key]) { history.replaceState({}, '', url(virtual[key])); window.dispatchEvent(new PopStateEvent('popstate')); return true; }
       if (key === 'under-499' || key === 'under-999' || key === 'summer-collection' || key === 'winter-collection') {
         const limit = key === 'under-499' ? 499 : key === 'under-999' ? 999 : Infinity;
         const season = key === 'summer-collection' ? ['Cotton','Linen','Linen blend','Chiffon'] :
@@ -154,23 +223,24 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
       const aliases = {
         'suits':['Salwar Suits'], 'salwar-kameez':['Salwar Suits'], 'suit-sets':['Salwar Suits'],
         'anarkali-suits':['Anarkali'], 'daily-wear':['Daily Wear','Everyday Kurtis'],
-        'bangles-and-choodiyan':['Bangles'], 'choodiyan':['Bangles'], 'kangan':['Bangles'], 'jhumka':['Earrings'], 'jhumkas':['Earrings'],
+        'bangles-and-choodiyan':['Bangles and Choodiyan'], 'choodiyan':['Bangles and Choodiyan'],
         'other-womens-fashion-accessories':['Accessories'],
-        'punjabi-suits':['Punjabi Patiala Suits','Phulkari'], 'patiala-suits':['Punjabi Patiala Suits'],
+        'punjabi-suits':['Punjabi Patiala Suits'], 'patiala-suits':['Punjabi Patiala Suits'],
         'festival-wear':['Festive Wear'], 'reception':['Reception Wear'], 'haldi':['Wedding Wear','Festive Wear'],
         'mehndi':['Wedding Wear','Festive Wear'], 'sangeet':['Wedding Wear','Party Wear'], 'family-functions':['Wedding Wear','Festive Wear','Party Wear'],
-        'jhumkas':['Earrings'], 'stud-earrings':['Earrings'], 'traditional-haar':['Necklaces'],
-        'hair-clips':['Hair Accessories'], 'hair-bands':['Hair Accessories'], 'women-s-sunglasses':['Sunglasses'],
-        'anklets-payal':['Anklets'], 'mojaris':['Juttis'], 'womens-shoes':['Heels','Flats','Sandals','Sneakers','Juttis'],
+        'women-s-sunglasses':['Sunglasses'], 'punjabi-jutti':['Punjabi Juttis'],
+        'anklets-payal':['Anklets'], 'payal':['Anklets'], 'womens-shoes':['Heels','Flats','Sandals','Sneakers','Juttis'],
         'rajasthani-fashion':['Rajasthani Poshak','Bandhani','Gota Patti','Ghagra Choli'],
-        'haryanvi-fashion':['Haryanvi Traditional'], 'punjabi-fashion':['Punjabi Patiala Suits','Phulkari','Punjabi Juttis'],
+        'haryanvi-fashion':['Haryanvi Traditional'], 'punjabi-fashion':['Punjabi Patiala Suits','Phulkari'],
         'gujarati-fashion':['Gujarati Traditional','Bandhani','Ghagra Choli'], 'south-indian-fashion':['South Indian Sarees'],
         'bengali-fashion':['Bengali Sarees'], 'maharashtrian-fashion':['Maharashtrian Traditional'],
         'other-indian-regional-fashion':['Kashmiri Fashion','Regional Indian'],
         'designer-sarees':['Sarees'], 'western-dresses':['Western Dresses'],
-        'tops-and-bottoms':['Tops and Bottoms'], 'payal':['Anklets'],
-        'rajasthani-sarees':[], 'traditional-skirts':[], 'wallets':[], 'jewellery-sets':[], 'jewelry-sets':[],
-        'mangalsutra':[], 'maang-tikka':[], 'matha-patti':[], 'nose-rings':[], 'nath':[], 'toe-rings':[], 'sindoor':[], 'bichhiya':[]
+        'tops-and-bottoms':['Tops and Bottoms'], 'bottoms':['Trousers','Skirts','Jeans'], 'chunni':['Dupattas'],
+        'bandhani-sarees':[], 'printed-sarees':[], 'rajasthani-sarees':[], 'traditional-skirts':[], 'wallets':[],
+        'jhumkas':[], 'jhumka':[], 'stud-earrings':[], 'traditional-haar':[], 'jewellery-sets':[], 'jewelry-sets':[],
+        'mangalsutra':[], 'maang-tikka':[], 'matha-patti':[], 'nose-rings':[], 'nath':[], 'toe-rings':[], 'sindoor':[],
+        'bichhiya':[], 'kangan':[], 'spectacles':[], 'hair-clips':[], 'hair-bands':[], 'rajasthani-mojari':[], 'mojaris':[]
       };
       const direct = fashionCategories.find(c => slug(c) === key);
       const tag = all.flatMap(p => [...(p.tags || []), p.subcategory || '']).find(t => slug(t) === key);
@@ -179,7 +249,9 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
       const label = direct || tag || special[key] ||
         getCatalog().filter(p => p.legacy).map(p => p.category).find(c => slug(c) === key);
       const fabricFilter = key === 'cotton-sarees' ? p => /cotton/i.test(`${p.fabric || ''} ${p.subcategory || ''}`) :
-        key === 'silk-sarees' ? p => /silk/i.test(`${p.fabric || ''} ${p.subcategory || ''}`) : null;
+        key === 'silk-sarees' ? p => /silk/i.test(`${p.fabric || ''} ${p.subcategory || ''}`) :
+        key === 'bandhani-sarees' ? p => p.category === 'Sarees' && /bandhani/i.test(`${p.name} ${p.subcategory||''} ${(p.tags||[]).join(' ')}`) :
+        key === 'printed-sarees' ? p => p.category === 'Sarees' && /print/i.test(`${p.name} ${p.subcategory||''} ${(p.tags||[]).join(' ')}`) : null;
       if (label || Object.hasOwn(aliases,key)) {
         const base = all.filter(p => (fabricFilter ? (p.category === 'Sarees' && fabricFilter(p)) : labels.some(name => p.category === name || p.subcategory === name || (p.tags || []).includes(name))));
         listing(label || key.replaceAll('-',' '), 'Explore this illustrative fashion collection.', base); return true;

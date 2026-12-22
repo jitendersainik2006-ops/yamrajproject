@@ -1,0 +1,2 @@
+import { chromium } from 'playwright';
+const b=await chromium.launch({executablePath:'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',headless:true,args:['--no-sandbox']});try{const p=await b.newPage();try{const r=await p.goto('https://orchin.in/',{waitUntil:'domcontentloaded',timeout:25000});console.log(JSON.stringify({status:r?.status(),url:p.url(),title:await p.title(),text:(await p.locator('body').innerText()).slice(0,1500)}))}catch(e){console.log(JSON.stringify({reachable:false,error:e.message}))}}finally{await b.close()}

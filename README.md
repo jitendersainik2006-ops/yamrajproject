@@ -54,15 +54,16 @@ Visit `http://localhost:3000/admin` and sign in as `admin`. If `ADMIN_PASSWORD` 
 - Checkout recomputes subtotal/coupon/tax/shipping on the server and records COD orders transactionally
 - Newsletter email subscriptions are stored in SQLite
 - Contact form validates and stores messages locally, but is not connected to an email service
-- Admin overview, product/category management, image uploads, per-variant inventory, orders, banners, coupons and returns review
+- Admin overview, seven permission-scoped staff roles, staff access management, audit log, product/category management, image uploads, per-variant inventory, orders, banners, coupons and returns review
+- Supplier application/login, private business and identity evidence, manual review, product submissions/approval, supplier inventory and privacy-reduced fulfilment lines
 - Policy pages disclose the current demo limitations
 
 ## Integrations not configured
 
-There is no online payment provider, email delivery, carrier/fulfilment integration, external identity provider, or deployed database service configured. Checkout records a cash-on-delivery order in local SQLite only and does not charge a payment method. Contact form acknowledgement does not send email. Tax and shipping values are configurable estimates and remain unverified. Admin access is one configured admin identity, not a multi-role staff system.
-# Backend deployment (Railway Free)
+Online payment, carrier/fulfilment, transactional email and hosted identity are not configured. Checkout records COD orders in SQLite and does not charge a payment method. Contact form acknowledgement does not send email. Tax and flat shipping values are environment-configured estimates, marked unverified, and are not provider rates. Admin RBAC and supplier review are implemented locally, but require operator credentials and manual review of genuine evidence.
+# Backend deployment architecture (not deployed)
 
-The Node server uses the built-in `node:sqlite` module and stores customization uploads beside the configured database. Railway is the current low-cost option that can run this existing server without converting it to a Worker API. Its Free plan currently includes usage credits and one 0.5 GB persistent volume; services may sleep while idle. Confirm the current limits in the [Railway pricing page](https://railway.com/pricing) before creating a service.
+The Node server uses built-in `node:sqlite` and stores private customization and supplier evidence beside the configured database. Railway is a candidate for one backend instance with persistent storage; this project has not been connected or deployed. Railway currently lists Free at $0 with $5 monthly usage credits, up to 0.5 GB volume and services that sleep while idle. This is not an always-on availability guarantee. Recheck [Railway pricing](https://railway.com/pricing) and [volume limits](https://docs.railway.com/volumes/reference) before account setup. Do not upgrade without owner approval.
 
 1. Deploy this repository as a Railway service. The included `railway.json` selects `npm start` and checks `/api/health`.
 2. Attach a persistent volume mounted at `/data` (the free allowance is 0.5 GB).
@@ -72,16 +73,22 @@ The Node server uses the built-in `node:sqlite` module and stores customization 
    - `FRONTEND_ORIGIN=https://jitendersainik2006-ops.github.io`
    - `ADMIN_PASSWORD` set to a unique long password
    - `SESSION_SECRET` set to a separate random secret
-4. Wait for the service health check to pass, then set the public service URL (without a trailing slash) as the GitHub repository variable `YAMRAJ_API_BASE`. This is a public API origin, not a secret.
-5. Rerun the Pages workflow. The frontend sends API requests to that URL. Production session cookies use `SameSite=None; Secure` so cross-origin requests from GitHub Pages can include them.
+4. Configure an HTTPS public service domain and exact `FRONTEND_ORIGIN=https://jitendersainik2006-ops.github.io`. GitHub Pages and a separate backend are cross-site; browser third-party-cookie restrictions can prevent `SameSite=None` sessions. Before production, test sign-in on target browsers and select a same-site custom domain/reverse proxy or a secure token-based session architecture if required.
+5. Set the public API origin (without a trailing slash) as GitHub repository variable `YAMRAJ_API_BASE` only during a later approved deployment. It is public configuration, not a secret.
 
-Do not commit production passwords, session secrets, customer uploads, or a live database. Password recovery and email delivery remain unavailable until a verified email service is configured. Checkout records orders as payment due on delivery; no online payment provider is configured.
+Keep SQLite on a local persistent disk with one active writer. Do not run multiple replicas or place SQLite on an unreliable network filesystem. SQLite rate limits share state only among processes using the same database file. They are not a distributed limiter for horizontal scaling. Persist private uploads and arrange off-host backups.
+
+Do not commit passwords, session secrets, customer or supplier uploads, backups, or a live database. Password reset tokens are hashed, short-lived and single-use, but delivery remains pending without a configured email provider. COD is the only checkout payment path; no online provider is configured.
 
 ## Local implementation status
 
-- Account APIs support registration, sign-in, profile, saved addresses, account-scoped order history, and SQLite-backed cart/wishlist state. Password recovery remains unavailable without verified email delivery.
+- Account APIs support registration, sign-in, profile, saved addresses, account-scoped order history, and SQLite-backed cart/wishlist state. Password reset token generation/consumption is implemented; sending reset links is pending email configuration.
 - Customization requests save private reference files outside the public directory with restrictive file permissions. Admins can set status, a ₹1,500–₹30,000 quote, and a customer-visible update.
 - COD creates a local SQLite order and decrements non-demo per-size inventory inside a write transaction. Coupon quotes, configurable tax/shipping, return review, banners, variant inventory, and product-image uploads are implemented locally; rates are unverified, refunds and fulfilment are manual, and no provider is contacted.
-- API origin enforcement and SQLite-backed request/login rate limits are implemented. Multi-process behavior is covered by the local test suite. Configure trusted proxy handling only when the actual reverse-proxy setup is known; production abuse monitoring and backup/recovery still need deployment-specific validation.
+- API origin enforcement and SQLite-backed rate limits are implemented and process-sharing is tested. Configure proxy trust only for the actual host. Production abuse monitoring and host backup scheduling still need validation.
+- Admin operations, supplier verification and order/return/fulfilment transitions are authorized server-side. Supplier evidence and image rights are manually reviewed declarations, not automatic verification or legal certification.
+- Local consistent SQLite backup/restore commands are tested in an isolated database. See [production operations](docs/production-operations.md); restore refuses to overwrite an existing or configured active database.
 - Production startup requires `SESSION_SECRET`, `ADMIN_PASSWORD`, and an exact HTTPS `FRONTEND_ORIGIN`.
 - The 500 fashion and 120 fashion-adjacent records are generated demo concepts. Across the full sample catalogue, only 28 image IDs are used; prices, descriptions, sizes, availability and imagery are not supplier-verified.
+
+See [production operations and provider setup](docs/production-operations.md) for owner setup, payment/shipping/email blockers, backup steps and security limitations.
