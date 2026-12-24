@@ -65,26 +65,27 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
     try { return localStorage.getItem('yamraj_selected_state') || 'rajasthan'; } catch { return 'rajasthan'; }
   };
   const setSavedState = s => { try { localStorage.setItem('yamraj_selected_state', s); } catch {} };
-  const pickImg = (fn, fallbackIdx = 0) => (regionalClothingProducts.find(p => p.image && fn(p))?.image) || photos[fallbackIdx % photos.length];
   const circularHighlightsBar = stateSlug => {
     const stateNode = all36StateHierarchies.find(s => s.stateSlug === stateSlug) || all36StateHierarchies[0];
-    const stateItems = stateNode.collections.map(c => ({
+    const highlightEditorial = [
+      'photo-1610030469983-98e550d6193c','photo-1617627143750-d86bc21e42bb','photo-1749317776467-6dcf2bfbd26b',
+      'photo-1624214390234-2849d6a888c0','photo-1703244149331-33f166b82e4c','photo-1597983073493-88cd35cf93b0',
+      'photo-1756483502816-d7d3547980ad','photo-1649172850684-4ccdd44127e6','photo-1726076574747-c0fb20b3cf37',
+      'photo-1749317776474-6b0afc8d76e4','photo-1771654805171-5c5141289116','photo-1706943262582-60f570e32b0a'
+    ];
+    const stateItems = stateNode.collections.map((c, idx) => ({
       label: c.name,
       route: `/states/${stateNode.stateSlug}/collections/${c.slug}`,
-      img: slicePhoto(stateNode.stateSlug, c.slug) || pickImg(p => p.collectionSlug === c.slug || /saree/i.test(p.clothingType))
+      img: highlightEditorial[idx % highlightEditorial.length]
     }));
-    const statePreferredImg = fn => (
-      regionalClothingProducts.find(p => p.image && p.stateSlug === stateNode.stateSlug && fn(p)) ||
-      regionalClothingProducts.find(p => p.image && fn(p))
-    )?.image || photos[0];
     const rajasthanGhagraRoute = stateNode.stateSlug === 'rajasthan' ? '/states/rajasthan/collections/bandhani/lehenga' : '/category/ghagra-choli';
     const coreCategories = [
-      { label: 'Saree', route: stateNode.stateSlug === 'rajasthan' ? '/states/rajasthan/collections/kota-doria/sarees' : '/category/sarees', img: statePreferredImg(p => p.clothingType === 'Sarees') },
-      { label: 'Kurti', route: stateNode.stateSlug === 'rajasthan' ? '/states/rajasthan/collections/kota-kurtis' : '/category/kurtis', img: statePreferredImg(p => /kurti/i.test(p.clothingType)) },
-      { label: 'Suit', route: stateNode.stateSlug === 'punjab' ? '/states/punjab/collections/punjabi-suits' : '/category/salwar-suits', img: statePreferredImg(p => /suit/i.test(p.clothingType)) },
-      { label: 'Ghagra Chunni', route: rajasthanGhagraRoute, img: statePreferredImg(p => /ghagra/i.test(p.clothingType)) },
-      { label: 'Salwar', route: stateNode.stateSlug === 'punjab' ? '/states/punjab/collections/patiala-suits' : '/category/punjabi-suits', img: statePreferredImg(p => /patiala|punjabi/i.test(p.clothingType)) },
-      { label: 'Dupatta', route: stateNode.stateSlug === 'punjab' ? '/states/punjab/collections/phulkari' : '/category/dupattas', img: statePreferredImg(p => /dupatta/i.test(p.clothingType)) }
+      { label: 'Saree', route: stateNode.stateSlug === 'rajasthan' ? '/states/rajasthan/collections/kota-doria/sarees' : '/category/sarees', img: 'photo-1728403905706-ea497d26262c' },
+      { label: 'Kurti', route: stateNode.stateSlug === 'rajasthan' ? '/states/rajasthan/collections/kota-kurtis' : '/category/kurtis', img: 'photo-1763551229890-64e97d845251' },
+      { label: 'Suit', route: stateNode.stateSlug === 'punjab' ? '/states/punjab/collections/punjabi-suits' : '/category/salwar-suits', img: 'photo-1664889794494-0b7c07287c17' },
+      { label: 'Ghagra Chunni', route: rajasthanGhagraRoute, img: 'photo-1617187735632-727b180e432d' },
+      { label: 'Salwar', route: stateNode.stateSlug === 'punjab' ? '/states/punjab/collections/patiala-suits' : '/category/punjabi-suits', img: 'photo-1562349377-0ff74adf1365' },
+      { label: 'Dupatta', route: stateNode.stateSlug === 'punjab' ? '/states/punjab/collections/phulkari' : '/category/dupattas', img: 'photo-1577008491687-618784e40949' }
     ];
     const separateCategories = [
       { label: 'Jewellery', route: '/category-group/jewellery', img: 'photo-1515562141207-7a88fb7ce338', separate: true },
@@ -124,14 +125,14 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
     const activeState = all36StateHierarchies.find(s => s.stateSlug === activeStateSlug) || all36StateHierarchies[0];
     const stateProducts = productsForStateCollection(activeState.stateSlug, null).slice(0, 4);
     const featuredCollections = [
-      { title: 'Kota Doria', sub: 'Rajasthan', route: '/states/rajasthan/collections/kota-doria', img: pickImg(p => p.collectionSlug === 'kota-doria', 0) },
-      { title: 'Bandhani', sub: 'Rajasthan & Gujarat', route: '/states/rajasthan/collections/bandhani', img: pickImg(p => p.collectionSlug === 'bandhani', 1) },
-      { title: 'Leheriya', sub: 'Rajasthan', route: '/states/rajasthan/collections/leheriya', img: pickImg(p => p.collectionSlug === 'leheriya', 2) },
-      { title: 'Rajputi Poshak', sub: 'Rajasthan', route: '/states/rajasthan/collections/rajputi-poshak', img: pickImg(p => p.collectionSlug === 'rajputi-poshak', 3) },
-      { title: 'Patiala Suits', sub: 'Punjab', route: '/states/punjab/collections/patiala-suits', img: pickImg(p => p.collectionSlug === 'patiala-suits', 4) },
-      { title: 'Ghagra Choli', sub: 'Haryana & Gujarat', route: '/states/gujarat/collections/gujarat-ghagra-choli', img: pickImg(p => p.collectionSlug === 'gujarat-ghagra-choli', 5) },
-      { title: 'Lehenga', sub: 'Bridal & Festive', route: '/states/gujarat/collections/gujarat-lehenga', img: pickImg(p => p.collectionSlug === 'gujarat-lehenga', 6) },
-      { title: 'Heritage Sarees', sub: 'Pan-India', route: '/states/uttar-pradesh/collections/up-sarees', img: pickImg(p => p.collectionSlug === 'up-sarees', 7) }
+      { title: 'Kota Doria', sub: 'Rajasthan', route: '/states/rajasthan/collections/kota-doria', img: 'photo-1753164597421-04c71cd79182' },
+      { title: 'Bandhani', sub: 'Rajasthan & Gujarat', route: '/states/rajasthan/collections/bandhani', img: 'photo-1576549692894-cc7eb03b3589' },
+      { title: 'Leheriya', sub: 'Rajasthan', route: '/states/rajasthan/collections/leheriya', img: 'photo-1749317776467-6dcf2bfbd26b' },
+      { title: 'Rajputi Poshak', sub: 'Rajasthan', route: '/states/rajasthan/collections/rajputi-poshak', img: 'photo-1624214390234-2849d6a888c0' },
+      { title: 'Patiala Suits', sub: 'Punjab', route: '/states/punjab/collections/patiala-suits', img: 'photo-1617627143750-d86bc21e42bb' },
+      { title: 'Ghagra Choli', sub: 'Haryana & Gujarat', route: '/states/gujarat/collections/gujarat-ghagra-choli', img: 'photo-1703244149331-33f166b82e4c' },
+      { title: 'Lehenga', sub: 'Bridal & Festive', route: '/states/gujarat/collections/gujarat-lehenga', img: 'photo-1597983073493-88cd35cf93b0' },
+      { title: 'Heritage Sarees', sub: 'Pan-India', route: '/states/uttar-pradesh/collections/up-sarees', img: 'photo-1756483502816-d7d3547980ad' }
     ];
     const routes = ['/category/salwar-suits','/category/kurtis','/category/sarees','/category/western-dresses',
       '/category/lehengas','/category/party-wear','/category/co-ord-sets','/category/tops-and-bottoms','/category/accessories'];

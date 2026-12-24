@@ -84,18 +84,21 @@ async function checkUrl(url) {
 }
 
 const queries = [
-  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '0', gsrsearch: 'intitle:"in saree" -sari-sari -taman' },
-  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '50', gsrsearch: 'intitle:"in saree" -sari-sari -taman' },
-  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '0', gsrsearch: 'intitle:"wearing saree"' },
-  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '0', gsrsearch: 'intitle:"wearing sari"' },
-  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '0', gsrsearch: 'intitle:"in lehenga"' },
-  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '0', gsrsearch: 'intitle:"in salwar"' },
-  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '0', gsrsearch: 'intitle:"in kurti"' },
-  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '0', gsrsearch: 'intitle:"in anarkali"' },
-  { generator: 'categorymembers', gcmtitle: 'Category:Indian_women_wearing_saris', gcmnamespace: '6', gcmlimit: '50' },
+  { generator: 'categorymembers', gcmtitle: 'Category:Women_wearing_saris', gcmnamespace: '6', gcmlimit: '50' },
   { generator: 'categorymembers', gcmtitle: 'Category:Women_wearing_lehenga', gcmnamespace: '6', gcmlimit: '50' },
-  { generator: 'categorymembers', gcmtitle: 'Category:Women_wearing_salwar_kameez', gcmnamespace: '6', gcmlimit: '50' },
-  { generator: 'categorymembers', gcmtitle: 'Category:Anarkali_salwar_suit', gcmnamespace: '6', gcmlimit: '50' }
+  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '0', gsrsearch: 'intitle:saree (woman OR women OR actress OR model OR wearing OR bride)' },
+  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '50', gsrsearch: 'intitle:saree (woman OR women OR actress OR model OR wearing OR bride)' },
+  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '100', gsrsearch: 'intitle:saree (woman OR women OR actress OR model OR wearing OR bride)' },
+  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '150', gsrsearch: 'intitle:saree (woman OR women OR actress OR model OR wearing OR bride)' },
+  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '200', gsrsearch: 'intitle:saree (woman OR women OR actress OR model OR wearing OR bride)' },
+  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '0', gsrsearch: 'intitle:sari (woman OR women OR actress OR model OR wearing OR bride)' },
+  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '50', gsrsearch: 'intitle:sari (woman OR women OR actress OR model OR wearing OR bride)' },
+  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '100', gsrsearch: 'intitle:sari (woman OR women OR actress OR model OR wearing OR bride)' },
+  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '0', gsrsearch: '(kurti OR "salwar kameez" OR anarkali OR "patiala suit" OR phulkari OR dupatta) (woman OR women OR actress OR model OR wearing OR bride)' },
+  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '50', gsrsearch: '(kurti OR "salwar kameez" OR anarkali OR "patiala suit" OR phulkari OR dupatta) (woman OR women OR actress OR model OR wearing OR bride)' },
+  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '0', gsrsearch: '(lehenga OR ghagra OR "chaniya choli" OR poshak) (woman OR women OR actress OR model OR wearing OR bride)' },
+  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '50', gsrsearch: '(lehenga OR ghagra OR "chaniya choli" OR poshak) (woman OR women OR actress OR model OR wearing OR bride)' },
+  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '0', gsrsearch: '(mekhela OR kasavu OR paithani OR banarasi OR kanchipuram OR bandhani) (woman OR women OR actress OR model OR wearing OR bride)' }
 ];
 
 const pool = [];
