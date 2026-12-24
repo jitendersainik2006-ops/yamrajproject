@@ -70,13 +70,19 @@ async function fetchWiki(params) {
 }
 
 const queries = [
-  '"nauvari" saree OR sari woman',
-  '"banarasi" saree OR sari woman OR bride',
-  '"bandhani" OR "bandhej" OR "leheriya" saree woman',
-  '"rignai" OR "tripura" woman traditional dress',
-  '"pichora" OR "pichhaura" OR "kumaoni" woman',
-  '"goncha" OR "ladakhi" woman traditional dress',
-  '"anarkali" dress woman OR actress'
+  'jaipur saree woman OR actress OR bride',
+  'jodhpur OR udaipur saree woman',
+  'rajasthani saree woman OR lady',
+  'marwari saree woman OR bride',
+  'varanasi OR banaras saree woman OR bride',
+  'banarasi saree woman OR actress OR bride',
+  'lucknow OR "uttar pradesh" saree woman',
+  'maharashtrian saree woman OR bride',
+  'marathi saree OR lavani woman OR actress',
+  'paithani saree woman OR bride',
+  'pune OR mumbai saree woman OR actress',
+  'tripura OR tripuri woman OR girl OR dance',
+  'kokborok OR rignai woman OR girl'
 ];
 
 for (const q of queries) {

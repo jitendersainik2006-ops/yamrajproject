@@ -87,21 +87,27 @@ try {
     allHashes.set(id, { dHash, pHash, sha256, width, height });
   }
 
-  // 2. Compute SHA-256 & dHash for ALL Wikimedia Commons images (fetching in batches if not cached)
+  // 2. Compute SHA-256 & dHash for ALL Wikimedia Commons images (fetching in polite batches with retry)
   const licEntries = Object.entries(regionalLicensedMap);
   const toFetch = licEntries.filter(([, lic]) => !cachedBySha1.has(lic.sha1));
-  for (let i = 0; i < toFetch.length; i += 12) {
-    const chunk = toFetch.slice(i, i + 12);
+  for (let i = 0; i < toFetch.length; i += 4) {
+    const chunk = toFetch.slice(i, i + 4);
     await Promise.all(chunk.map(async ([id, lic]) => {
-      try {
-        const res = await fetch(lic.url, { headers });
-        if (!res.ok) return;
-        const ct = res.headers.get('content-type') || 'image/jpeg';
-        const buf = Buffer.from(await res.arrayBuffer());
-        const sha256 = createHash('sha256').update(buf).digest('hex');
-        const { dHash, pHash, width, height } = await computeDHash(`data:${ct.split(';')[0]};base64,${buf.toString('base64')}`);
-        cachedBySha1.set(lic.sha1, { dHash, pHash, sha256, width, height });
-      } catch {}
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          const targetUrl = attempt === 2 && lic.originalUrl ? lic.originalUrl : lic.url;
+          const res = await fetch(targetUrl, { headers });
+          if (!res.ok) { await new Promise(r => setTimeout(r, 400 * (attempt + 1))); continue; }
+          const ct = res.headers.get('content-type') || 'image/jpeg';
+          const buf = Buffer.from(await res.arrayBuffer());
+          const sha256 = createHash('sha256').update(buf).digest('hex');
+          const { dHash, pHash, width, height } = await computeDHash(`data:${ct.split(';')[0]};base64,${buf.toString('base64')}`);
+          cachedBySha1.set(lic.sha1, { dHash, pHash, sha256, width, height });
+          break;
+        } catch {
+          await new Promise(r => setTimeout(r, 400 * (attempt + 1)));
+        }
+      }
     }));
   }
 

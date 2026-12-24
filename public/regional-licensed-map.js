@@ -7892,5 +7892,89 @@ export const regionalLicensedMap = {
     "height": 532,
     "sha1": "7dc68442a72167b73ac9306ce19647339667a7c6",
     "source": "Wikimedia Commons"
+  },
+  "regional-0073": {
+    "title": "File:City view from Meherangarh Fort 27.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/City_view_from_Meherangarh_Fort_27.jpg/960px-City_view_from_Meherangarh_Fort_27.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/72/City_view_from_Meherangarh_Fort_27.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Schwiki",
+    "width": 800,
+    "height": 536,
+    "sha1": "fa33cee0778c0b28aa478b2e09c979ff9ba8dc2d",
+    "source": "Wikimedia Commons"
+  },
+  "regional-0108": {
+    "title": "File:Atelier de broderie à Jodhpur (Rajasthan) (2).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Atelier_de_broderie_%C3%A0_Jodhpur_%28Rajasthan%29_%282%29.jpg/960px-Atelier_de_broderie_%C3%A0_Jodhpur_%28Rajasthan%29_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Atelier_de_broderie_%C3%A0_Jodhpur_%28Rajasthan%29_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Ji-Elle",
+    "width": 800,
+    "height": 571,
+    "sha1": "a1aa1fd7f96e068b38f52b76f80af45e57306f59",
+    "source": "Wikimedia Commons"
+  },
+  "regional-0519": {
+    "title": "File:Maharashtrian Saree.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Maharashtrian_Saree.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/89/Maharashtrian_Saree.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Yashasvi Amale",
+    "width": 800,
+    "height": 1781,
+    "sha1": "26921e52c0318e2595d56f46c6e57bcaa3c28e66",
+    "source": "Wikimedia Commons"
+  },
+  "regional-0520": {
+    "title": "File:Pune Montage.JPG",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Pune_Montage.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/04/Pune_Montage.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "The original uploader was Chinmay26r at English Wikipedia.",
+    "width": 800,
+    "height": 1841,
+    "sha1": "83f515dcaba23186bce3a32b9cbcdd807a1f2c87",
+    "source": "Wikimedia Commons"
+  },
+  "regional-0601": {
+    "title": "File:Pune, Maharashtra, India, Family, Mothers and their children.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Pune%2C_Maharashtra%2C_India%2C_Family%2C_Mothers_and_their_children.jpg/960px-Pune%2C_Maharashtra%2C_India%2C_Family%2C_Mothers_and_their_children.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Pune%2C_Maharashtra%2C_India%2C_Family%2C_Mothers_and_their_children.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "author": "Vyacheslav Argenberg",
+    "width": 800,
+    "height": 533,
+    "sha1": "0ab1bacab78efc54d2f421c72609721e3b689f21",
+    "source": "Wikimedia Commons"
+  },
+  "regional-0522": {
+    "title": "File:Savitribai Phule Pune University, Pune (3) 02.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Savitribai_Phule_Pune_University%2C_Pune_%283%29_02.jpg/960px-Savitribai_Phule_Pune_University%2C_Pune_%283%29_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Savitribai_Phule_Pune_University%2C_Pune_%283%29_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Nikhilmore nimo",
+    "width": 800,
+    "height": 1067,
+    "sha1": "0049d218549498233605b61db65404ae3eda65c6",
+    "source": "Wikimedia Commons"
+  },
+  "regional-0658": {
+    "title": "File:Russian peasant girls in front of a traditional wooden house in Kirillov.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Russian_peasant_girls_in_front_of_a_traditional_wooden_house_in_Kirillov.jpg/960px-Russian_peasant_girls_in_front_of_a_traditional_wooden_house_in_Kirillov.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/77/Russian_peasant_girls_in_front_of_a_traditional_wooden_house_in_Kirillov.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "author": "Sergei Prokudin-Gorskii",
+    "width": 800,
+    "height": 692,
+    "sha1": "b77f6d08880db2894dd72d5eb62b8f0f888b1871",
+    "source": "Wikimedia Commons"
   }
 };
