@@ -73,14 +73,18 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
       route: `/states/${stateNode.stateSlug}/collections/${c.slug}`,
       img: slicePhoto(stateNode.stateSlug, c.slug) || pickImg(p => p.collectionSlug === c.slug || /saree/i.test(p.clothingType))
     }));
+    const statePreferredImg = fn => (
+      regionalClothingProducts.find(p => p.image && p.stateSlug === stateNode.stateSlug && fn(p)) ||
+      regionalClothingProducts.find(p => p.image && fn(p))
+    )?.image || photos[0];
     const rajasthanGhagraRoute = stateNode.stateSlug === 'rajasthan' ? '/states/rajasthan/collections/bandhani/lehenga' : '/category/ghagra-choli';
     const coreCategories = [
-      { label: 'Saree', route: stateNode.stateSlug === 'rajasthan' ? '/states/rajasthan/collections/kota-doria/sarees' : '/category/sarees', img: pickImg(p => p.clothingType === 'Sarees') },
-      { label: 'Kurti', route: stateNode.stateSlug === 'rajasthan' ? '/states/rajasthan/collections/kota-kurtis' : '/category/kurtis', img: pickImg(p => /kurti/i.test(p.clothingType)) },
-      { label: 'Suit', route: stateNode.stateSlug === 'punjab' ? '/states/punjab/collections/punjabi-suits' : '/category/salwar-suits', img: pickImg(p => /suit/i.test(p.clothingType)) },
-      { label: 'Ghagra Chunni', route: rajasthanGhagraRoute, img: pickImg(p => /ghagra/i.test(p.clothingType)) },
-      { label: 'Salwar', route: stateNode.stateSlug === 'punjab' ? '/states/punjab/collections/patiala-suits' : '/category/punjabi-suits', img: pickImg(p => /patiala|punjabi/i.test(p.clothingType)) },
-      { label: 'Dupatta', route: stateNode.stateSlug === 'punjab' ? '/states/punjab/collections/phulkari' : '/category/dupattas', img: pickImg(p => /dupatta/i.test(p.clothingType)) }
+      { label: 'Saree', route: stateNode.stateSlug === 'rajasthan' ? '/states/rajasthan/collections/kota-doria/sarees' : '/category/sarees', img: statePreferredImg(p => p.clothingType === 'Sarees') },
+      { label: 'Kurti', route: stateNode.stateSlug === 'rajasthan' ? '/states/rajasthan/collections/kota-kurtis' : '/category/kurtis', img: statePreferredImg(p => /kurti/i.test(p.clothingType)) },
+      { label: 'Suit', route: stateNode.stateSlug === 'punjab' ? '/states/punjab/collections/punjabi-suits' : '/category/salwar-suits', img: statePreferredImg(p => /suit/i.test(p.clothingType)) },
+      { label: 'Ghagra Chunni', route: rajasthanGhagraRoute, img: statePreferredImg(p => /ghagra/i.test(p.clothingType)) },
+      { label: 'Salwar', route: stateNode.stateSlug === 'punjab' ? '/states/punjab/collections/patiala-suits' : '/category/punjabi-suits', img: statePreferredImg(p => /patiala|punjabi/i.test(p.clothingType)) },
+      { label: 'Dupatta', route: stateNode.stateSlug === 'punjab' ? '/states/punjab/collections/phulkari' : '/category/dupattas', img: statePreferredImg(p => /dupatta/i.test(p.clothingType)) }
     ];
     const separateCategories = [
       { label: 'Chashma', route: '/category/women-s-sunglasses', img: 'photo-1511499767150-a48a237f0083', separate: true },

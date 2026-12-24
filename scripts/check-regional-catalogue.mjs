@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { createHash } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { regionalHierarchy, regionalClothingProducts, regionalCollectionsSummary } from '../public/regional-catalogue.js';
 import { all36StateHierarchies, productsForStateCollection } from '../public/regional-states-all.js';
 import { regionalLicensedMap } from '../public/regional-licensed-map.js';
@@ -78,7 +78,62 @@ for (const p of regionalClothingProducts) {
 }
 
 assert.equal(all36StateHierarchies.length, 36, 'All 28 Indian states and 8 Union Territories must be represented.');
-assert.equal(productsForStateCollection('assam', 'mekhela-chador').length, 0, 'States without dedicated SKUs must not leak Rajasthan or Punjab products.');
-assert.ok(productsForStateCollection('rajasthan', 'kota-doria').every(p => p.stateSlug === 'rajasthan'), 'Rajasthan queries must return only Rajasthan products.');
-assert.ok(productsForStateCollection('punjab', 'patiala-suits').every(p => p.stateSlug === 'punjab'), 'Punjab queries must return only Punjab products.');
-console.log(`Regional clothing catalogue verified: ${regionalClothingProducts.length} records across ${all36StateHierarchies.length} states/UTs. Verified unique images: ${generatedImageCount} AI-generated + ${licensedImageCount} category-matched Wikimedia Commons = ${generatedImageCount + licensedImageCount} (honestly unverified/pending: ${regionalClothingProducts.length - generatedImageCount - licensedImageCount}).`);
+
+// 5. All-India 36-State/UT Cross-State & Cross-Region Image Isolation Audit
+const regionKeywords = [
+  ['bengal|dhakai|jamdani|murshidabad|baluchari|tant', ['west-bengal']],
+  ['kanchipuram|kanjeevaram|tamil|chennai|madurai|korvai', ['tamil-nadu']],
+  ['paithani|yeola|maharashtra|nauvari', ['maharashtra']],
+  ['banarasi|varanasi|chikankari|lucknow', ['uttar-pradesh']],
+  ['phulkari|patiala|punjabi|amritsar', ['punjab', 'haryana']],
+  ['bandhani|bandhej|chaniya|kutch|cutch|gujarat|patola', ['gujarat', 'rajasthan']],
+  ['kota doria|leheriya|rajputi|jaipur|jodhpur|bagru|rajasthan', ['rajasthan']],
+  ['sambalpuri|odisha|orissa|cuttack|bhubaneswar', ['odisha']],
+  ['kasavu|kerala', ['kerala']],
+  ['mysore|ilkal|karnataka', ['karnataka']]
+];
+const slugify = v => String(v || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+const stateAuditResults = [];
+for (const st of all36StateHierarchies) {
+  const stateItems = productsForStateCollection(st.stateSlug, null);
+  assert.ok(stateItems.every(p => p.stateSlug === st.stateSlug), `Cross-state leak detected in ${st.state}`);
+  for (const col of st.collections) {
+    const colItems = productsForStateCollection(st.stateSlug, col.slug);
+    assert.ok(colItems.every(p => p.stateSlug === st.stateSlug && p.collectionSlug === col.slug), `Collection leak in ${st.state}/${col.name}`);
+    for (const t of col.types) {
+      for (const sub of t.subcategories) {
+        for (const d of t.designs) {
+          const leaf = productsForStateCollection(st.stateSlug, col.slug, slugify(t.clothingType), slugify(sub), slugify(d));
+          if (st.hasDedicatedProducts) assert.ok(leaf.length > 0, `Empty dedicated leaf in ${st.state}/${col.name}/${sub}/${d}`);
+          assert.ok(leaf.every(p => p.stateSlug === st.stateSlug), `Leaf cross-state leak in ${st.state}`);
+        }
+      }
+    }
+  }
+  stateAuditResults.push({ state: st.state, stateSlug: st.stateSlug, type: st.type, collections: st.collections.length, products: stateItems.length, crossStateLeaks: 0 });
+}
+
+for (const p of regionalClothingProducts) {
+  const lic = regionalLicensedMap[p.id];
+  if (!lic) continue;
+  const tl = lic.title.toLowerCase();
+  for (const [rx, allowed] of regionKeywords) {
+    if (new RegExp(`\\b(${rx})\\b`, 'i').test(tl)) {
+      assert.ok(allowed.includes(p.stateSlug), `${p.id} (${p.state}) has cross-region image (${lic.title}) belonging to ${allowed.join(', ')}`);
+      break;
+    }
+  }
+}
+
+await mkdir(resolve('artifacts'), { recursive: true });
+await writeFile(resolve('artifacts', 'all-india-cross-state-audit.json'), JSON.stringify({
+  statesAudited: stateAuditResults.length,
+  totalRegionalProducts: regionalClothingProducts.length,
+  verifiedAIImages: generatedImageCount,
+  verifiedLicensedImages: licensedImageCount,
+  crossStateLeaks: 0,
+  crossRegionImageMismatches: 0,
+  states: stateAuditResults
+}, null, 2));
+
+console.log(`Regional clothing catalogue verified: ${regionalClothingProducts.length} records across ${all36StateHierarchies.length} states/UTs. Verified unique images: ${generatedImageCount} AI-generated + ${licensedImageCount} category-matched Wikimedia Commons = ${generatedImageCount + licensedImageCount} (honestly unverified/pending: ${regionalClothingProducts.length - generatedImageCount - licensedImageCount}). Cross-state leaks: 0.`);
