@@ -1,5 +1,6 @@
 import { fashionCategories, discoveryBrands, demoBrands } from './fashion-catalogue.js';
 import { regionalHierarchy, regionalClothingProducts } from './regional-catalogue.js';
+import { all36StateHierarchies, productsForStateCollection } from './regional-states-all.js';
 import { trendingSlider } from './trending-slider.js';
 import { fashionVideosPage } from './fashion-videos.js';
 
@@ -51,16 +52,91 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
       <img loading="lazy" src="${image(photo, 720)}" alt="" width="720" height="900">
       <span><b>${title}</b><small>${caption} ↗</small></span>
     </a>`;
+  const getSavedState = () => {
+    try { return localStorage.getItem('yamraj_selected_state') || 'rajasthan'; } catch { return 'rajasthan'; }
+  };
+  const setSavedState = s => { try { localStorage.setItem('yamraj_selected_state', s); } catch {} };
+  const pickImg = fn => (regionalClothingProducts.find(p => p.image && fn(p)) || regionalClothingProducts.find(p => p.image))?.image || photos[0];
+  const circularHighlightsBar = stateSlug => {
+    const stateNode = all36StateHierarchies.find(s => s.stateSlug === stateSlug) || all36StateHierarchies[0];
+    const stateItems = stateNode.collections.map(c => ({
+      label: c.name,
+      route: `/states/${stateNode.stateSlug}/collections/${c.slug}`,
+      img: pickImg(p => p.stateSlug === stateNode.stateSlug && p.collectionSlug === c.slug)
+    }));
+    const coreCategories = [
+      { label: 'Saree', route: '/category/sarees', img: pickImg(p => p.clothingType === 'Sarees') },
+      { label: 'Kurti', route: '/category/kurtis', img: pickImg(p => /kurti/i.test(p.clothingType)) },
+      { label: 'Suit', route: '/category/salwar-suits', img: pickImg(p => /suit/i.test(p.clothingType)) },
+      { label: 'Salwar', route: '/category/punjabi-suits', img: pickImg(p => /patiala|punjabi/i.test(p.clothingType)) },
+      { label: 'Ghagra Choli', route: '/category/ghagra-choli', img: pickImg(p => /ghagra/i.test(p.clothingType)) },
+      { label: 'Lehenga', route: '/category/lehengas', img: pickImg(p => /lehenga/i.test(p.clothingType)) },
+      { label: 'Anarkali', route: '/category/anarkali-suits', img: pickImg(p => /anarkali/i.test(p.clothingType)) },
+      { label: 'Dupatta', route: '/category/dupattas', img: pickImg(p => /dupatta/i.test(p.clothingType)) }
+    ];
+    const separateCategories = [
+      { label: 'Chashma', route: '/category/women-s-sunglasses', img: 'photo-1511499767150-a48a237f0083', separate: true },
+      { label: 'Jewellery', route: '/category-group/jewellery', img: 'photo-1515562141207-7a88fb7ce338', separate: true },
+      { label: 'Bangles', route: '/category/bangles-and-choodiyan', img: 'photo-1535632066927-ab7c9ab60908', separate: true },
+      { label: 'Footwear', route: '/category-group/footwear', img: 'photo-1543163521-1bf539c55dd2', separate: true }
+    ];
+    const seen = new Set();
+    const items = [...stateItems, ...coreCategories, ...separateCategories].filter(item => {
+      const k = item.label.toLowerCase();
+      if (seen.has(k)) return false;
+      seen.add(k);
+      return true;
+    });
+    const currentPath = location.pathname;
+    return `<section class="story-highlights-wrap" aria-label="Circular category highlights">
+      <div class="story-highlights-head"><span class="kicker">${stateNode.state.toUpperCase()} HIGHLIGHTS · CLOTHING & SEPARATE ACCESSORIES</span><a class="text-link" href="${url('/regional-catalogue')}" data-go="/regional-catalogue">ALL 36 STATES & UTS ↗</a></div>
+      <div class="story-highlights" role="list">${items.map(item => `
+        <a class="story-circle ${currentPath.endsWith(item.route) ? 'active' : ''} ${item.separate ? 'story-separate' : ''}" role="listitem" href="${url(item.route)}" data-go="${item.route}">
+          <span class="story-ring"><img src="${image(item.img, 240)}" alt="${item.label}" loading="lazy" width="76" height="76"></span>
+          <span class="story-label">${item.label}</span>
+        </a>`).join('')}
+      </div></section>`;
+  };
   const section = (eyebrow, title, route, products) => `
     <section class="section fashion-section home-product-section ${title === 'New arrivals.' ? 'home-new-arrivals' : title === 'Bestselling fashion.' ? 'home-best-sellers' : 'home-extra-products'}"><div class="section-head"><div><span class="kicker">${eyebrow}</span>
     <h2>${title}</h2><p>Explore our illustrative demo catalogue.</p></div>${link(route, 'VIEW ALL ↗')}</div>
     ${productGrid(products.slice(0, 4))}</section>`;
   function home() {
     const products = visibleProducts();
+    const activeStateSlug = getSavedState();
+    const activeState = all36StateHierarchies.find(s => s.stateSlug === activeStateSlug) || all36StateHierarchies[0];
+    const stateProducts = productsForStateCollection(activeState.stateSlug, null).slice(0, 4);
+    const featuredCollections = [
+      { title: 'Kota Doria', sub: 'Rajasthan', route: '/states/rajasthan/collections/kota-doria', img: pickImg(p => p.collectionSlug === 'kota-doria') },
+      { title: 'Bandhani', sub: 'Rajasthan & Gujarat', route: '/states/rajasthan/collections/bandhani', img: pickImg(p => p.collectionSlug === 'bandhani') },
+      { title: 'Leheriya', sub: 'Rajasthan', route: '/states/rajasthan/collections/leheriya', img: pickImg(p => p.collectionSlug === 'leheriya') },
+      { title: 'Rajputi Poshak', sub: 'Rajasthan', route: '/states/rajasthan/collections/rajputi-poshak', img: pickImg(p => p.collectionSlug === 'rajputi-poshak') },
+      { title: 'Patiala Suits', sub: 'Punjab', route: '/states/punjab/collections/patiala-suits', img: pickImg(p => p.collectionSlug === 'patiala-suits') },
+      { title: 'Ghagra Choli', sub: 'Haryana & Gujarat', route: '/states/gujarat/collections/gujarat-ghagra-choli', img: pickImg(p => p.collectionSlug === 'gujarat-ghagra-choli') },
+      { title: 'Lehenga', sub: 'Bridal & Festive', route: '/states/gujarat/collections/gujarat-lehenga', img: pickImg(p => p.collectionSlug === 'gujarat-lehenga') },
+      { title: 'Heritage Sarees', sub: 'Pan-India', route: '/states/uttar-pradesh/collections/up-sarees', img: pickImg(p => p.collectionSlug === 'up-sarees') }
+    ];
     const routes = ['/category/salwar-suits','/category/kurtis','/category/sarees','/category/western-dresses',
       '/category/lehengas','/category/party-wear','/category/co-ord-sets','/category/tops-and-bottoms','/category/accessories'];
-    shell(`<main>${trendingSlider(url, image)}
-      <div class="promise-bar"><span>✳ CONSIDERED STYLE</span><span>✳ DEMO CATALOGUE</span><span>✳ MADE FOR EVERY MOMENT</span></div>
+    shell(`<main>
+      <section class="state-location-bar" aria-label="State and Union Territory selector">
+        <div class="state-location-inner">
+          <label for="home-state-select"><span class="kicker">SHOP BY STATE / UT</span>
+            <select id="home-state-select">${all36StateHierarchies.map(s => `<option value="${s.stateSlug}" ${s.stateSlug === activeState.stateSlug ? 'selected' : ''}>${s.state}${s.priority ? ' ★' : ''}</option>`).join('')}</select>
+          </label>
+          <div class="state-quick-pills">${['rajasthan','punjab','haryana','gujarat'].map(sl => {
+            const st = all36StateHierarchies.find(x => x.stateSlug === sl);
+            return `<button type="button" class="collection-chip ${activeState.stateSlug === sl ? 'active' : ''}" data-select-state="${sl}">${st.state}</button>`;
+          }).join('')}${link(`/states/${activeState.stateSlug}`, `Explore ${activeState.state} ↗`, 'text-link')}</div>
+        </div>
+      </section>
+      ${circularHighlightsBar(activeState.stateSlug)}
+      ${trendingSlider(url, image)}
+      <div class="promise-bar"><span>✳ 36 STATES & UTS</span><span>✳ 608 VERIFIED REGIONAL CONCEPTS</span><span>✳ CLOTHING SEPARATE FROM ACCESSORIES</span></div>
+      <section class="section fashion-section"><div class="section-head"><div><span class="kicker">FEATURED REGIONAL COLLECTIONS</span><h2>Heritage weaves & silhouettes.</h2><p>Regional inspiration only; verified provenance requires supplier confirmation.</p></div>${link('/regional-catalogue', 'BROWSE ALL COLLECTIONS ↗')}</div>
+      <div class="fashion-tiles">${featuredCollections.map(c => card(c.route, c.title, c.img, c.sub)).join('')}</div></section>
+      <section class="section fashion-section"><div class="section-head"><div><span class="kicker">${activeState.state.toUpperCase()} · STATE EDIT</span><h2>Famous clothing of ${activeState.state}.</h2><p>${activeState.collections.map(c => c.name).join(' · ')}</p></div>${link(`/states/${activeState.stateSlug}`, `VIEW ${activeState.state.toUpperCase()} ↗`)}</div>
+      ${productGrid(stateProducts)}</section>
       <section class="section fashion-section home-category-section"><div class="section-head"><div><span class="kicker">THE WARDROBE EDIT</span>
       <h2>Shop by category.</h2><p>Explore nine fashion collections.</p></div><div class="discovery-actions">${link('/states', 'SHOP BY STATE ↗', 'collection-chip')}${link('/shop', 'SHOP ALL ↗')}</div></div>
       <div class="fashion-tiles">${fashionCategories.map((c, i) => card(routes[i], c, photos[i])).join('')}</div></section>
@@ -81,6 +157,8 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
       <p>Our editorial point of view. Verified customer reviews will appear when available.</p>
       ${link('/trending', 'EXPLORE TRENDING ↗')}</section>
     </main>`);
+    document.querySelector('#home-state-select')?.addEventListener('change', e => { setSavedState(e.target.value); home(); });
+    document.querySelectorAll('[data-select-state]').forEach(btn => btn.addEventListener('click', () => { setSavedState(btn.dataset.selectState); home(); }));
   }
 
   function listing(title, subtitle, base, initialCategory = 'All', initialSub = 'All', mode = 'all') {
@@ -157,13 +235,13 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
       return true;
     }
     if (path === '/regional-catalogue') {
-      shell(`<main class="page-wrap regional-selection"><span class="kicker">REGIONAL WOMEN'S CLOTHING</span><h1 class="page-title">State → Regional Collection → Clothing</h1><p>Browse ${regionalClothingProducts.length} illustrative regional women's clothing concepts across priority states (Rajasthan, Punjab, Haryana, Gujarat) and other Indian states. Clothing only — footwear, jewellery, and accessories are excluded.</p><div class="region-city-grid">${regionalHierarchy.map(s => `<a class="region-city-card" href="${url(`/states/${s.stateSlug}`)}" data-go="/states/${s.stateSlug}"><span class="kicker">${s.priority ? 'PRIORITY STATE' : 'INDIAN STATE'}</span><strong>${s.state}</strong><span>${s.collections.map(c => c.name).join(', ')} ↗</span></a>`).join('')}</div></main>`);
+      shell(`<main class="page-wrap regional-selection">${circularHighlightsBar(getSavedState())}<span class="kicker">ALL 36 INDIAN STATES & UNION TERRITORIES</span><h1 class="page-title">State → Regional Collection → Clothing</h1><p>Browse ${regionalClothingProducts.length} illustrative regional women's clothing concepts across all 28 States and 8 Union Territories. Clothing only — footwear, jewellery, and accessories are excluded. Regional styles are illustrative references unless supplier provenance is confirmed.</p><div class="region-city-grid">${all36StateHierarchies.map(s => `<a class="region-city-card" href="${url(`/states/${s.stateSlug}`)}" data-go="/states/${s.stateSlug}"><span class="kicker">${s.priority ? 'PRIORITY STATE' : s.type.toUpperCase()}</span><strong>${s.state}</strong><span>${s.collections.map(c => c.name).join(', ')} ↗</span></a>`).join('')}</div></main>`);
       return true;
     }
     const regionalFlow = path.match(/^\/states\/([^/]+)\/collections\/([^/]+)(?:\/([^/]+))?(?:\/([^/]+))?(?:\/([^/]+))?$/);
     if (regionalFlow) {
       const [, stSlug, colSlug, typeSlug, subSlug, designSlug] = regionalFlow;
-      const stateNode = regionalHierarchy.find(s => s.stateSlug === stSlug);
+      const stateNode = all36StateHierarchies.find(s => s.stateSlug === stSlug);
       const colNode = stateNode?.collections.find(c => c.slug === colSlug);
       if (!stateNode || !colNode) return false;
       const crumbs = [
@@ -172,28 +250,36 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
         link(`/states/${stSlug}/collections/${colSlug}`, colNode.name, 'text-link')
       ];
       if (!typeSlug) {
-        const items = regionalClothingProducts.filter(p => p.stateSlug === stSlug && p.collectionSlug === colSlug);
-        shell(`<main class="page-wrap regional-selection"><div class="breadcrumb">${crumbs.join(' / ')}</div><span class="kicker">${stateNode.state.toUpperCase()} · REGIONAL COLLECTION</span><h1 class="page-title">${colNode.name}</h1><p>Choose a clothing type in ${colNode.name} (${items.length} illustrative concepts).</p><div class="region-city-grid">${colNode.types.map(t => `<a class="region-city-card" href="${url(`/states/${stSlug}/collections/${colSlug}/${slug(t.clothingType)}`)}" data-go="/states/${stSlug}/collections/${colSlug}/${slug(t.clothingType)}"><span class="kicker">${colNode.name}</span><strong>${t.clothingType}</strong><span>${t.subcategories.length} subcategories ↗</span></a>`).join('')}</div></main>`);
+        const items = productsForStateCollection(stSlug, colSlug);
+        shell(`<main class="page-wrap regional-selection"><div class="breadcrumb">${crumbs.join(' / ')}</div><span class="kicker">${stateNode.state.toUpperCase()} · REGIONAL COLLECTION</span><h1 class="page-title">${colNode.name}</h1><p>Choose a clothing category in ${colNode.name} (${items.length} illustrative concepts). ${stateNode.hasDedicatedProducts ? '' : 'Regional inspiration edit; provenance unverified.'}</p><div class="region-city-grid">${colNode.types.map(t => `<a class="region-city-card" href="${url(`/states/${stSlug}/collections/${colSlug}/${slug(t.clothingType)}`)}" data-go="/states/${stSlug}/collections/${colSlug}/${slug(t.clothingType)}"><span class="kicker">${colNode.name}</span><strong>${t.clothingType}</strong><span>${t.subcategories.length} subcategories ↗</span></a>`).join('')}</div>${link(`/states/${stSlug}`, `← Back to ${stateNode.state}`, 'text-link')}</main>`);
         return true;
       }
       const typeNode = colNode.types.find(t => slug(t.clothingType) === typeSlug);
       if (!typeNode) return false;
       crumbs.push(link(`/states/${stSlug}/collections/${colSlug}/${typeSlug}`, typeNode.clothingType, 'text-link'));
       if (!subSlug) {
-        shell(`<main class="page-wrap regional-selection"><div class="breadcrumb">${crumbs.join(' / ')}</div><span class="kicker">${colNode.name.toUpperCase()} · CLOTHING TYPE</span><h1 class="page-title">${typeNode.clothingType}</h1><p>Select a subcategory to explore designs.</p><div class="region-city-grid">${typeNode.subcategories.map(sub => `<a class="region-city-card" href="${url(`/states/${stSlug}/collections/${colSlug}/${typeSlug}/${slug(sub)}`)}" data-go="/states/${stSlug}/collections/${colSlug}/${typeSlug}/${slug(sub)}"><span class="kicker">${typeNode.clothingType}</span><strong>${sub}</strong><span>${typeNode.designs.length} designs ↗</span></a>`).join('')}</div></main>`);
+        shell(`<main class="page-wrap regional-selection"><div class="breadcrumb">${crumbs.join(' / ')}</div><span class="kicker">${colNode.name.toUpperCase()} · CLOTHING CATEGORY</span><h1 class="page-title">${typeNode.clothingType}</h1><p>Select a subcategory to explore designs.</p><div class="region-city-grid">${typeNode.subcategories.map(sub => `<a class="region-city-card" href="${url(`/states/${stSlug}/collections/${colSlug}/${typeSlug}/${slug(sub)}`)}" data-go="/states/${stSlug}/collections/${colSlug}/${typeSlug}/${slug(sub)}"><span class="kicker">${typeNode.clothingType}</span><strong>${sub}</strong><span>${typeNode.designs.length} designs ↗</span></a>`).join('')}</div>${link(`/states/${stSlug}/collections/${colSlug}`, `← Back to ${colNode.name}`, 'text-link')}</main>`);
         return true;
       }
       const subName = typeNode.subcategories.find(s => slug(s) === subSlug);
       if (!subName) return false;
       crumbs.push(link(`/states/${stSlug}/collections/${colSlug}/${typeSlug}/${subSlug}`, subName, 'text-link'));
       if (!designSlug) {
-        shell(`<main class="page-wrap regional-selection"><div class="breadcrumb">${crumbs.join(' / ')}</div><span class="kicker">${subName.toUpperCase()} · DESIGN</span><h1 class="page-title">Choose a design</h1><p>Select a design to view colour and fitting variations.</p><div class="region-city-grid">${typeNode.designs.map(d => `<a class="region-city-card" href="${url(`/states/${stSlug}/collections/${colSlug}/${typeSlug}/${subSlug}/${slug(d)}`)}" data-go="/states/${stSlug}/collections/${colSlug}/${typeSlug}/${slug(d)}"><span class="kicker">${subName}</span><strong>${d}</strong><span>Fittings: ${typeNode.fittings.join(', ')} ↗</span></a>`).join('')}</div></main>`);
+        shell(`<main class="page-wrap regional-selection"><div class="breadcrumb">${crumbs.join(' / ')}</div><span class="kicker">${subName.toUpperCase()} · DESIGN</span><h1 class="page-title">Choose a design</h1><p>Select a design to view colour, fitting, and size variations.</p><div class="region-city-grid">${typeNode.designs.map(d => `<a class="region-city-card" href="${url(`/states/${stSlug}/collections/${colSlug}/${typeSlug}/${subSlug}/${slug(d)}`)}" data-go="/states/${stSlug}/collections/${colSlug}/${typeSlug}/${slug(d)}"><span class="kicker">${subName}</span><strong>${d}</strong><span>Fittings: ${typeNode.fittings.join(', ')} ↗</span></a>`).join('')}</div>${link(`/states/${stSlug}/collections/${colSlug}/${typeSlug}`, `← Back to ${typeNode.clothingType}`, 'text-link')}</main>`);
         return true;
       }
       const designName = typeNode.designs.find(d => slug(d) === designSlug);
       if (!designName) return false;
-      const matching = all.filter(p => p.stateSlug === stSlug && p.collectionSlug === colSlug && slug(p.clothingType || '') === typeSlug && slug(p.subcategory || '') === subSlug && slug(p.design || '') === designSlug);
-      listing(`${designName} · ${subName}`, `${stateNode.state} → ${colNode.name} → ${typeNode.clothingType} → ${subName} → ${designName} · Filter by colour and fitting below.`, matching);
+      const matching = productsForStateCollection(stSlug, colSlug, typeSlug, subSlug, designSlug);
+      listing(`${designName} · ${subName}`, `${stateNode.state} → ${colNode.name} → ${typeNode.clothingType} → ${subName} → ${designName} · Choose colour or fitting below.`, matching);
+      const mainEl = document.querySelector('#app main.fashion-listing');
+      if (mainEl) {
+        const backBar = document.createElement('div');
+        backBar.className = 'regional-hierarchy-nav';
+        backBar.innerHTML = `<div class="breadcrumb">${crumbs.join(' / ')} / <span>${designName}</span></div>` +
+          link(`/states/${stSlug}/collections/${colSlug}/${typeSlug}/${subSlug}`, `← Back to ${subName}`, 'text-link');
+        mainEl.prepend(backBar);
+      }
       return true;
     }
     const regionalCategory = path.match(/^\/states\/([^/]+)\/([^/]+)\/category\/([^/]+)$/);
@@ -222,10 +308,11 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
     if (stateRoute) {
       const state = stateDirectory.find(item=>item.slug===stateRoute[1]);
       if (!state) return false;
+      setSavedState(state.slug);
       const cities = stateCities[state.slug]||[];
-      const regionalNode = regionalHierarchy.find(s => s.stateSlug === state.slug);
-      const regionalSection = regionalNode ? `<section style="margin-top:32px"><span class="kicker">REGIONAL CLOTHING COLLECTIONS</span><h2>${regionalNode.state} Women's Clothing</h2><p>Follow the hierarchy: ${regionalNode.state} → Regional Collection → Clothing Type → Subcategory → Design → Colour/Fitting → Products.</p><div class="regional-collection-chips">${regionalNode.collections.map(c => link(`/states/${state.slug}/collections/${c.slug}`, `${c.name} ↗`, 'collection-chip')).join('')}</div></section>` : '';
-      shell(`<main class="page-wrap regional-selection"><span class="kicker">STATE-WISE COLLECTION</span><h1 class="page-title">${state.name}</h1><p>${state.type} collection directory. Choose a listed city or regional clothing collection to continue; city-level product assignments require verified regional records.</p>${cities.length?`<div class="region-city-grid">${cities.map(city=>`<a class="region-city-card" href="${url(`/states/${state.slug}/${slug(city)}`)}" data-go="/states/${state.slug}/${slug(city)}"><span class="kicker">${state.name}</span><strong>${city}</strong><span>Choose clothing category ↗</span></a>`).join('')}</div>`:`<div class="region-empty"><b>No city collections verified yet</b><p>This directory entry is available, but regional products and suitable imagery have not been verified for it.</p></div>`}${regionalSection}${link('/states','← All states and union territories','text-link')}</main>`);
+      const regionalNode = all36StateHierarchies.find(s => s.stateSlug === state.slug);
+      const regionalSection = regionalNode ? `<section style="margin-top:32px"><span class="kicker">REGIONAL CLOTHING COLLECTIONS</span><h2>${regionalNode.state} Women's Clothing</h2><p>Follow the hierarchy: ${regionalNode.state} → Regional Collection → Clothing Type → Subcategory → Design → Colour/Fitting → Products. ${regionalNode.hasDedicatedProducts ? '' : 'Regional inspiration edit; manufacturing provenance not claimed.'}</p><div class="regional-collection-chips">${regionalNode.collections.map(c => link(`/states/${state.slug}/collections/${c.slug}`, `${c.name} ↗`, 'collection-chip')).join('')}</div></section>` : '';
+      shell(`<main class="page-wrap regional-selection">${circularHighlightsBar(state.slug)}<span class="kicker">STATE-WISE COLLECTION</span><h1 class="page-title">${state.name}</h1><p>${state.type} collection directory. Choose a listed city or regional clothing collection to continue; city-level product assignments require verified regional records.</p>${cities.length?`<div class="region-city-grid">${cities.map(city=>`<a class="region-city-card" href="${url(`/states/${state.slug}/${slug(city)}`)}" data-go="/states/${state.slug}/${slug(city)}"><span class="kicker">${state.name}</span><strong>${city}</strong><span>Choose clothing category ↗</span></a>`).join('')}</div>`:`<div class="region-empty"><b>No city collections verified yet</b><p>This directory entry is available, but regional products and suitable imagery have not been verified for it.</p></div>`}${regionalSection}${link('/states','← All states and union territories','text-link')}</main>`);
       return true;
     }
     if (path === '/fashion-videos') { fashionVideosPage({shell,url,image}); return true; }

@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { regionalHierarchy, regionalClothingProducts, regionalCollectionsSummary } from '../public/regional-catalogue.js';
+import { all36StateHierarchies } from '../public/regional-states-all.js';
 import { regionalLicensedMap } from '../public/regional-licensed-map.js';
 
 // 1. Catalogue size and uniqueness
@@ -69,5 +70,6 @@ for (const p of regionalClothingProducts) {
   }
 }
 
+assert.equal(all36StateHierarchies.length, 36, 'All 28 Indian states and 8 Union Territories must be represented.');
 assert.equal(generatedImageCount + licensedImageCount, regionalClothingProducts.length, 'Every regional clothing record must have a verified unique image.');
 console.log(`Regional clothing catalogue verified: ${regionalClothingProducts.length} records across ${regionalHierarchy.length} states. Unique images: ${generatedImageCount} AI-generated + ${licensedImageCount} licensed Wikimedia Commons = ${generatedImageCount + licensedImageCount}.`);
