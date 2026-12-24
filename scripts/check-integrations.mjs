@@ -1,5 +1,11 @@
 import { createHmac } from 'node:crypto';
 import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { createServer as createTcpServer } from 'node:net';
+import { spawn } from 'node:child_process';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
 import { RazorpayClient,verifyCheckoutSignature,verifyRazorpayWebhook } from '../integrations/razorpay.mjs';
 import { ResendClient } from '../integrations/resend.mjs';
 import { ShiprocketClient } from '../integrations/shiprocket.mjs';
@@ -15,4 +21,75 @@ let shipCalls=0;const ship=new ShiprocketClient({email:'test',password:'test',ba
 const srSig=createHmac('sha256','ship-secret').update(raw).digest('hex');assert.equal(ship.verifyWebhook(raw,srSig,'ship-secret'),true);assert.equal(ship.verifyWebhook(raw,'00','ship-secret'),false);
 const failed=new RazorpayClient({config,fetchImpl:async()=>new Response('{}',{status:503})});await assert.rejects(failed.fetchPayment('pay_abc'),/503/);const unavailable=new ResendClient({apiKey:'x',from:'a',fetchImpl:async()=>new Response('{}',{status:429})});await assert.rejects(unavailable.send({to:'a',subject:'b',html:'c',idempotencyKey:'d'}),/429/);
 console.log('Provider mocked tests passed: Razorpay order/payment/refund, signatures and provider failure; Resend send/idempotency/provider failure; Shiprocket auth reuse, serviceability, shipment, AWB tracking, cancellation, validation and webhook HMAC. No live calls.');
+
+// End-to-end HTTP integration test against server.js in isolated temp SQLite with mock upstream provider server
+const upstream = createServer(async (req, res) => {
+  res.setHeader('Content-Type', 'application/json');
+  if (req.url.endsWith('/v1/orders')) return res.end(JSON.stringify({ id: 'order_rzp_live_1', amount: 250000, currency: 'INR' }));
+  if (req.url.includes('/refund')) return res.end(JSON.stringify({ id: 'rfnd_rzp_1', status: 'processed' }));
+  if (req.url.endsWith('/emails')) return res.end(JSON.stringify({ id: 'email_resend_1' }));
+  if (req.url.endsWith('/auth/login')) return res.end(JSON.stringify({ token: 'sr_tok_1' }));
+  if (req.url.includes('/orders/create')) return res.end(JSON.stringify({ shipment_id: 991, awb_code: 'AWB991' }));
+  res.writeHead(404);
+  res.end(JSON.stringify({ error: 'Not found' }));
+});
+await new Promise(ok => upstream.listen(0, '127.0.0.1', ok));
+const upUrl = `http://127.0.0.1:${upstream.address().port}`;
+const temp = await mkdtemp(join(tmpdir(), 'yamraj-int-'));
+const port = await new Promise((ok, bad) => { const s = createTcpServer(); s.once('error', bad); s.listen(0, '127.0.0.1', () => { const n = s.address().port; s.close(() => ok(n)); }); });
+const srv = spawn(process.execPath, ['server.js'], {
+  cwd: process.cwd(),
+  env: {
+    ...process.env,
+    PORT: String(port),
+    NODE_ENV: 'test',
+    DB_PATH: join(temp, 'int.sqlite'),
+    ADMIN_PASSWORD: 'integration-test-admin-pw',
+    SESSION_SECRET: 'integration-test-session-secret',
+    RAZORPAY_KEY_ID: 'rzp_test_key',
+    RAZORPAY_KEY_SECRET: 'rzp_test_secret',
+    RAZORPAY_WEBHOOK_SECRET: 'rzp_hook_secret',
+    RAZORPAY_BASE_URL: `${upUrl}/v1`,
+    RESEND_API_KEY: 're_test_key',
+    RESEND_FROM: 'YAMRAJ <test@example.test>',
+    RESEND_BASE_URL: upUrl,
+    SHIPROCKET_EMAIL: 'ship@example.test',
+    SHIPROCKET_PASSWORD: 'ship_password',
+    SHIPROCKET_WEBHOOK_SECRET: 'sr_hook_secret',
+    SHIPROCKET_BASE_URL: upUrl
+  },
+  stdio: 'ignore'
+});
+const base = `http://127.0.0.1:${port}`;
+try {
+  for (let i = 0; i < 80; i++) { try { if ((await fetch(`${base}/api/health`)).ok) break; } catch {} await new Promise(r => setTimeout(r, 100)); }
+  const st = await fetch(`${base}/api/integrations/status`).then(r => r.json());
+  assert.deepEqual(st, { razorpayConfigured: true, resendConfigured: true, shiprocketConfigured: true });
+
+  const adminRes = await fetch(`${base}/api/admin/login`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: 'admin', password: 'integration-test-admin-pw' }) });
+  assert.equal(adminRes.status, 200);
+  const cookie = adminRes.headers.get('set-cookie').split(';')[0];
+
+  const outboxCreate = await fetch(`${base}/api/admin/outbox`, { method: 'POST', headers: { cookie, 'Content-Type': 'application/json' }, body: JSON.stringify({ to: 'buyer@example.test', subject: 'Order Confirmed', html: '<p>Confirmed</p>', idempotency_key: 'int-test-1' }) });
+  assert.equal(outboxCreate.status, 201);
+  const outboxProc = await fetch(`${base}/api/admin/outbox/process`, { method: 'POST', headers: { cookie } }).then(r => r.json());
+  assert.equal(outboxProc.sent, 1);
+
+  const hookBody = Buffer.from('{"event":"payment.captured","payload":{"payment":{"entity":{"id":"pay_live_1"}}}}');
+  const hookSig = createHmac('sha256', 'rzp_hook_secret').update(hookBody).digest('hex');
+  assert.equal((await fetch(`${base}/api/webhooks/razorpay`, { method: 'POST', headers: { 'x-razorpay-signature': hookSig }, body: hookBody })).status, 200);
+  assert.equal((await fetch(`${base}/api/webhooks/razorpay`, { method: 'POST', headers: { 'x-razorpay-signature': 'bad' }, body: hookBody })).status, 401);
+
+  const srBody = Buffer.from('{"awb":"AWB991","current_status":"Delivered"}');
+  const srSig = createHmac('sha256', 'sr_hook_secret').update(srBody).digest('hex');
+  assert.equal((await fetch(`${base}/api/webhooks/shiprocket`, { method: 'POST', headers: { 'x-shiprocket-signature': srSig }, body: srBody })).status, 200);
+  assert.equal((await fetch(`${base}/api/webhooks/shiprocket`, { method: 'POST', headers: { 'x-shiprocket-signature': 'bad' }, body: srBody })).status, 401);
+  console.log('End-to-end server.js integration tests passed: status, SQLite outbox enqueue+process, and Razorpay/Shiprocket webhook verification.');
+} finally {
+  const stopped = srv.exitCode !== null ? Promise.resolve() : new Promise(r => srv.once('exit', r));
+  srv.kill();
+  await stopped;
+  await new Promise(ok => upstream.close(ok));
+  await rm(temp, { recursive: true, force: true });
+}
 

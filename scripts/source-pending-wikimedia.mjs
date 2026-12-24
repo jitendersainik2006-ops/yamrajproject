@@ -8,8 +8,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const headers = { 'User-Agent': 'YAMRAJ-Catalogue-Verifier/1.0 (https://github.com/jitendersainik2006-ops/yamrajproject)' };
 
 const acceptableLicense = lic => /^(CC0|CC-Zero|Public domain|PD[- ]self|CC BY(?:-SA)? (?:2\.0|2\.5|3\.0|4\.0))$/i.test(String(lic || '').trim());
-const strictNeg = /\b(boeing|embraer|heathrow|birmingham|british airways|airways|erj\.145|indy\s*500|kurtis-kraft|kurtis kraft|kurtis kk400|kurtis roadster|motor speedway|diamond league|athletics|ecsenius|reservoir|bazar|party|britney|blow|marschall|conner|patterson|gabriel|mclean|macdermid|loftus|irma|bill kurtis|mesut|sandor|teuta|jan kurtis|hasan|sherife|xhulia|kurti family|a\.kurti|mitsotakis|albin|granit|toyz|tomb|mausoleum|palmistry|ganesh|milkmaid|root44|panoramio|station|clive|obama|nobleman|boys in|of men\.|headshave|a-store-person|bridal shop display|at law garden|high school|water fall|waterfall|mandir|temple|kailasanathar|weaving|bscic|jamdani palli|cricket|schoolgirls|wedding\s*reception|selfie)\b|flat.?lay|hanger|swatch|fabric|textile|cloth|close.?up|detail|museum|met\b|v&a|display|folded|table|mannequin|dummy|border|pattern|motif|embroidery sample|loom|weave|shop|store|market|bazaar|sign|logo|building|street|statue|doll|painting|sketch|drawing|diagram|chart|map|book|poster|card|banner|\b(man|men|boy|groom|turban|pagri|pot|clay)\b|taman sari|sari-sari|yogyakarta|jogja|philippines|indira gandhi|apartheid|ghost marriage|paper|kurti cloth|shelves|sri wahyuni|water castle|minimart|bakery|geograph|lacma|cleveland|honolulu|patna sahib|manuscript|warunadwipa|tools|beagle|centre|drying|dress material|dyeing method|print open|bikini|used for decoration|embroidery on a saree|outside a village home|hand embroidered|three generations of phulkari|embroiderer/i;
-const modelWornRx = /(woman|women|lady|girl|bride|model|actress|female|femme|wearing|in saree|in sari|in lehenga|in kurti|in salwar|in anarkali|sporting|snapped)/i;
+const strictNeg = /\b(boeing|embraer|heathrow|birmingham|british airways|airways|erj\.145|indy\s*500|kurtis-kraft|kurtis kraft|kurtis kk400|kurtis roadster|motor speedway|diamond league|athletics|ecsenius|reservoir|bazar|party|britney|blow|marschall|conner|patterson|gabriel|mclean|macdermid|loftus|irma|bill kurtis|mesut|sandor|teuta|jan kurtis|hasan|sherife|xhulia|kurti family|a\.kurti|mitsotakis|albin|granit|toyz|tomb|mausoleum|palmistry|ganesh|milkmaid|root44|panoramio|station|clive|obama|nobleman|boys in|of men\.|headshave|a-store-person|bridal shop display|at law garden|high school|water fall|waterfall|mandir|temple|kailasanathar|weaving|bscic|jamdani palli|cricket|schoolgirls|wedding\s*reception|selfie)\b|flat.?lay|hanger|swatch|fabric|textile|cloth|close.?up|detail|museum|met\b|v&a|display|folded|table|mannequin|dummy|border|pattern|motif|embroidery sample|loom|weave|shop|store|market|bazaar|sign|logo|building|street|statue|doll|painting|sketch|drawing|diagram|chart|map|book|poster|card|banner|\b(man|men|boy|groom|turban|pagri|pot|clay)\b|taman sari|sari-sari|yogyakarta|jogja|philippines|indira gandhi|apartheid|ghost marriage|paper|kurti cloth|shelves|sri wahyuni|water castle|minimart|bakery|geograph|lacma|cleveland|honolulu|patna sahib|manuscript|warunadwipa|tools|beagle|centre|drying|dress material|dyeing method|print open|bikini|used for decoration|embroidery on a saree|outside a village home|hand embroidered|three generations of phulkari|embroiderer|saarelainen|thuringia|tour of|cycling/i;
+const modelWornRx = /(woman|women|lady|girl|bride|model|actress|female|femme|wearing|in saree|in sari|in lehenga|in kurti|in salwar|in anarkali|sporting|snapped|fashion week)/i;
 
 const regionKeywords = [
   ['bengal|dhakai|jamdani|murshidabad|baluchari|tant', ['west-bengal']],
@@ -85,25 +85,15 @@ async function checkUrl(url) {
 }
 
 const queries = [
-  { generator: 'categorymembers', gcmtitle: 'Category:Saris', gcmnamespace: '6', gcmlimit: '50' },
-  { generator: 'categorymembers', gcmtitle: 'Category:Mekhela_chador', gcmnamespace: '6', gcmlimit: '50' },
-  { generator: 'categorymembers', gcmtitle: 'Category:Phulkari', gcmnamespace: '6', gcmlimit: '50' },
-  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '0', gsrsearch: '(salwar OR shalwar OR churidar) (woman OR women OR actress OR model OR wearing OR girl)' },
-  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '50', gsrsearch: '(salwar OR shalwar OR churidar) (woman OR women OR actress OR model OR wearing OR girl)' },
-  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '100', gsrsearch: '(salwar OR shalwar OR churidar) (woman OR women OR actress OR model OR wearing OR girl)' },
-  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '150', gsrsearch: '(salwar OR shalwar OR churidar) (woman OR women OR actress OR model OR wearing OR girl)' },
-  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '0', gsrsearch: '(kurti OR "anarkali" OR "patiala") (woman OR women OR actress OR model OR wearing OR bride)' },
-  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '50', gsrsearch: '(kurti OR "anarkali" OR "patiala") (woman OR women OR actress OR model OR wearing OR bride)' },
-  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '100', gsrsearch: '(kurti OR "anarkali" OR "patiala") (woman OR women OR actress OR model OR wearing OR bride)' },
-  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '0', gsrsearch: '(lehenga OR ghagra OR chaniya) (woman OR women OR actress OR model OR wearing OR bride OR fashion)' },
-  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '50', gsrsearch: '(lehenga OR ghagra OR chaniya) (woman OR women OR actress OR model OR wearing OR bride OR fashion)' },
-  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '100', gsrsearch: '(lehenga OR ghagra OR chaniya) (woman OR women OR actress OR model OR wearing OR bride OR fashion)' },
-  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '150', gsrsearch: '(lehenga OR ghagra OR chaniya) (woman OR women OR actress OR model OR wearing OR bride OR fashion)' },
-  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '200', gsrsearch: '(lehenga OR ghagra OR chaniya) (woman OR women OR actress OR model OR wearing OR bride OR fashion)' },
-  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '0', gsrsearch: '(dupatta OR phulkari OR odhni) (woman OR women OR actress OR model OR wearing OR bride)' },
-  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '50', gsrsearch: '(dupatta OR phulkari OR odhni) (woman OR women OR actress OR model OR wearing OR bride)' },
-  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '150', gsrsearch: 'intitle:sari (woman OR women OR actress OR model OR wearing OR bride)' },
-  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '200', gsrsearch: 'intitle:sari (woman OR women OR actress OR model OR wearing OR bride)' }
+  ...[0, 50, 100, 150, 200, 250].map(off => ({ generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: String(off), gsrsearch: 'intitle:lehenga' })),
+  ...[0, 50, 100, 150, 200, 250].map(off => ({ generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: String(off), gsrsearch: 'intitle:salwar' })),
+  ...[0, 50, 100, 150, 200].map(off => ({ generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: String(off), gsrsearch: 'intitle:kurti' })),
+  ...[0, 50, 100, 150].map(off => ({ generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: String(off), gsrsearch: 'intitle:anarkali' })),
+  ...[0, 50, 100].map(off => ({ generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: String(off), gsrsearch: 'intitle:ghagra' })),
+  ...[0, 50, 100].map(off => ({ generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: String(off), gsrsearch: 'intitle:dupatta' })),
+  ...[0, 50].map(off => ({ generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: String(off), gsrsearch: 'intitle:chaniya' })),
+  ...[250, 300, 350].map(off => ({ generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: String(off), gsrsearch: 'intitle:saree (woman OR women OR actress OR model OR wearing OR bride)' })),
+  ...[250, 300, 350].map(off => ({ generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: String(off), gsrsearch: 'intitle:sari (woman OR women OR actress OR model OR wearing OR bride)' }))
 ];
 
 const pool = [];
