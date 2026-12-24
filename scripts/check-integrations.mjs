@@ -119,6 +119,15 @@ try {
   const shipCreate = await fetch(`${base}/api/admin/shipments`, { method: 'POST', headers: { cookie, 'Content-Type': 'application/json' }, body: JSON.stringify({ order_id: ord.id }) }).then(r => r.json());
   assert.equal(shipCreate.awb_code, 'AWB991');
 
+  const trackRes = await fetch(`${base}/api/orders/${ord.id}/tracking`, { headers: { cookie } }).then(r => r.json());
+  assert.equal(trackRes.shipment.awb_code, 'AWB991');
+  assert.equal((await fetch(`${base}/api/orders/${ord.id}/tracking`)).status, 403);
+
+  // Guard: cannot pay or ship a Cancelled order
+  await fetch(`${base}/api/admin/orders/${ord.id}`, { method: 'PATCH', headers: { cookie, 'Content-Type': 'application/json' }, body: JSON.stringify({ status: 'Cancelled' }) });
+  assert.equal((await fetch(`${base}/api/payments/razorpay/order`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ order_id: ord.id }) })).status, 409);
+  assert.equal((await fetch(`${base}/api/admin/shipments`, { method: 'POST', headers: { cookie, 'Content-Type': 'application/json' }, body: JSON.stringify({ order_id: ord.id }) })).status, 409);
+
   console.log('End-to-end server.js integration tests passed: status, SQLite outbox enqueue+process, Razorpay order/verify/refund, Shiprocket shipment, and webhook HMAC verification.');
 } finally {
   const stopped = srv.exitCode !== null ? Promise.resolve() : new Promise(r => srv.once('exit', r));
