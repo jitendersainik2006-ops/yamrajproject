@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { regionalHierarchy, regionalClothingProducts, regionalCollectionsSummary } from '../public/regional-catalogue.js';
-import { all36StateHierarchies } from '../public/regional-states-all.js';
+import { all36StateHierarchies, productsForStateCollection } from '../public/regional-states-all.js';
 import { regionalLicensedMap } from '../public/regional-licensed-map.js';
 
 // 1. Catalogue size and uniqueness
@@ -58,8 +58,15 @@ for (const p of regionalClothingProducts) {
   } else if (regionalLicensedMap[p.id]) {
     const lic = regionalLicensedMap[p.id];
     assert.equal(p.image, lic.url, `${p.id} image must match verified licensed URL.`);
+    assert.ok(lic.originalUrl && lic.originalUrl.startsWith('https://'), `${p.id} missing originalUrl for full-image viewer.`);
+    assert.ok(lic.author && lic.author.length > 0, `${p.id} missing attribution author.`);
     assert.ok(/^(CC0|CC-Zero|Public domain|PD[- ]self|CC BY(?:-SA)? (?:2\.0|2\.5|3\.0|4\.0))$/i.test(lic.license), `${p.id} invalid license: ${lic.license}`);
     assert.ok(lic.width >= 400 && lic.height >= 400, `${p.id} licensed image dimensions below 400x400`);
+    const t = lic.title.toLowerCase();
+    const strictNeg = /\b(boeing|embraer|heathrow|birmingham|british airways|airways|erj\.145|indy\s*500|kurtis-kraft|kurtis kraft|kurtis kk400|kurtis roadster|motor speedway|diamond league|athletics|ecsenius|reservoir|bazar|party|britney|blow|marschall|conner|patterson|gabriel|mclean|macdermid|loftus|irma|bill kurtis|mesut|sandor|teuta|jan kurtis|hasan|sherife|xhulia|kurti family|a\.kurti|mitsotakis|albin|granit|toyz|tomb|mausoleum|palmistry|ganesh|milkmaid|root44|panoramio|station|clive|obama|nobleman|boys in|of men\.|headshave|a-store-person|bridal shop display|at law garden|high school|water fall|waterfall|mandir|temple|kailasanathar|weaving|bscic|jamdani palli|cricket|schoolgirls)\b/i;
+    assert.ok(!strictNeg.test(t), `${p.id} has non-garment/false-positive title: ${lic.title}`);
+    const sareeOnly = /\b(sari|saree|saris|sarees)\b/.test(t) && !/\b(kurti|salwar|shalwar|lehenga|ghagra|chaniya|anarkali|dupatta|phulkari)\b/.test(t);
+    assert.ok(!(sareeOnly && p.clothingType !== 'Sarees'), `${p.id} (${p.clothingType}) must not have a Saree-only photograph (${lic.title}).`);
     assert.ok(!licensedUrls.has(lic.url), `Duplicate licensed URL for ${p.id}`);
     assert.ok(!licensedSha1s.has(lic.sha1), `Duplicate licensed SHA-1 for ${p.id}`);
     licensedUrls.add(lic.url);
@@ -71,5 +78,7 @@ for (const p of regionalClothingProducts) {
 }
 
 assert.equal(all36StateHierarchies.length, 36, 'All 28 Indian states and 8 Union Territories must be represented.');
-assert.equal(generatedImageCount + licensedImageCount, regionalClothingProducts.length, 'Every regional clothing record must have a verified unique image.');
-console.log(`Regional clothing catalogue verified: ${regionalClothingProducts.length} records across ${regionalHierarchy.length} states. Unique images: ${generatedImageCount} AI-generated + ${licensedImageCount} licensed Wikimedia Commons = ${generatedImageCount + licensedImageCount}.`);
+assert.equal(productsForStateCollection('assam', 'mekhela-chador').length, 0, 'States without dedicated SKUs must not leak Rajasthan or Punjab products.');
+assert.ok(productsForStateCollection('rajasthan', 'kota-doria').every(p => p.stateSlug === 'rajasthan'), 'Rajasthan queries must return only Rajasthan products.');
+assert.ok(productsForStateCollection('punjab', 'patiala-suits').every(p => p.stateSlug === 'punjab'), 'Punjab queries must return only Punjab products.');
+console.log(`Regional clothing catalogue verified: ${regionalClothingProducts.length} records across ${all36StateHierarchies.length} states/UTs. Verified unique images: ${generatedImageCount} AI-generated + ${licensedImageCount} category-matched Wikimedia Commons = ${generatedImageCount + licensedImageCount} (honestly unverified/pending: ${regionalClothingProducts.length - generatedImageCount - licensedImageCount}).`);

@@ -112,7 +112,6 @@ export function productsForStateCollection(stateSlug, collectionSlug, typeSlug =
       (!designSlug || slugify(p.design) === designSlug)
     );
   }
-  const extra = extraStates.find(s => s.stateSlug === stateSlug);
-  const pool = regionalClothingProducts.filter(extra ? extra.matchFilter : () => true);
-  return pool.slice(0, 12);
+  // Never mix another state's products into states without dedicated SKUs.
+  return [];
 }

@@ -413,6 +413,7 @@ for (const stateEntry of regionalHierarchy) {
               const expectedImagePath = aiImage || `/assets/regional/${stateEntry.stateSlug}/${col.slug}/${id}.jpg`;
               const hasGeneratedImage = Boolean(aiImage);
               const resolvedImage = aiImage || (licensed ? licensed.url : null);
+              const fullImage = aiImage || (licensed ? (licensed.originalUrl || licensed.url) : null);
               generatedProducts.push({
                 id,
                 name: `${colour.name} ${design} ${subcategory}`,
@@ -442,7 +443,9 @@ for (const stateEntry of regionalHierarchy) {
                 provenanceVerified: false,
                 expectedImagePath,
                 image: resolvedImage,
+                fullImage,
                 images: resolvedImage ? [resolvedImage] : [],
+                fullImages: fullImage ? [fullImage] : [],
                 imageGenerated: hasGeneratedImage,
                 imageSource: aiImage ? 'AI Generated (local)' : licensed ? `${licensed.source} (${licensed.license})` : 'Pending',
                 imageLicense: aiImage ? 'Original AI Generated' : licensed ? licensed.license : '',
