@@ -1,0 +1,1142 @@
+{
+  "metadata": {
+    "title": "YAMRAJ All-India Regional Women's Fashion Research Catalogue",
+    "sources": [
+      "Office of the Development Commissioner for Handlooms (https://handlooms.gov.in/)",
+      "Geographical Indications Registry, DPIIT (https://ipindia.gov.in/)",
+      "Office of the Development Commissioner (Handicrafts) (https://handicrafts.nic.in/)",
+      "Press Information Bureau, Government of India (https://www.pib.gov.in/)"
+    ],
+    "totalStatesAndUTs": 36,
+    "note": "Illustrative regional fashion reference. Product listings are demo concepts unless supplier provenance is verified."
+  },
+  "regions": [
+    {
+      "state": "Rajasthan",
+      "stateSlug": "rajasthan",
+      "type": "State",
+      "status": "VERIFIED_RESEARCH",
+      "cities": [
+        {
+          "city": "Kota",
+          "citySlug": "kota",
+          "district": "Kota",
+          "traditions": [
+            {
+              "name": "Kota Doria",
+              "slug": "kota-doria",
+              "garmentTypes": ["Sarees", "Kurtis", "Dupattas"],
+              "fabric": "Cotton and Mulberry Silk blend (khat check weave)",
+              "visualCharacteristics": "Translucent square-check (khat) grid, lightweight airy drape, zari or block-printed borders",
+              "source": "GI Registry (GI-12) & Ministry of Textiles",
+              "confidence": "High"
+            }
+          ]
+        },
+        {
+          "city": "Jaipur",
+          "citySlug": "jaipur",
+          "district": "Jaipur",
+          "traditions": [
+            {
+              "name": "Sanganeri & Bagru Handblock",
+              "slug": "sanganeri-bagru",
+              "garmentTypes": ["Kurtis", "Suits", "Sarees"],
+              "fabric": "Mulmul Cotton & Chanderi",
+              "visualCharacteristics": "Fine floral handblock motifs on white/ivory (Sanganer) or natural indigo/alizarin dabu resist prints (Bagru)",
+              "source": "GI Registry (GI-153 Sanganeri, GI-205 Bagru)",
+              "confidence": "High"
+            },
+            {
+              "name": "Leheriya",
+              "slug": "leheriya",
+              "garmentTypes": ["Sarees", "Dupattas", "Kurtis"],
+              "fabric": "Chiffon, Georgette, Kota Silk",
+              "visualCharacteristics": "Diagonal wave resist-dyed stripes in monsoon and festive hues, often finished with gotta patti",
+              "source": "State Handloom & Cultural Documentation",
+              "confidence": "High"
+            },
+            {
+              "name": "Rajputi Poshak & Gota Patti",
+              "slug": "rajputi-poshak",
+              "garmentTypes": ["Rajputi Poshak", "Ghagra Choli", "Anarkali"],
+              "fabric": "Pure Satin, Georgette, Tissue",
+              "visualCharacteristics": "Four-piece ensemble (Kanchli, Kurti, Ghagra, Odhni) with metallic ribbon applique (gota patti) and kundan/zardozi accents",
+              "source": "Rajasthan Cultural & Handicraft Documentation",
+              "confidence": "High"
+            }
+          ]
+        },
+        {
+          "city": "Jodhpur",
+          "citySlug": "jodhpur",
+          "district": "Jodhpur",
+          "traditions": [
+            {
+              "name": "Bandhani / Bandhej",
+              "slug": "bandhani",
+              "garmentTypes": ["Sarees", "Lehenga", "Dupattas"],
+              "fabric": "Georgette, Mulmul, Silk",
+              "visualCharacteristics": "Tiny hand-tied resist dots (ekdali, chaukidar, shikari) in crimson, saffron, and emerald",
+              "source": "Rajasthan Handicrafts & Cultural Documentation",
+              "confidence": "High"
+            }
+          ]
+        },
+        {
+          "city": "Udaipur",
+          "citySlug": "udaipur",
+          "district": "Udaipur",
+          "traditions": [
+            {
+              "name": "Mewar Ghagra Chunni",
+              "slug": "ghagra-chunni",
+              "garmentTypes": ["Ghagra Choli", "Lehenga"],
+              "fabric": "Cotton, Silk blend, Georgette",
+              "visualCharacteristics": "Flared kalidar ghagra skirt paired with embroidered choli and contrasting odhni/chunni",
+              "source": "Mewar Cultural Documentation",
+              "confidence": "Medium-High"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "Punjab",
+      "stateSlug": "punjab",
+      "type": "State",
+      "status": "VERIFIED_RESEARCH",
+      "cities": [
+        {
+          "city": "Patiala",
+          "citySlug": "patiala",
+          "district": "Patiala",
+          "traditions": [
+            {
+              "name": "Patiala Suits & Phulkari",
+              "slug": "patiala-suits",
+              "garmentTypes": ["Patiala Suits", "Punjabi Suits", "Dupattas"],
+              "fabric": "Cotton, Silk blend, Khaddar, Chiffon",
+              "visualCharacteristics": "Generously pleated Patiala salwar with knee-length kameez and geometric silk-floss Phulkari/Bagh embroidery",
+              "source": "GI Registry (GI-174 Phulkari) & Punjab Cultural Documentation",
+              "confidence": "High"
+            }
+          ]
+        },
+        {
+          "city": "Amritsar",
+          "citySlug": "amritsar",
+          "district": "Amritsar",
+          "traditions": [
+            {
+              "name": "Phulkari & Bagh",
+              "slug": "phulkari",
+              "garmentTypes": ["Dupattas", "Punjabi Suits", "Kurtis"],
+              "fabric": "Khaddar Cotton, Georgette, Crepe",
+              "visualCharacteristics": "Dense darning-stitch silk thread work (Bagh, Chope, Suber, Darshan Dwar) in magenta, mustard, and emerald",
+              "source": "GI Registry (GI-174 Phulkari)",
+              "confidence": "High"
+            }
+          ]
+        },
+        {
+          "city": "Ludhiana",
+          "citySlug": "ludhiana",
+          "district": "Ludhiana",
+          "traditions": [
+            {
+              "name": "Punjabi Suits & Salwar Kameez",
+              "slug": "punjabi-suits",
+              "garmentTypes": ["Punjabi Suits", "Anarkali"],
+              "fabric": "Crepe, Georgette, Velvet, Cotton",
+              "visualCharacteristics": "Tilla and resham embroidery on kameez necklines paired with salwar or sharara and embroidered dupatta",
+              "source": "Punjab Apparel & Cultural Documentation",
+              "confidence": "High"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "Haryana",
+      "stateSlug": "haryana",
+      "type": "State",
+      "status": "VERIFIED_RESEARCH",
+      "cities": [
+        {
+          "city": "Rohtak",
+          "citySlug": "rohtak",
+          "district": "Rohtak",
+          "traditions": [
+            {
+              "name": "Haryanvi Daman, Kurta & Chunni",
+              "slug": "ghagra-choli",
+              "garmentTypes": ["Ghagra Choli", "Suits & Kurtis"],
+              "fabric": "Handloom Cotton & Silk",
+              "visualCharacteristics": "Flared ankle-length Daman skirt with contrasting embroidered border, paired with collared Kurta and Odhni/Chunni",
+              "source": "Haryana Cultural Department Documentation",
+              "confidence": "High"
+            }
+          ]
+        },
+        {
+          "city": "Hisar",
+          "citySlug": "hisar",
+          "district": "Hisar",
+          "traditions": [
+            {
+              "name": "Haryanvi Suits & Odhni",
+              "slug": "haryanvi-suits",
+              "garmentTypes": ["Suits & Kurtis", "Dupattas"],
+              "fabric": "Cotton & Chanderi",
+              "visualCharacteristics": "Geometric threadwork and gota-edged chunni in vibrant festive palettes",
+              "source": "Haryana Cultural Documentation",
+              "confidence": "Medium-High"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "Gujarat",
+      "stateSlug": "gujarat",
+      "type": "State",
+      "status": "VERIFIED_RESEARCH",
+      "cities": [
+        {
+          "city": "Patan",
+          "citySlug": "patan",
+          "district": "Patan",
+          "traditions": [
+            {
+              "name": "Patan Patola (Double Ikat)",
+              "slug": "gujarat-lehenga",
+              "garmentTypes": ["Sarees", "Lehenga"],
+              "fabric": "Pure Mulberry Silk",
+              "visualCharacteristics": "Precision double-ikat resist-dyed warp and weft with Navratna, Pan Bhat, and Fulwali motifs",
+              "source": "GI Registry (GI-232 Patan Patola)",
+              "confidence": "High"
+            }
+          ]
+        },
+        {
+          "city": "Jamnagar",
+          "citySlug": "jamnagar",
+          "district": "Jamnagar",
+          "traditions": [
+            {
+              "name": "Jamnagari Bandhani & Gharchola",
+              "slug": "gujarat-bandhani",
+              "garmentTypes": ["Sarees", "Dupattas"],
+              "fabric": "Gajji Silk & Modal",
+              "visualCharacteristics": "Fine ekdali tie-dye dots and zari-checked Gharchola/Panetar bridal grid patterns",
+              "source": "GI Registry (GI-184 Jamnagari Bandhani)",
+              "confidence": "High"
+            }
+          ]
+        },
+        {
+          "city": "Bhuj",
+          "citySlug": "bhuj",
+          "district": "Kutch",
+          "traditions": [
+            {
+              "name": "Kutchi Chaniya Choli, Ajrakh & Rabari",
+              "slug": "gujarat-ghagra-choli",
+              "garmentTypes": ["Ghagra Choli", "Kurtis"],
+              "fabric": "Cotton silk, Mashru, Ajrakh cotton",
+              "visualCharacteristics": "Aabhla mirrorwork, Rabari/Ahir chain-stitch embroidery, and geometric indigo/madder Ajrakh block prints",
+              "source": "GI Registry (GI-187 Kutch Embroidery, GI-234 Tangaliya)",
+              "confidence": "High"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "Uttar Pradesh",
+      "stateSlug": "uttar-pradesh",
+      "type": "State",
+      "status": "VERIFIED_RESEARCH",
+      "cities": [
+        {
+          "city": "Varanasi",
+          "citySlug": "varanasi",
+          "district": "Varanasi",
+          "traditions": [
+            {
+              "name": "Banarasi Brocade & Katan Silk",
+              "slug": "up-sarees",
+              "garmentTypes": ["Sarees", "Lehenga"],
+              "fabric": "Katan Silk, Organza (Kora), Georgette",
+              "visualCharacteristics": "Gold/silver zari kadwa floral jangla, shikargah, and meenakari pallu borders",
+              "source": "GI Registry (GI-99 Banaras Brocades and Sarees)",
+              "confidence": "High"
+            }
+          ]
+        },
+        {
+          "city": "Lucknow",
+          "citySlug": "lucknow",
+          "district": "Lucknow",
+          "traditions": [
+            {
+              "name": "Lucknowi Chikankari",
+              "slug": "up-anarkali",
+              "garmentTypes": ["Anarkali", "Kurtis", "Sarees"],
+              "fabric": "Mulmul Cotton, Georgette, Chiffon",
+              "visualCharacteristics": "Delicate white-on-pastel shadow-work (bakhiya), phanda, murri, and tepchi hand embroidery with mukaish",
+              "source": "GI Registry (GI-119 Lucknow Chikan Craft)",
+              "confidence": "High"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "West Bengal",
+      "stateSlug": "west-bengal",
+      "type": "State",
+      "status": "VERIFIED_RESEARCH",
+      "cities": [
+        {
+          "city": "Shantipur",
+          "citySlug": "shantipur",
+          "district": "Nadia",
+          "traditions": [
+            {
+              "name": "Shantipuri & Dhakai Jamdani",
+              "slug": "bengal-sarees",
+              "garmentTypes": ["Sarees"],
+              "fabric": "Fine Muslin & Tant Cotton",
+              "visualCharacteristics": "Discontinuous supplementary weft motifs (panna hajar, tercha) with crisp pleated drape",
+              "source": "GI Registry (GI-122 Santipore, GI-177 Dhaniakhali)",
+              "confidence": "High"
+            }
+          ]
+        },
+        {
+          "city": "Bishnupur",
+          "citySlug": "bishnupur",
+          "district": "Bankura",
+          "traditions": [
+            {
+              "name": "Baluchari Silk",
+              "slug": "baluchari-sarees",
+              "garmentTypes": ["Sarees"],
+              "fabric": "Mulberry & Tussar Silk",
+              "visualCharacteristics": "Elaborate narrative mythological motifs woven across the pallu and borders",
+              "source": "GI Registry (GI-173 Baluchari Saree)",
+              "confidence": "High"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "Tamil Nadu",
+      "stateSlug": "tamil-nadu",
+      "type": "State",
+      "status": "VERIFIED_RESEARCH",
+      "cities": [
+        {
+          "city": "Kanchipuram",
+          "citySlug": "kanchipuram",
+          "district": "Kanchipuram",
+          "traditions": [
+            {
+              "name": "Kanchipuram Silk (Korvai)",
+              "slug": "tamil-nadu-sarees",
+              "garmentTypes": ["Sarees", "Pavadai"],
+              "fabric": "Heavy Mulberry Silk & Pure Zari",
+              "visualCharacteristics": "Three-shuttle korvai interlocked contrast border, temple spires, mayil chakram, and rich zari pallu",
+              "source": "GI Registry (GI-15 Kancheepuram Silk)",
+              "confidence": "High"
+            }
+          ]
+        },
+        {
+          "city": "Madurai",
+          "citySlug": "madurai",
+          "district": "Madurai",
+          "traditions": [
+            {
+              "name": "Madurai Sungudi",
+              "slug": "madurai-sungudi",
+              "garmentTypes": ["Sarees"],
+              "fabric": "Fine Cotton",
+              "visualCharacteristics": "Tie-and-dye polka dots with contrast zari/woven border for breathable warm-weather wear",
+              "source": "GI Registry (GI-21 Madurai Sungudi)",
+              "confidence": "High"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "Maharashtra",
+      "stateSlug": "maharashtra",
+      "type": "State",
+      "status": "VERIFIED_RESEARCH",
+      "cities": [
+        {
+          "city": "Yeola",
+          "citySlug": "yeola",
+          "district": "Nashik",
+          "traditions": [
+            {
+              "name": "Paithani Silk & Nauvari",
+              "slug": "maharashtra-sarees",
+              "garmentTypes": ["Sarees"],
+              "fabric": "Yeola Mulberry Silk & Zari",
+              "visualCharacteristics": "Tapestry-woven muniya parrot, bangadi mor peacock, and narali borders with oblique square pallu",
+              "source": "GI Registry (GI-145 Paithani Sarees and Fabrics)",
+              "confidence": "High"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "Assam",
+      "stateSlug": "assam",
+      "type": "State",
+      "status": "VERIFIED_RESEARCH",
+      "cities": [
+        {
+          "city": "Sualkuchi",
+          "citySlug": "sualkuchi",
+          "district": "Kamrup",
+          "traditions": [
+            {
+              "name": "Muga & Pat Silk Mekhela Chador",
+              "slug": "mekhela-chador",
+              "garmentTypes": ["Sarees & Drapes"],
+              "fabric": "Golden Muga Silk, Eri Silk, Pat Silk",
+              "visualCharacteristics": "Natural golden lustre of Muga silk with traditional Kazi floral and Kingkhap geometric motifs in a two-piece Mekhela Chador",
+              "source": "GI Registry (GI-55 Muga Silk of Assam)",
+              "confidence": "High"
+            }
+          ]
+        },
+        {
+          "city": "Kokrajhar",
+          "citySlug": "kokrajhar",
+          "district": "Kokrajhar",
+          "traditions": [
+            {
+              "name": "Bodo Dokhona",
+              "slug": "bodo-dokhona",
+              "garmentTypes": ["Drapes & Skirts"],
+              "fabric": "Handloom Cotton & Eri Silk",
+              "visualCharacteristics": "Wrap-around traditional Bodo garment featuring Agor geometric diamond motifs in vibrant yellow, green, and crimson",
+              "source": "Ministry of Textiles & Assam Handloom Documentation",
+              "confidence": "High"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "Odisha",
+      "stateSlug": "odisha",
+      "type": "State",
+      "status": "VERIFIED_RESEARCH",
+      "cities": [
+        {
+          "city": "Sambalpur",
+          "citySlug": "sambalpur",
+          "district": "Sambalpur",
+          "traditions": [
+            {
+              "name": "Sambalpuri Bandha (Ikat)",
+              "slug": "sambalpuri-bomkai",
+              "garmentTypes": ["Sarees"],
+              "fabric": "Cotton & Tussar Silk",
+              "visualCharacteristics": "Single and double ikat (bandha) motifs of shankha, chakra, phula, and pasapalli checkerboard",
+              "source": "GI Registry (GI-202 Sambalpuri Bandha Saree)",
+              "confidence": "High"
+            }
+          ]
+        },
+        {
+          "city": "Berhampur",
+          "citySlug": "berhampur",
+          "district": "Ganjam",
+          "traditions": [
+            {
+              "name": "Bomkai & Khandua Silk",
+              "slug": "bomkai-khandua",
+              "garmentTypes": ["Sarees"],
+              "fabric": "Tussar & Mulberry Silk",
+              "visualCharacteristics": "Kumbha temple spires, fish motifs, and rudraksha borders on rich contrasting grounds",
+              "source": "GI Registry (GI-203 Bomkai, GI-170 Khandua)",
+              "confidence": "High"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "Kerala",
+      "stateSlug": "kerala",
+      "type": "State",
+      "status": "VERIFIED_RESEARCH",
+      "cities": [
+        {
+          "city": "Balaramapuram",
+          "citySlug": "balaramapuram",
+          "district": "Thiruvananthapuram",
+          "traditions": [
+            {
+              "name": "Kasavu Saree & Mundum Neriyathum",
+              "slug": "kasavu-balaramapuram",
+              "garmentTypes": ["Sarees"],
+              "fabric": "Unbleached Handloom Cotton & Gold Kasavu Zari",
+              "visualCharacteristics": "Ivory/cream cotton body bordered by luminous gold kara zari stripes or temple tissue",
+              "source": "GI Registry (GI-181 Balaramapuram Sarees, GI-191 Kasaragod)",
+              "confidence": "High"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "Karnataka",
+      "stateSlug": "karnataka",
+      "type": "State",
+      "status": "VERIFIED_RESEARCH",
+      "cities": [
+        {
+          "city": "Mysuru",
+          "citySlug": "mysuru",
+          "district": "Mysuru",
+          "traditions": [
+            {
+              "name": "Mysore Silk",
+              "slug": "mysore-ilkal",
+              "garmentTypes": ["Sarees"],
+              "fabric": "Pure Crepe-de-Chine Mulberry Silk & Gold Zari",
+              "visualCharacteristics": "Minimalist jewel-toned silk body with fluid crepe drape and pure gold kasab zari border",
+              "source": "GI Registry (GI-11 Mysore Silk)",
+              "confidence": "High"
+            }
+          ]
+        },
+        {
+          "city": "Ilkal",
+          "citySlug": "ilkal",
+          "district": "Bagalkot",
+          "traditions": [
+            {
+              "name": "Ilkal & Kasuti Embroidery",
+              "slug": "ilkal-kasuti",
+              "garmentTypes": ["Sarees"],
+              "fabric": "Cotton-Silk Warp with Tope Teni Pallu",
+              "visualCharacteristics": "Joined pallu with red/white tope teni temple borders and geometric Kasuti hand embroidery",
+              "source": "GI Registry (GI-76 Ilkal Sarees, GI-73 Kasuti)",
+              "confidence": "High"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "Andhra Pradesh",
+      "stateSlug": "andhra-pradesh",
+      "type": "State",
+      "status": "VERIFIED_RESEARCH",
+      "cities": [
+        {
+          "city": "Mangalagiri",
+          "citySlug": "mangalagiri",
+          "district": "Guntur",
+          "traditions": [
+            {
+              "name": "Mangalagiri Nizam Border",
+              "slug": "kalamkari-mangalgiri",
+              "garmentTypes": ["Sarees", "Suits & Kurtis"],
+              "fabric": "Mercerised Handloom Cotton",
+              "visualCharacteristics": "Dense plain weave with tribal/Nizam zari border and natural dyed stripes",
+              "source": "GI Registry (GI-212 Mangalagiri Sarees and Fabrics)",
+              "confidence": "High"
+            }
+          ]
+        },
+        {
+          "city": "Uppada",
+          "citySlug": "uppada",
+          "district": "Kakinada",
+          "traditions": [
+            {
+              "name": "Uppada Jamdani & Kalamkari",
+              "slug": "uppada-dharmavaram",
+              "garmentTypes": ["Sarees"],
+              "fabric": "Silk-Cotton & Mulberry Silk",
+              "visualCharacteristics": "Lightweight jamdani zari butis and Srikalahasti hand-painted mythological kalamkari",
+              "source": "GI Registry (GI-123 Uppada Jamdani, GI-124 Srikalahasti Kalamkari)",
+              "confidence": "High"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "Telangana",
+      "stateSlug": "telangana",
+      "type": "State",
+      "status": "VERIFIED_RESEARCH",
+      "cities": [
+        {
+          "city": "Pochampally",
+          "citySlug": "pochampally",
+          "district": "Yadadri Bhuvanagiri",
+          "traditions": [
+            {
+              "name": "Pochampally Ikat",
+              "slug": "pochampally-gadwal",
+              "garmentTypes": ["Sarees", "Kurtis"],
+              "fabric": "Silk & Cotton",
+              "visualCharacteristics": "Geometric tie-and-dye ikat diamonds and chevrons with feathered resist edges",
+              "source": "GI Registry (GI-4 Pochampally Ikat)",
+              "confidence": "High"
+            }
+          ]
+        },
+        {
+          "city": "Gadwal",
+          "citySlug": "gadwal",
+          "district": "Jogulamba Gadwal",
+          "traditions": [
+            {
+              "name": "Gadwal Kuppadam Saree",
+              "slug": "gadwal-silk",
+              "garmentTypes": ["Sarees"],
+              "fabric": "Cotton Body with Silk Zari Kuttu Border",
+              "visualCharacteristics": "Three-shuttle kuttu join uniting airy cotton body with rich temple silk pallu",
+              "source": "GI Registry (GI-172 Gadwal Sarees)",
+              "confidence": "High"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "Madhya Pradesh",
+      "stateSlug": "madhya-pradesh",
+      "type": "State",
+      "status": "VERIFIED_RESEARCH",
+      "cities": [
+        {
+          "city": "Chanderi",
+          "citySlug": "chanderi",
+          "district": "Ashoknagar",
+          "traditions": [
+            {
+              "name": "Chanderi Silk-Cotton",
+              "slug": "chanderi-maheshwari",
+              "garmentTypes": ["Sarees", "Anarkali", "Kurtis"],
+              "fabric": "Chanderi Silk-Cotton & Katan",
+              "visualCharacteristics": "Sheer luminous texture with asharfi coin, peacock, and floral zari butis",
+              "source": "GI Registry (GI-7 Chanderi Sarees)",
+              "confidence": "High"
+            }
+          ]
+        },
+        {
+          "city": "Maheshwar",
+          "citySlug": "maheshwar",
+          "district": "Khargone",
+          "traditions": [
+            {
+              "name": "Maheshwari Narmada Border",
+              "slug": "maheshwari-sarees",
+              "garmentTypes": ["Sarees", "Dupattas"],
+              "fabric": "Mercerised Cotton & Silk",
+              "visualCharacteristics": "Reversible bugdi/leher borders inspired by Ahilya Fort architecture and Narmada waves",
+              "source": "GI Registry (GI-197 Maheshwar Sarees & Fabrics)",
+              "confidence": "High"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "Bihar",
+      "stateSlug": "bihar",
+      "type": "State",
+      "status": "VERIFIED_RESEARCH",
+      "cities": [
+        {
+          "city": "Bhagalpur",
+          "citySlug": "bhagalpur",
+          "district": "Bhagalpur",
+          "traditions": [
+            {
+              "name": "Bhagalpuri Tussar & Madhubani",
+              "slug": "bhagalpuri-madhubani",
+              "garmentTypes": ["Sarees", "Kurtis"],
+              "fabric": "Bhagalpuri Tussar (Kosa) Silk",
+              "visualCharacteristics": "Natural slubbed gold-beige tussar texture with Mithila/Madhubani kachni linework",
+              "source": "GI Registry (GI-161 Bhagalpur Silk)",
+              "confidence": "High"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "Chhattisgarh",
+      "stateSlug": "chhattisgarh",
+      "type": "State",
+      "status": "VERIFIED_RESEARCH",
+      "cities": [
+        {
+          "city": "Champa",
+          "citySlug": "champa",
+          "district": "Janjgir-Champa",
+          "traditions": [
+            {
+              "name": "Champa Kosa Silk",
+              "slug": "kosa-bastar",
+              "garmentTypes": ["Sarees"],
+              "fabric": "Wild Tussar / Kosa Silk",
+              "visualCharacteristics": "Rich natural matte sheen with kumbh temple borders and gicha texture",
+              "source": "GI Registry (GI-160 Champa Silk Saree and Fabrics)",
+              "confidence": "High"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "Jharkhand",
+      "stateSlug": "jharkhand",
+      "type": "State",
+      "status": "VERIFIED_RESEARCH",
+      "cities": [
+        {
+          "city": "Ranchi",
+          "citySlug": "ranchi",
+          "district": "Ranchi",
+          "traditions": [
+            {
+              "name": "Kuchai Organic Tussar",
+              "slug": "kuchai-tussar",
+              "garmentTypes": ["Sarees"],
+              "fabric": "Kuchai Tussar Silk",
+              "visualCharacteristics": "Earthy handspun tussar weave with Sohrai-inspired border accents",
+              "source": "Jharkhand Handloom & Jharcraft Documentation",
+              "confidence": "Medium-High"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "Himachal Pradesh",
+      "stateSlug": "himachal-pradesh",
+      "type": "State",
+      "status": "VERIFIED_RESEARCH",
+      "cities": [
+        {
+          "city": "Kullu",
+          "citySlug": "kullu",
+          "district": "Kullu",
+          "traditions": [
+            {
+              "name": "Kullu Geometric & Chamba Suits",
+              "slug": "kullu-chamba",
+              "garmentTypes": ["Suits & Kurtis", "Dupattas"],
+              "fabric": "Wool-blend & Handloom Cotton",
+              "visualCharacteristics": "Extra-weft geometric border bands in primary red, green, yellow, and black",
+              "source": "GI Registry (GI-19 Kullu Shawl)",
+              "confidence": "High"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "Uttarakhand",
+      "stateSlug": "uttarakhand",
+      "type": "State",
+      "status": "VERIFIED_RESEARCH",
+      "cities": [
+        {
+          "city": "Almora",
+          "citySlug": "almora",
+          "district": "Almora",
+          "traditions": [
+            {
+              "name": "Kumaoni Pichhaura / Pichhora",
+              "slug": "pichora-aipan",
+              "garmentTypes": ["Dupattas", "Suits & Kurtis"],
+              "fabric": "Voile, Georgette, Cotton",
+              "visualCharacteristics": "Saffron-yellow ceremonial odhni with crimson polka dots, swastik motifs, and silver/gold gota border",
+              "source": "Uttarakhand Cultural & GI Documentation (Aipan GI-394)",
+              "confidence": "High"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "Goa",
+      "stateSlug": "goa",
+      "type": "State",
+      "status": "VERIFIED_RESEARCH",
+      "cities": [
+        {
+          "city": "Panaji",
+          "citySlug": "panaji",
+          "district": "North Goa",
+          "traditions": [
+            {
+              "name": "Goan Kunbi Saree",
+              "slug": "kunbi-drapes",
+              "garmentTypes": ["Sarees"],
+              "fabric": "Handloom Cotton",
+              "visualCharacteristics": "Traditional red-and-white checkered cotton saree draped above the ankle with a shoulder knot",
+              "source": "GI Registry (GI-434 Goa Kunbi Saree) & Goa Cultural Documentation",
+              "confidence": "High"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "Manipur",
+      "stateSlug": "manipur",
+      "type": "State",
+      "status": "VERIFIED_RESEARCH",
+      "cities": [
+        {
+          "city": "Imphal",
+          "citySlug": "imphal",
+          "district": "Imphal West",
+          "traditions": [
+            {
+              "name": "Moirang Phee, Phanek & Innaphi",
+              "slug": "phanek-innaphi",
+              "garmentTypes": ["Drapes & Skirts"],
+              "fabric": "Handloom Cotton & Silk",
+              "visualCharacteristics": "Horizontal striped Phanek wrap skirt with pointed Moirang temple border and sheer Innaphi shawl",
+              "source": "GI Registry (GI-371 Moirang Phee, GI-370 Shaphee Lanphee)",
+              "confidence": "High"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "Meghalaya",
+      "stateSlug": "meghalaya",
+      "type": "State",
+      "status": "VERIFIED_RESEARCH",
+      "cities": [
+        {
+          "city": "Shillong",
+          "citySlug": "shillong",
+          "district": "East Khasi Hills",
+          "traditions": [
+            {
+              "name": "Jainsem & Ryndia Eri Silk",
+              "slug": "jainsem-ryndia",
+              "garmentTypes": ["Drapes & Kurtis"],
+              "fabric": "Ryndia (Peace/Eri Silk)",
+              "visualCharacteristics": "Two-piece Khasi Jainsem draped symmetrically over the shoulders with organic Ryndia silk texture",
+              "source": "Meghalaya Handloom & Cultural Documentation",
+              "confidence": "High"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "Mizoram",
+      "stateSlug": "mizoram",
+      "type": "State",
+      "status": "VERIFIED_RESEARCH",
+      "cities": [
+        {
+          "city": "Aizawl",
+          "citySlug": "aizawl",
+          "district": "Aizawl",
+          "traditions": [
+            {
+              "name": "Puanchei & Pawndum",
+              "slug": "puanchei-inspired",
+              "garmentTypes": ["Drapes & Skirts"],
+              "fabric": "Handloom Cotton & Acrylic-Silk",
+              "visualCharacteristics": "Festive Mizo wrap skirt with bold Kawkpuizikzial geometric bands paired with Kawrchei blouse",
+              "source": "GI Registry (GI-581 Puanchei, GI-580 Pawndum)",
+              "confidence": "High"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "Nagaland",
+      "stateSlug": "nagaland",
+      "type": "State",
+      "status": "VERIFIED_RESEARCH",
+      "cities": [
+        {
+          "city": "Kohima",
+          "citySlug": "kohima",
+          "district": "Kohima",
+          "traditions": [
+            {
+              "name": "Naga Mekhela & Woven Tunics",
+              "slug": "naga-handloom",
+              "garmentTypes": ["Drapes & Kurtis"],
+              "fabric": "Loin-loom Handwoven Cotton",
+              "visualCharacteristics": "Bold black, crimson, and ivory backstrap-loom stripes with diamond and spear motifs",
+              "source": "GI Registry (GI-179 Naga Mircha / Chakhesang Shawl GI-534)",
+              "confidence": "High"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "Tripura",
+      "stateSlug": "tripura",
+      "type": "State",
+      "status": "VERIFIED_RESEARCH",
+      "cities": [
+        {
+          "city": "Agartala",
+          "citySlug": "agartala",
+          "district": "West Tripura",
+          "traditions": [
+            {
+              "name": "Rignai & Risa Handloom",
+              "slug": "rignai-pachra",
+              "garmentTypes": ["Drapes & Skirts"],
+              "fabric": "Handloom Cotton",
+              "visualCharacteristics": "Striped Rignai wrap-around lower garment paired with intricately woven Risa breast-cloth/stole",
+              "source": "Ministry of Textiles & Tripura Handloom Documentation",
+              "confidence": "High"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "Arunachal Pradesh",
+      "stateSlug": "arunachal-pradesh",
+      "type": "State",
+      "status": "VERIFIED_RESEARCH",
+      "cities": [
+        {
+          "city": "Itanagar",
+          "citySlug": "itanagar",
+          "district": "Papum Pare",
+          "traditions": [
+            {
+              "name": "Apatani & Adi Gale Weaves",
+              "slug": "apatani-monpa",
+              "garmentTypes": ["Drapes & Kurtis"],
+              "fabric": "Loin-loom Cotton & Wool",
+              "visualCharacteristics": "Geometric diamond and zig-zag bands in earthy maroon, black, and ochre",
+              "source": "Arunachal Pradesh Handloom Documentation",
+              "confidence": "Medium-High"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "Sikkim",
+      "stateSlug": "sikkim",
+      "type": "State",
+      "status": "VERIFIED_RESEARCH",
+      "cities": [
+        {
+          "city": "Gangtok",
+          "citySlug": "gangtok",
+          "district": "Gangtok",
+          "traditions": [
+            {
+              "name": "Bhutia Bakhu (Kho) & Pangden",
+              "slug": "bakhu-lepcha",
+              "garmentTypes": ["Dresses & Kurtis"],
+              "fabric": "Silk Brocade & Handloom Wool",
+              "visualCharacteristics": "Sleeveless wrap dress fastened at the waist with silk honju blouse and striped pangden apron",
+              "source": "Sikkim Cultural Documentation",
+              "confidence": "High"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "Jammu and Kashmir",
+      "stateSlug": "jammu-and-kashmir",
+      "type": "UT",
+      "status": "VERIFIED_RESEARCH",
+      "cities": [
+        {
+          "city": "Srinagar",
+          "citySlug": "srinagar",
+          "district": "Srinagar",
+          "traditions": [
+            {
+              "name": "Kashmiri Sozni & Aari Suits / Pheran",
+              "slug": "kashmiri-sozni",
+              "garmentTypes": ["Suits & Kurtis", "Dupattas"],
+              "fabric": "Kashmir Pashmina, Wool-Silk, Cotton",
+              "visualCharacteristics": "Fine needlework (Sozni, Aari, Tilla) of chinar leaves and badam paisley on pherans and salwar suits",
+              "source": "GI Registry (GI-46 Kashmir Pashmina, GI-48 Sozni Craft)",
+              "confidence": "High"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "Ladakh",
+      "stateSlug": "ladakh",
+      "type": "UT",
+      "status": "VERIFIED_RESEARCH",
+      "cities": [
+        {
+          "city": "Leh",
+          "citySlug": "leh",
+          "district": "Leh",
+          "traditions": [
+            {
+              "name": "Ladakhi Goncha & Bok",
+              "slug": "ladakhi-goncha",
+              "garmentTypes": ["Dresses & Kurtis"],
+              "fabric": "Handwoven Wool (Nambu) & Silk Brocade",
+              "visualCharacteristics": "Cross-over woollen robe secured by a contrasting skerags sash with brocade collar trim",
+              "source": "Ladakh Cultural & Textile Documentation",
+              "confidence": "High"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "Delhi (NCT)",
+      "stateSlug": "delhi",
+      "type": "UT",
+      "status": "VERIFIED_RESEARCH",
+      "cities": [
+        {
+          "city": "New Delhi",
+          "citySlug": "new-delhi",
+          "district": "Central Delhi",
+          "traditions": [
+            {
+              "name": "Shahjahanabad Zardozi & Anarkali",
+              "slug": "delhi-anarkali",
+              "garmentTypes": ["Anarkali", "Lehenga"],
+              "fabric": "Silk Velvet, Organza, Georgette",
+              "visualCharacteristics": "Metallic dabka/zardozi embroidery with Mughal arch motifs and flared kalidar silhouettes",
+              "source": "Delhi Handicrafts & Zardozi Documentation",
+              "confidence": "Medium-High"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "Chandigarh",
+      "stateSlug": "chandigarh",
+      "type": "UT",
+      "status": "VERIFIED_RESEARCH",
+      "cities": [
+        {
+          "city": "Chandigarh",
+          "citySlug": "chandigarh",
+          "district": "Chandigarh",
+          "traditions": [
+            {
+              "name": "Punjabi Phulkari & Patiala Heritage",
+              "slug": "chandigarh-phulkari",
+              "garmentTypes": ["Patiala Suits", "Dupattas"],
+              "fabric": "Cotton & Chiffon",
+              "visualCharacteristics": "Shared Chandigarh-Punjab festive Patiala salwar and geometric Phulkari dupatta traditions",
+              "source": "Regional Chandigarh-Punjab Documentation (shared heritage)",
+              "confidence": "Medium"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "Puducherry",
+      "stateSlug": "puducherry",
+      "type": "UT",
+      "status": "VERIFIED_RESEARCH",
+      "cities": [
+        {
+          "city": "Puducherry",
+          "citySlug": "puducherry",
+          "district": "Puducherry",
+          "traditions": [
+            {
+              "name": "Coromandel Handloom Cotton Sarees",
+              "slug": "puducherry-coromandel",
+              "garmentTypes": ["Sarees"],
+              "fabric": "Fine Handloom Cotton",
+              "visualCharacteristics": "Pastel coastal handloom sarees with subtle temple borders (shared Coromandel weaving heritage)",
+              "source": "Puducherry Handloom Documentation",
+              "confidence": "Medium"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "Andaman and Nicobar Islands",
+      "stateSlug": "andaman-and-nicobar-islands",
+      "type": "UT",
+      "status": "RESEARCH_PENDING",
+      "cities": [
+        {
+          "city": "Sri Vijaya Puram",
+          "citySlug": "sri-vijaya-puram",
+          "district": "South Andaman",
+          "traditions": []
+        }
+      ],
+      "researchNote": "RESEARCH PENDING: No distinct GI-registered women's handloom saree/garment tradition verified; avoid fabricating or copying mainland state traditions."
+    },
+    {
+      "state": "Dadra and Nagar Haveli and Daman and Diu",
+      "stateSlug": "dadra-and-nagar-haveli-and-daman-and-diu",
+      "type": "UT",
+      "status": "RESEARCH_PENDING",
+      "cities": [
+        {
+          "city": "Silvassa",
+          "citySlug": "silvassa",
+          "district": "Dadra & Nagar Haveli",
+          "traditions": []
+        }
+      ],
+      "researchNote": "RESEARCH PENDING: Distinct GI-registered local women's apparel requires further primary verification; avoid duplicating Gujarat's catalogue without evidence."
+    },
+    {
+      "state": "Lakshadweep",
+      "stateSlug": "lakshadweep",
+      "type": "UT",
+      "status": "RESEARCH_PENDING",
+      "cities": [
+        {
+          "city": "Kavaratti",
+          "citySlug": "kavaratti",
+          "district": "Lakshadweep",
+          "traditions": []
+        }
+      ],
+      "researchNote": "RESEARCH PENDING: No distinct GI-registered commercial women's garment tradition verified; avoid fabricating or copying Kerala's catalogue."
+    }
+  ]
+}

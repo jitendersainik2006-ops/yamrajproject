@@ -94,24 +94,47 @@ const extraStates = [
   ], matchFilter: p => p.clothingType === 'Sarees' }
 ];
 
+function buildSyncedExtraState(s) {
+  const prods = regionalClothingProducts.filter(p => p.stateSlug === s.stateSlug);
+  if (!prods.length) return { ...s, priority: false, hasDedicatedProducts: false };
+  const colMap = new Map();
+  for (const p of prods) {
+    if (!colMap.has(p.collectionSlug)) colMap.set(p.collectionSlug, { name: p.regionalCollection, slug: p.collectionSlug, typesMap: new Map() });
+    const col = colMap.get(p.collectionSlug);
+    if (!col.typesMap.has(p.clothingType)) col.typesMap.set(p.clothingType, { clothingType: p.clothingType, subcategories: new Set(), designs: new Set(), fittings: new Set() });
+    const t = col.typesMap.get(p.clothingType);
+    t.subcategories.add(p.subcategory);
+    t.designs.add(p.design);
+    t.fittings.add(p.fitting);
+  }
+  const collections = [...colMap.values()].map(c => ({
+    name: c.name,
+    slug: c.slug,
+    types: [...c.typesMap.values()].map(t => ({
+      clothingType: t.clothingType,
+      subcategories: [...t.subcategories],
+      designs: [...t.designs],
+      fittings: [...t.fittings]
+    }))
+  }));
+  return { ...s, collections, priority: false, hasDedicatedProducts: true };
+}
+
 export const all36StateHierarchies = [
   ...regionalHierarchy.map(s => ({ ...s, type: 'State', hasDedicatedProducts: true })),
-  ...extraStates.map(s => ({ ...s, priority: false, hasDedicatedProducts: false }))
+  ...extraStates.map(buildSyncedExtraState)
 ];
 
-export function productsForStateCollection(stateSlug, collectionSlug, typeSlug = null, subSlug = null, designSlug = null) {
+export function productsForStateCollection(stateSlug, collectionSlug, typeSlug = null, subSlug = null, designSlug = null, citySlug = null) {
   const slugify = v => String(v || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
   const stateNode = all36StateHierarchies.find(s => s.stateSlug === stateSlug);
   if (!stateNode) return [];
-  if (stateNode.hasDedicatedProducts) {
-    return regionalClothingProducts.filter(p =>
-      p.stateSlug === stateSlug &&
-      (!collectionSlug || p.collectionSlug === collectionSlug) &&
-      (!typeSlug || slugify(p.clothingType) === typeSlug) &&
-      (!subSlug || slugify(p.subcategory) === subSlug) &&
-      (!designSlug || slugify(p.design) === designSlug)
-    );
-  }
-  // Never mix another state's products into states without dedicated SKUs.
-  return [];
+  return regionalClothingProducts.filter(p =>
+    p.stateSlug === stateSlug &&
+    (!citySlug || p.citySlug === citySlug) &&
+    (!collectionSlug || p.collectionSlug === collectionSlug) &&
+    (!typeSlug || slugify(p.clothingType) === typeSlug) &&
+    (!subSlug || slugify(p.subcategory) === subSlug) &&
+    (!designSlug || slugify(p.design) === designSlug)
+  );
 }
