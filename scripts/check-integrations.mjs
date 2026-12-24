@@ -75,8 +75,24 @@ try {
   const outboxProc = await fetch(`${base}/api/admin/outbox/process`, { method: 'POST', headers: { cookie } }).then(r => r.json());
   assert.equal(outboxProc.sent, 1);
 
+  // Retry & recovery test: force upstream 500 on first attempt, then recover on retry
+  let failOnce = true;
+  const retryUpstream = createServer((req, res) => {
+    if (failOnce) { failOnce = false; res.writeHead(500); return res.end('{}'); }
+    res.setHeader('Content-Type', 'application/json');
+    res.end(JSON.stringify({ id: 'email_retry_ok' }));
+  });
+  await new Promise(ok => retryUpstream.listen(0, '127.0.0.1', ok));
+  const retryClient = new ResendClient({ apiKey: 're_test', from: 'YAMRAJ <test@example.test>', baseUrl: `http://127.0.0.1:${retryUpstream.address().port}` });
+  await assert.rejects(retryClient.send({ to: 'retry@example.test', subject: 'Retry', html: '<p>Retry</p>', idempotencyKey: 'retry-1' }), /500/);
+  const recovered = await retryClient.send({ to: 'retry@example.test', subject: 'Retry', html: '<p>Retry</p>', idempotencyKey: 'retry-1' });
+  assert.equal(recovered.id, 'email_retry_ok');
+  await new Promise(ok => retryUpstream.close(ok));
+
   const hookBody = Buffer.from('{"event":"payment.captured","payload":{"payment":{"entity":{"id":"pay_live_1"}}}}');
   const hookSig = createHmac('sha256', 'rzp_hook_secret').update(hookBody).digest('hex');
+  assert.equal((await fetch(`${base}/api/webhooks/razorpay`, { method: 'POST', headers: { 'x-razorpay-signature': hookSig }, body: hookBody })).status, 200);
+  // Idempotent duplicate webhook event replay returns 200 without crashing
   assert.equal((await fetch(`${base}/api/webhooks/razorpay`, { method: 'POST', headers: { 'x-razorpay-signature': hookSig }, body: hookBody })).status, 200);
   assert.equal((await fetch(`${base}/api/webhooks/razorpay`, { method: 'POST', headers: { 'x-razorpay-signature': 'bad' }, body: hookBody })).status, 401);
 
