@@ -84,7 +84,26 @@ try {
   const srSig = createHmac('sha256', 'sr_hook_secret').update(srBody).digest('hex');
   assert.equal((await fetch(`${base}/api/webhooks/shiprocket`, { method: 'POST', headers: { 'x-shiprocket-signature': srSig }, body: srBody })).status, 200);
   assert.equal((await fetch(`${base}/api/webhooks/shiprocket`, { method: 'POST', headers: { 'x-shiprocket-signature': 'bad' }, body: srBody })).status, 401);
-  console.log('End-to-end server.js integration tests passed: status, SQLite outbox enqueue+process, and Razorpay/Shiprocket webhook verification.');
+
+  // Full Razorpay order -> verify -> refund and Shiprocket shipment creation against isolated order
+  const createdProd = await fetch(`${base}/api/admin/catalog-products`, { method: 'POST', headers: { cookie, 'Content-Type': 'application/json' }, body: JSON.stringify({ name: 'Integration Test Saree', category: 'Sarees', price: 2500, image: '/favicon.svg', sizes: ['M'], inventory: 5, demo: false }) }).then(r => r.json());
+  await fetch(`${base}/api/admin/variant-inventory`, { method: 'PUT', headers: { cookie, 'Content-Type': 'application/json' }, body: JSON.stringify({ variants: [{ product_id: createdProd.id, size: 'M', stock: 5 }] }) });
+  const ordRes = await fetch(`${base}/api/orders`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ customer: 'Integration Buyer', email: 'int@example.test', phone: '9876543210', address: '10 Test Road', city: 'Jaipur', postal: '302001', items: [{ id: createdProd.id, size: 'M', quantity: 1 }], submission_key: '11111111-1111-4111-8111-111111111111' }) });
+  assert.equal(ordRes.status, 201);
+  const ord = await ordRes.json();
+
+  const rzpOrder = await fetch(`${base}/api/payments/razorpay/order`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ order_id: ord.id }) }).then(r => r.json());
+  assert.equal(rzpOrder.razorpay_order_id, 'order_rzp_live_1');
+  const paySig = createHmac('sha256', 'rzp_test_secret').update(`${rzpOrder.razorpay_order_id}|pay_rzptest1`).digest('hex');
+  const rzpVerify = await fetch(`${base}/api/payments/razorpay/verify`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ razorpay_order_id: rzpOrder.razorpay_order_id, razorpay_payment_id: 'pay_rzptest1', razorpay_signature: paySig }) }).then(r => r.json());
+  assert.equal(rzpVerify.verified, true);
+  const rzpRefund = await fetch(`${base}/api/admin/payments/razorpay/refund`, { method: 'POST', headers: { cookie, 'Content-Type': 'application/json' }, body: JSON.stringify({ payment_id: 'pay_rzptest1' }) }).then(r => r.json());
+  assert.equal(rzpRefund.refund_id, 'rfnd_rzp_1');
+
+  const shipCreate = await fetch(`${base}/api/admin/shipments`, { method: 'POST', headers: { cookie, 'Content-Type': 'application/json' }, body: JSON.stringify({ order_id: ord.id }) }).then(r => r.json());
+  assert.equal(shipCreate.awb_code, 'AWB991');
+
+  console.log('End-to-end server.js integration tests passed: status, SQLite outbox enqueue+process, Razorpay order/verify/refund, Shiprocket shipment, and webhook HMAC verification.');
 } finally {
   const stopped = srv.exitCode !== null ? Promise.resolve() : new Promise(r => srv.once('exit', r));
   srv.kill();
