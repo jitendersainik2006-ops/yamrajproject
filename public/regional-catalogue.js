@@ -425,8 +425,10 @@ function pushProduct({ state, stateSlug, city, citySlug, district, colName, colS
   const resolvedImage = aiImage || (licensed ? licensed.url : null);
   const fullImage = aiImage || (licensed ? (licensed.originalUrl || licensed.url) : null);
   const displayName = multiFitting ? `${colour.name} ${design} ${subcategory} — ${fitting}` : `${colour.name} ${design} ${subcategory}`;
+  const slugifyLocal = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
   generatedProducts.push({
     id,
+    variantGroupId: `${stateSlug}:${colSlug}:${slugifyLocal(clothingType)}:${slugifyLocal(subcategory)}:${slugifyLocal(design)}:${colour.slug}`,
     name: displayName,
     category: clothingType,
     subcategory,

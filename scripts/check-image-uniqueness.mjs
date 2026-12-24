@@ -205,6 +205,14 @@ for (const p of regionalClothingProducts) {
   }
 }
 
+// 5. Global UI placement collision check (no regional PDP image reused in fashion-ui.js homepage highlights/featured cards)
+const fashionUiSrc = await readFile(resolve('public', 'fashion-ui.js'), 'utf8');
+for (const entry of registry) {
+  assert.equal(entry.lifecycleStatus, 'USED', `${entry.recordId} must be permanently USED.`);
+  assert.ok(entry.placementId, `${entry.recordId} missing placementId.`);
+  assert.ok(!fashionUiSrc.includes(entry.url), `Global placement collision: ${entry.recordId} URL reused in fashion-ui.js`);
+}
+
 await mkdir(resolve('data'), { recursive: true });
 await writeFile(registryPath, JSON.stringify({
   totalRegisteredImages: registry.length,
