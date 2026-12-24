@@ -1,38 +1,49 @@
 {
-  "totalPending": 324,
-  "totalGroups": 47,
-  "generatedAt": "2026-12-24T06:55:26.347Z",
+  "totalPending": 230,
+  "totalGroups": 43,
+  "generatedAt": "2026-12-24T07:38:10.927Z",
   "groups": [
     {
       "state": "Rajasthan",
-      "clothingType": "Kurtis",
-      "design": "Resham Buti",
-      "count": 8,
+      "clothingType": "Sarees",
+      "design": "Jaal Floral",
+      "count": 1,
       "recordIds": [
-        "regional-0147",
-        "regional-0148",
-        "regional-0157",
-        "regional-0158",
-        "regional-0169",
-        "regional-0170",
-        "regional-0171",
-        "regional-0172"
+        "regional-0026"
       ],
       "realisticSource": "AI Generator (model-worn regional design-specific)",
       "status": "SOURCE_EXHAUSTED_PENDING_AI_QUOTA"
     },
     {
       "state": "Rajasthan",
-      "clothingType": "Kurtis",
-      "design": "Doria Check",
-      "count": 6,
+      "clothingType": "Sarees",
+      "design": "Chaukidar Grid",
+      "count": 2,
       "recordIds": [
-        "regional-0149",
-        "regional-0150",
-        "regional-0151",
-        "regional-0152",
-        "regional-0162",
-        "regional-0164"
+        "regional-0069",
+        "regional-0072"
+      ],
+      "realisticSource": "AI Generator (model-worn regional design-specific)",
+      "status": "SOURCE_EXHAUSTED_PENDING_AI_QUOTA"
+    },
+    {
+      "state": "Rajasthan",
+      "clothingType": "Sarees",
+      "design": "Boond Motif",
+      "count": 1,
+      "recordIds": [
+        "regional-0073"
+      ],
+      "realisticSource": "AI Generator (model-worn regional design-specific)",
+      "status": "SOURCE_EXHAUSTED_PENDING_AI_QUOTA"
+    },
+    {
+      "state": "Rajasthan",
+      "clothingType": "Sarees",
+      "design": "Diagonal Wave",
+      "count": 1,
+      "recordIds": [
+        "regional-0108"
       ],
       "realisticSource": "AI Generator (model-worn regional design-specific)",
       "status": "SOURCE_EXHAUSTED_PENDING_AI_QUOTA"
@@ -41,15 +52,9 @@
       "state": "Rajasthan",
       "clothingType": "Kurtis",
       "design": "Lace Yoke",
-      "count": 7,
+      "count": 1,
       "recordIds": [
-        "regional-0153",
-        "regional-0154",
-        "regional-0155",
-        "regional-0156",
-        "regional-0165",
-        "regional-0167",
-        "regional-0168"
+        "regional-0153"
       ],
       "realisticSource": "AI Generator (model-worn regional design-specific)",
       "status": "SOURCE_EXHAUSTED_PENDING_AI_QUOTA"
@@ -58,10 +63,8 @@
       "state": "Rajasthan",
       "clothingType": "Rajputi Poshak",
       "design": "Darbari Jaal",
-      "count": 9,
+      "count": 7,
       "recordIds": [
-        "regional-0174",
-        "regional-0175",
         "regional-0176",
         "regional-0185",
         "regional-0187",
@@ -115,147 +118,11 @@
       "status": "SOURCE_EXHAUSTED_PENDING_AI_QUOTA"
     },
     {
-      "state": "Rajasthan",
-      "clothingType": "Anarkali",
-      "design": "Jaipuri Arch",
-      "count": 11,
-      "recordIds": [
-        "regional-0210",
-        "regional-0211",
-        "regional-0212",
-        "regional-0217",
-        "regional-0218",
-        "regional-0219",
-        "regional-0220",
-        "regional-0225",
-        "regional-0226",
-        "regional-0227",
-        "regional-0228"
-      ],
-      "realisticSource": "AI Generator (model-worn regional design-specific)",
-      "status": "SOURCE_EXHAUSTED_PENDING_AI_QUOTA"
-    },
-    {
-      "state": "Rajasthan",
-      "clothingType": "Anarkali",
-      "design": "Zari Yoke",
-      "count": 12,
-      "recordIds": [
-        "regional-0213",
-        "regional-0214",
-        "regional-0215",
-        "regional-0216",
-        "regional-0221",
-        "regional-0222",
-        "regional-0223",
-        "regional-0224",
-        "regional-0229",
-        "regional-0230",
-        "regional-0231",
-        "regional-0232"
-      ],
-      "realisticSource": "AI Generator (model-worn regional design-specific)",
-      "status": "SOURCE_EXHAUSTED_PENDING_AI_QUOTA"
-    },
-    {
-      "state": "Punjab",
-      "clothingType": "Patiala Suits",
-      "design": "Resham Floral",
-      "count": 4,
-      "recordIds": [
-        "regional-0244",
-        "regional-0255",
-        "regional-0256",
-        "regional-0268"
-      ],
-      "realisticSource": "AI Generator (model-worn regional design-specific)",
-      "status": "SOURCE_EXHAUSTED_PENDING_AI_QUOTA"
-    },
-    {
-      "state": "Punjab",
-      "clothingType": "Patiala Suits",
-      "design": "Phulkari Yoke",
-      "count": 3,
-      "recordIds": [
-        "regional-0245",
-        "regional-0247",
-        "regional-0248"
-      ],
-      "realisticSource": "AI Generator (model-worn regional design-specific)",
-      "status": "SOURCE_EXHAUSTED_PENDING_AI_QUOTA"
-    },
-    {
-      "state": "Punjab",
-      "clothingType": "Patiala Suits",
-      "design": "Gota Lace",
-      "count": 3,
-      "recordIds": [
-        "regional-0262",
-        "regional-0263",
-        "regional-0264"
-      ],
-      "realisticSource": "AI Generator (model-worn regional design-specific)",
-      "status": "SOURCE_EXHAUSTED_PENDING_AI_QUOTA"
-    },
-    {
-      "state": "Punjab",
-      "clothingType": "Punjabi Suits",
-      "design": "Tilla Embroidery",
-      "count": 11,
-      "recordIds": [
-        "regional-0269",
-        "regional-0270",
-        "regional-0272",
-        "regional-0281",
-        "regional-0282",
-        "regional-0283",
-        "regional-0284",
-        "regional-0293",
-        "regional-0294",
-        "regional-0295",
-        "regional-0296"
-      ],
-      "realisticSource": "AI Generator (model-worn regional design-specific)",
-      "status": "SOURCE_EXHAUSTED_PENDING_AI_QUOTA"
-    },
-    {
-      "state": "Punjab",
-      "clothingType": "Punjabi Suits",
-      "design": "Bagh Motif",
-      "count": 12,
-      "recordIds": [
-        "regional-0273",
-        "regional-0274",
-        "regional-0275",
-        "regional-0276",
-        "regional-0285",
-        "regional-0286",
-        "regional-0287",
-        "regional-0288",
-        "regional-0297",
-        "regional-0298",
-        "regional-0299",
-        "regional-0300"
-      ],
-      "realisticSource": "AI Generator (model-worn regional design-specific)",
-      "status": "SOURCE_EXHAUSTED_PENDING_AI_QUOTA"
-    },
-    {
       "state": "Punjab",
       "clothingType": "Punjabi Suits",
       "design": "Mirror Border",
-      "count": 12,
+      "count": 2,
       "recordIds": [
-        "regional-0277",
-        "regional-0278",
-        "regional-0279",
-        "regional-0280",
-        "regional-0289",
-        "regional-0290",
-        "regional-0291",
-        "regional-0292",
-        "regional-0301",
-        "regional-0302",
         "regional-0303",
         "regional-0304"
       ],
@@ -302,17 +169,13 @@
       "state": "Punjab",
       "clothingType": "Suits & Dupattas",
       "design": "Geometric Bagh",
-      "count": 9,
+      "count": 5,
       "recordIds": [
         "regional-0321",
         "regional-0322",
         "regional-0324",
         "regional-0335",
-        "regional-0336",
-        "regional-0345",
-        "regional-0346",
-        "regional-0347",
-        "regional-0348"
+        "regional-0336"
       ],
       "realisticSource": "AI Generator (model-worn regional design-specific)",
       "status": "SOURCE_EXHAUSTED_PENDING_AI_QUOTA"
@@ -321,7 +184,7 @@
       "state": "Punjab",
       "clothingType": "Suits & Dupattas",
       "design": "Darshan Dwar",
-      "count": 12,
+      "count": 11,
       "recordIds": [
         "regional-0325",
         "regional-0326",
@@ -331,7 +194,6 @@
         "regional-0338",
         "regional-0339",
         "regional-0340",
-        "regional-0349",
         "regional-0350",
         "regional-0351",
         "regional-0352"
@@ -343,13 +205,11 @@
       "state": "Punjab",
       "clothingType": "Suits & Dupattas",
       "design": "Suber Motif",
-      "count": 9,
+      "count": 7,
       "recordIds": [
         "regional-0332",
         "regional-0341",
         "regional-0342",
-        "regional-0343",
-        "regional-0344",
         "regional-0353",
         "regional-0354",
         "regional-0355",
@@ -384,7 +244,7 @@
       "state": "Haryana",
       "clothingType": "Ghagra Choli",
       "design": "Kinar Lace",
-      "count": 12,
+      "count": 11,
       "recordIds": [
         "regional-0361",
         "regional-0362",
@@ -393,7 +253,6 @@
         "regional-0373",
         "regional-0374",
         "regional-0375",
-        "regional-0376",
         "regional-0385",
         "regional-0386",
         "regional-0387",
@@ -450,10 +309,9 @@
       "state": "Haryana",
       "clothingType": "Suits & Kurtis",
       "design": "Piping Collar",
-      "count": 12,
+      "count": 11,
       "recordIds": [
         "regional-0397",
-        "regional-0398",
         "regional-0399",
         "regional-0400",
         "regional-0405",
@@ -572,6 +430,29 @@
     },
     {
       "state": "Uttar Pradesh",
+      "clothingType": "Sarees",
+      "design": "Meenakari Pallu",
+      "count": 2,
+      "recordIds": [
+        "regional-0519",
+        "regional-0520"
+      ],
+      "realisticSource": "AI Generator (model-worn regional design-specific)",
+      "status": "SOURCE_EXHAUSTED_PENDING_AI_QUOTA"
+    },
+    {
+      "state": "Uttar Pradesh",
+      "clothingType": "Sarees",
+      "design": "Kadwa Floral",
+      "count": 1,
+      "recordIds": [
+        "regional-0522"
+      ],
+      "realisticSource": "AI Generator (model-worn regional design-specific)",
+      "status": "SOURCE_EXHAUSTED_PENDING_AI_QUOTA"
+    },
+    {
+      "state": "Uttar Pradesh",
       "clothingType": "Anarkali",
       "design": "Bakhiya Shadow",
       "count": 8,
@@ -592,16 +473,26 @@
       "state": "Uttar Pradesh",
       "clothingType": "Anarkali",
       "design": "Phanda Buti",
-      "count": 8,
+      "count": 7,
       "recordIds": [
         "regional-0533",
         "regional-0534",
         "regional-0535",
-        "regional-0536",
         "regional-0541",
         "regional-0542",
         "regional-0543",
         "regional-0544"
+      ],
+      "realisticSource": "AI Generator (model-worn regional design-specific)",
+      "status": "SOURCE_EXHAUSTED_PENDING_AI_QUOTA"
+    },
+    {
+      "state": "Maharashtra",
+      "clothingType": "Sarees",
+      "design": "Muniya Parrot",
+      "count": 1,
+      "recordIds": [
+        "regional-0601"
       ],
       "realisticSource": "AI Generator (model-worn regional design-specific)",
       "status": "SOURCE_EXHAUSTED_PENDING_AI_QUOTA"
@@ -678,24 +569,11 @@
       "status": "SOURCE_EXHAUSTED_PENDING_AI_QUOTA"
     },
     {
-      "state": "Nagaland",
-      "clothingType": "Drapes & Kurtis",
-      "design": "Diamond & Spear",
-      "count": 2,
-      "recordIds": [
-        "regional-0645",
-        "regional-0646"
-      ],
-      "realisticSource": "AI Generator (model-worn regional design-specific)",
-      "status": "SOURCE_EXHAUSTED_PENDING_AI_QUOTA"
-    },
-    {
       "state": "Sikkim",
       "clothingType": "Dresses & Kurtis",
       "design": "Brocade Trim",
-      "count": 2,
+      "count": 1,
       "recordIds": [
-        "regional-0651",
         "regional-0652"
       ],
       "realisticSource": "AI Generator (model-worn regional design-specific)",
@@ -745,18 +623,6 @@
       "recordIds": [
         "regional-0665",
         "regional-0666"
-      ],
-      "realisticSource": "AI Generator (model-worn regional design-specific)",
-      "status": "SOURCE_EXHAUSTED_PENDING_AI_QUOTA"
-    },
-    {
-      "state": "Chandigarh",
-      "clothingType": "Patiala Suits",
-      "design": "Bagh Floral",
-      "count": 2,
-      "recordIds": [
-        "regional-0667",
-        "regional-0668"
       ],
       "realisticSource": "AI Generator (model-worn regional design-specific)",
       "status": "SOURCE_EXHAUSTED_PENDING_AI_QUOTA"
