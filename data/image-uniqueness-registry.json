@@ -1,8 +1,8 @@
 {
-  "totalRegisteredImages": 283,
+  "totalRegisteredImages": 354,
   "totalRegionalRecords": 676,
-  "pendingRecords": 393,
-  "dHashCheckedCount": 283,
+  "pendingRecords": 322,
+  "dHashCheckedCount": 354,
   "perceptualDuplicates": 0,
   "hashDuplicates": 0,
   "urlDuplicates": 0,
@@ -525,6 +525,23 @@
     },
     {
       "imageId": "img-0033",
+      "recordId": "regional-0033",
+      "state": "Rajasthan",
+      "city": "Kota",
+      "category": "Sarees",
+      "productName": "Emerald Temple Border Buti Woven Kota Doria Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "author": "Sodabottle",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Kalyan_Sarees_and_Jewellers_Coimbatore.jpg/960px-Kalyan_Sarees_and_Jewellers_Coimbatore.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Kalyan_Sarees_and_Jewellers_Coimbatore.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "939b46a9f1d7a9ffb47255e60893d4cdcce8a10a",
+      "sha256": "532a5dd1d6785057a99f0902ff3aa551bc4c02ad6bbec8b13f2a80df8d71834f",
+      "dHash": "0001110110111000111110000111100101111000000011011010110010001011",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0034",
       "recordId": "regional-0034",
       "state": "Rajasthan",
       "city": "Kota",
@@ -541,7 +558,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0034",
+      "imageId": "img-0035",
       "recordId": "regional-0035",
       "state": "Rajasthan",
       "city": "Kota",
@@ -558,7 +575,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0035",
+      "imageId": "img-0036",
       "recordId": "regional-0036",
       "state": "Rajasthan",
       "city": "Kota",
@@ -575,7 +592,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0036",
+      "imageId": "img-0037",
       "recordId": "regional-0037",
       "state": "Rajasthan",
       "city": "Kota",
@@ -592,7 +609,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0037",
+      "imageId": "img-0038",
       "recordId": "regional-0038",
       "state": "Rajasthan",
       "city": "Kota",
@@ -607,7 +624,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0038",
+      "imageId": "img-0039",
       "recordId": "regional-0039",
       "state": "Rajasthan",
       "city": "Kota",
@@ -622,7 +639,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0039",
+      "imageId": "img-0040",
       "recordId": "regional-0040",
       "state": "Rajasthan",
       "city": "Kota",
@@ -637,7 +654,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0040",
+      "imageId": "img-0041",
       "recordId": "regional-0041",
       "state": "Rajasthan",
       "city": "Kota",
@@ -652,7 +669,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0041",
+      "imageId": "img-0042",
       "recordId": "regional-0042",
       "state": "Rajasthan",
       "city": "Kota",
@@ -667,7 +684,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0042",
+      "imageId": "img-0043",
       "recordId": "regional-0043",
       "state": "Rajasthan",
       "city": "Kota",
@@ -684,7 +701,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0043",
+      "imageId": "img-0044",
       "recordId": "regional-0044",
       "state": "Rajasthan",
       "city": "Kota",
@@ -699,7 +716,92 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0044",
+      "imageId": "img-0045",
+      "recordId": "regional-0045",
+      "state": "Rajasthan",
+      "city": "Kota",
+      "category": "Kurtis",
+      "productName": "Emerald Sanganeri Floral A-Line Kota Doria Kurti",
+      "source": "Wikimedia Commons",
+      "license": "Public domain",
+      "author": "Fowler&amp;fowler at English Wikipedia",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Salwar_pajama_pants.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Salwar_pajama_pants.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "6e96414b03170bdc5cac82a744b958fc61a7203f",
+      "sha256": "02414279eae52650b371ea7478254ec455b9649a3e9179e2ffd195716672890b",
+      "dHash": "0000001100000111000000110000111100001111010011010100110011000000",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0046",
+      "recordId": "regional-0046",
+      "state": "Rajasthan",
+      "city": "Kota",
+      "category": "Kurtis",
+      "productName": "Rani Pink Sanganeri Floral A-Line Kota Doria Kurti",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "author": "Shivani rajput",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Shivani_rajput_in_salwar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Shivani_rajput_in_salwar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "b5060e559a2b0c56a303b23ca725d19a0ddb7885",
+      "sha256": "3c875fae5e7675850602d5f5d526b25cfb7792a0d4adc9bfe67addc016ab2732",
+      "dHash": "1001101100110001101110010011100101111001011010011111010000010010",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0047",
+      "recordId": "regional-0047",
+      "state": "Rajasthan",
+      "city": "Kota",
+      "category": "Kurtis",
+      "productName": "Rani Pink Sanganeri Floral A-Line Kota Doria Kurti",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "author": "SareesBazaar",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/11/Palazzo_Shalwar_Kameez_-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/11/Palazzo_Shalwar_Kameez_-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "9bc5d02c4ae4815ba027c6a2405367fba3e511ae",
+      "sha256": "0c38563dff3a4342990eb2fad7dcbb99fe9ff92d4674043bdaed5afc41360ea8",
+      "dHash": "1010011010100110101001111010011010101011101001111010011110000111",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0048",
+      "recordId": "regional-0048",
+      "state": "Rajasthan",
+      "city": "Kota",
+      "category": "Kurtis",
+      "productName": "Crimson Sanganeri Floral A-Line Kota Doria Kurti",
+      "source": "Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "author": "Nagarjun Kandukuru from Bangalore, India",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Siddi_woman_in_salwar_kameez_%2816094755333%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/de/Siddi_woman_in_salwar_kameez_%2816094755333%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "83fbeeaceecc7d18ebeeedad1019ec6278c9a800",
+      "sha256": "7788286a643dc16ba194962c19467613709419f22acaa3fc13648a35bdb8c1b9",
+      "dHash": "1111101010101100110011001011100111111100011111111000110110111111",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0049",
+      "recordId": "regional-0049",
+      "state": "Rajasthan",
+      "city": "Kota",
+      "category": "Kurtis",
+      "productName": "Crimson Pin-Tuck Yoke A-Line Kota Doria Kurti",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "author": "Shahidul Hasan Roman",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/A_Dupatta_Store_in_Aziz_Super_Market%2C_Dhaka_07-01-2019.jpg/960px-A_Dupatta_Store_in_Aziz_Super_Market%2C_Dhaka_07-01-2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6d/A_Dupatta_Store_in_Aziz_Super_Market%2C_Dhaka_07-01-2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "7609b898de23ccfda85dad37e39a18895638089d",
+      "sha256": "5a717d9014c21c64d7cad3194d5d33ec80424134871264926d0253d8dccb60d8",
+      "dHash": "0101011100010111000100110001101110011110000011010001110010001101",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0050",
       "recordId": "regional-0051",
       "state": "Rajasthan",
       "city": "Kota",
@@ -714,7 +816,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0045",
+      "imageId": "img-0051",
       "recordId": "regional-0052",
       "state": "Rajasthan",
       "city": "Kota",
@@ -729,7 +831,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0046",
+      "imageId": "img-0052",
       "recordId": "regional-0053",
       "state": "Rajasthan",
       "city": "Jodhpur",
@@ -746,7 +848,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0047",
+      "imageId": "img-0053",
       "recordId": "regional-0054",
       "state": "Rajasthan",
       "city": "Jodhpur",
@@ -763,7 +865,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0048",
+      "imageId": "img-0054",
       "recordId": "regional-0055",
       "state": "Rajasthan",
       "city": "Jodhpur",
@@ -780,7 +882,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0049",
+      "imageId": "img-0055",
       "recordId": "regional-0056",
       "state": "Rajasthan",
       "city": "Jodhpur",
@@ -797,7 +899,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0050",
+      "imageId": "img-0056",
       "recordId": "regional-0057",
       "state": "Rajasthan",
       "city": "Jodhpur",
@@ -814,7 +916,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0051",
+      "imageId": "img-0057",
       "recordId": "regional-0058",
       "state": "Rajasthan",
       "city": "Jodhpur",
@@ -831,7 +933,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0052",
+      "imageId": "img-0058",
       "recordId": "regional-0059",
       "state": "Rajasthan",
       "city": "Jodhpur",
@@ -848,7 +950,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0053",
+      "imageId": "img-0059",
       "recordId": "regional-0060",
       "state": "Rajasthan",
       "city": "Jodhpur",
@@ -865,7 +967,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0054",
+      "imageId": "img-0060",
       "recordId": "regional-0061",
       "state": "Rajasthan",
       "city": "Jodhpur",
@@ -882,7 +984,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0055",
+      "imageId": "img-0061",
       "recordId": "regional-0062",
       "state": "Rajasthan",
       "city": "Jodhpur",
@@ -899,7 +1001,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0056",
+      "imageId": "img-0062",
       "recordId": "regional-0063",
       "state": "Rajasthan",
       "city": "Jodhpur",
@@ -916,7 +1018,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0057",
+      "imageId": "img-0063",
       "recordId": "regional-0064",
       "state": "Rajasthan",
       "city": "Jodhpur",
@@ -933,7 +1035,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0058",
+      "imageId": "img-0064",
       "recordId": "regional-0065",
       "state": "Rajasthan",
       "city": "Jodhpur",
@@ -950,7 +1052,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0059",
+      "imageId": "img-0065",
       "recordId": "regional-0066",
       "state": "Rajasthan",
       "city": "Jodhpur",
@@ -967,7 +1069,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0060",
+      "imageId": "img-0066",
       "recordId": "regional-0067",
       "state": "Rajasthan",
       "city": "Jodhpur",
@@ -984,7 +1086,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0061",
+      "imageId": "img-0067",
       "recordId": "regional-0068",
       "state": "Rajasthan",
       "city": "Jodhpur",
@@ -999,7 +1101,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0062",
+      "imageId": "img-0068",
       "recordId": "regional-0069",
       "state": "Rajasthan",
       "city": "Jodhpur",
@@ -1016,7 +1118,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0063",
+      "imageId": "img-0069",
       "recordId": "regional-0070",
       "state": "Rajasthan",
       "city": "Jodhpur",
@@ -1033,7 +1135,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0064",
+      "imageId": "img-0070",
       "recordId": "regional-0071",
       "state": "Rajasthan",
       "city": "Jodhpur",
@@ -1048,7 +1150,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0065",
+      "imageId": "img-0071",
       "recordId": "regional-0072",
       "state": "Rajasthan",
       "city": "Jodhpur",
@@ -1065,7 +1167,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0066",
+      "imageId": "img-0072",
       "recordId": "regional-0073",
       "state": "Rajasthan",
       "city": "Jodhpur",
@@ -1082,7 +1184,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0067",
+      "imageId": "img-0073",
       "recordId": "regional-0074",
       "state": "Rajasthan",
       "city": "Jodhpur",
@@ -1099,7 +1201,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0068",
+      "imageId": "img-0074",
       "recordId": "regional-0075",
       "state": "Rajasthan",
       "city": "Jodhpur",
@@ -1114,7 +1216,41 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0069",
+      "imageId": "img-0075",
+      "recordId": "regional-0076",
+      "state": "Rajasthan",
+      "city": "Jodhpur",
+      "category": "Sarees",
+      "productName": "Rani Pink Boond Motif Rai Bandhej Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "author": "Parvathisri",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/A_indian_lady_doll_wearing_saree.jpg/960px-A_indian_lady_doll_wearing_saree.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/ff/A_indian_lady_doll_wearing_saree.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "7a72e24946b4747d11b58ea32b07adff655d8601",
+      "sha256": "257f5b782f204c07e9bdeb600bb2edb959e0785d9641212d3cfeb0438af40cef",
+      "dHash": "0011111110110110100111111111100111111010111110111011111001111110",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0076",
+      "recordId": "regional-0077",
+      "state": "Rajasthan",
+      "city": "Jodhpur",
+      "category": "Sarees",
+      "productName": "Rani Pink Ek-Dali Dot Gota Edged Bandhani Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "author": "Biswarup Ganguly",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Saree_Drying_-_Gangasagar_Fair_Transit_Camp_-_Kolkata_2013-01-12_2615.JPG/960px-Saree_Drying_-_Gangasagar_Fair_Transit_Camp_-_Kolkata_2013-01-12_2615.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/92/Saree_Drying_-_Gangasagar_Fair_Transit_Camp_-_Kolkata_2013-01-12_2615.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "96ee6743f4be0edc257d960fb29b311b5a401b4d",
+      "sha256": "16ffce50493b7368577abb049e9ff35628826f1575968e01c163358d8c6078e1",
+      "dHash": "1001111100011101000011001011110001111010011101000001110100000100",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0077",
       "recordId": "regional-0078",
       "state": "Rajasthan",
       "city": "Jodhpur",
@@ -1131,7 +1267,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0070",
+      "imageId": "img-0078",
       "recordId": "regional-0079",
       "state": "Rajasthan",
       "city": "Jodhpur",
@@ -1148,7 +1284,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0071",
+      "imageId": "img-0079",
       "recordId": "regional-0080",
       "state": "Rajasthan",
       "city": "Jodhpur",
@@ -1165,7 +1301,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0072",
+      "imageId": "img-0080",
       "recordId": "regional-0081",
       "state": "Rajasthan",
       "city": "Jodhpur",
@@ -1182,7 +1318,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0073",
+      "imageId": "img-0081",
       "recordId": "regional-0082",
       "state": "Rajasthan",
       "city": "Jodhpur",
@@ -1199,7 +1335,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0074",
+      "imageId": "img-0082",
       "recordId": "regional-0083",
       "state": "Rajasthan",
       "city": "Jodhpur",
@@ -1216,7 +1352,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0075",
+      "imageId": "img-0083",
       "recordId": "regional-0084",
       "state": "Rajasthan",
       "city": "Jodhpur",
@@ -1233,7 +1369,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0076",
+      "imageId": "img-0084",
       "recordId": "regional-0086",
       "state": "Rajasthan",
       "city": "Jodhpur",
@@ -1250,7 +1386,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0077",
+      "imageId": "img-0085",
       "recordId": "regional-0087",
       "state": "Rajasthan",
       "city": "Jodhpur",
@@ -1267,7 +1403,41 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0078",
+      "imageId": "img-0086",
+      "recordId": "regional-0088",
+      "state": "Rajasthan",
+      "city": "Jodhpur",
+      "category": "Sarees",
+      "productName": "Rani Pink Boond Motif Gota Edged Bandhani Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "author": "Biswarup Ganguly",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Saree_Drying_-_Gangasagar_Fair_Transit_Camp_-_Kolkata_2013-01-12_2617.JPG/960px-Saree_Drying_-_Gangasagar_Fair_Transit_Camp_-_Kolkata_2013-01-12_2617.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/be/Saree_Drying_-_Gangasagar_Fair_Transit_Camp_-_Kolkata_2013-01-12_2617.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "71370995c453535bc26366df0fee853ca4afee6a",
+      "sha256": "36ce3d3d98d3c04fcaee53a4bbd247f0f50b7dce75262e144aefd402e2d3123f",
+      "dHash": "0101111101010100000011101101111011011110010100100100011001000110",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0087",
+      "recordId": "regional-0089",
+      "state": "Rajasthan",
+      "city": "Jodhpur",
+      "category": "Lehenga",
+      "productName": "Rani Pink Marwari Bandhej Flared Bandhani Lehenga",
+      "source": "Wikimedia Commons",
+      "license": "Public domain",
+      "author": "Unknown authorUnknown author",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Ghagra_Choli1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/69/Ghagra_Choli1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "0c06cd20613e68f0a7397d51a2aa210355276381",
+      "sha256": "a443806ebe911c463bf494cd45fb0feb4d0cb184a5c6c8b6fd73653c2d283eeb",
+      "dHash": "1011000111011110110011100101101010000100111001100011010001000101",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0088",
       "recordId": "regional-0090",
       "state": "Rajasthan",
       "city": "Jodhpur",
@@ -1284,7 +1454,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0079",
+      "imageId": "img-0089",
       "recordId": "regional-0091",
       "state": "Rajasthan",
       "city": "Jodhpur",
@@ -1301,7 +1471,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0080",
+      "imageId": "img-0090",
       "recordId": "regional-0092",
       "state": "Rajasthan",
       "city": "Jodhpur",
@@ -1318,7 +1488,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0081",
+      "imageId": "img-0091",
       "recordId": "regional-0093",
       "state": "Rajasthan",
       "city": "Jodhpur",
@@ -1335,7 +1505,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0082",
+      "imageId": "img-0092",
       "recordId": "regional-0094",
       "state": "Rajasthan",
       "city": "Jodhpur",
@@ -1352,7 +1522,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0083",
+      "imageId": "img-0093",
       "recordId": "regional-0095",
       "state": "Rajasthan",
       "city": "Jodhpur",
@@ -1369,7 +1539,41 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0084",
+      "imageId": "img-0094",
+      "recordId": "regional-0096",
+      "state": "Rajasthan",
+      "city": "Jodhpur",
+      "category": "Lehenga",
+      "productName": "Crimson Gota Border Flared Bandhani Lehenga",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "author": "Janavi",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Ghagra_Choli.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Ghagra_Choli.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "3947a87fa005c84c7d171e06837e5822b2844bbd",
+      "sha256": "618db0c1b1cec303beec30fedb1fce75185e6ee32a138147de369ee6bcf55df1",
+      "dHash": "1110100001110101011100110111001111000011111000111101010101010100",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0095",
+      "recordId": "regional-0097",
+      "state": "Rajasthan",
+      "city": "Jodhpur",
+      "category": "Lehenga",
+      "productName": "Crimson Marwari Bandhej Panelled Bandhani Lehenga",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "author": "AKS.9955",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Indian_girl_in_Ghagra_Choli.jpg/960px-Indian_girl_in_Ghagra_Choli.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Indian_girl_in_Ghagra_Choli.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "80199744ac5f03f35565fea56a617369345c2404",
+      "sha256": "35e4e6bc6fbe7a04b322b787698b6d196617f596751ee9bf4b07347cbb087df9",
+      "dHash": "0111001111110100011000110110000111100101011010001011001001101001",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0096",
       "recordId": "regional-0098",
       "state": "Rajasthan",
       "city": "Jodhpur",
@@ -1386,7 +1590,41 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0085",
+      "imageId": "img-0097",
+      "recordId": "regional-0099",
+      "state": "Rajasthan",
+      "city": "Jodhpur",
+      "category": "Lehenga",
+      "productName": "Emerald Marwari Bandhej Panelled Bandhani Lehenga",
+      "source": "Wikimedia Commons",
+      "license": "CC0",
+      "author": "Rianta's",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Rianta%27s_by_Rianta_Chakraborty_Designer_lehenga_%2C_Bridal_wear_%2C_Wedding_wear_%2C_Riantas.jpg/960px-Rianta%27s_by_Rianta_Chakraborty_Designer_lehenga_%2C_Bridal_wear_%2C_Wedding_wear_%2C_Riantas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Rianta%27s_by_Rianta_Chakraborty_Designer_lehenga_%2C_Bridal_wear_%2C_Wedding_wear_%2C_Riantas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "f07235abc2809b9a732f8aa0eeb72f1c2c91b2fb",
+      "sha256": "6dddea27bd448573f383634f329dbbc2b404aac1587e4939b44532d2576cb69d",
+      "dHash": "0010101000110001100110001001011100000111000101001111111110011111",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0098",
+      "recordId": "regional-0100",
+      "state": "Rajasthan",
+      "city": "Jodhpur",
+      "category": "Lehenga",
+      "productName": "Rani Pink Marwari Bandhej Panelled Bandhani Lehenga",
+      "source": "Wikimedia Commons",
+      "license": "CC0",
+      "author": "Rianta's",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/1L5A3630_Designer_lehenga_%2C_Bridal_wear_%2C_Wedding_wear_%2C_Riantas.jpg/960px-1L5A3630_Designer_lehenga_%2C_Bridal_wear_%2C_Wedding_wear_%2C_Riantas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/1L5A3630_Designer_lehenga_%2C_Bridal_wear_%2C_Wedding_wear_%2C_Riantas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "7933a0862482778acfcaaab4dc65cd142cb0526a",
+      "sha256": "04c707fb20c050a971e8997ebd34bb78ac39a8efe35e364a22e9a8c9d19c162e",
+      "dHash": "0111011101111001111110010011000100001111000001011010000111101100",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0099",
       "recordId": "regional-0105",
       "state": "Rajasthan",
       "city": "Jaipur",
@@ -1403,7 +1641,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0086",
+      "imageId": "img-0100",
       "recordId": "regional-0106",
       "state": "Rajasthan",
       "city": "Jaipur",
@@ -1420,7 +1658,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0087",
+      "imageId": "img-0101",
       "recordId": "regional-0107",
       "state": "Rajasthan",
       "city": "Jaipur",
@@ -1437,7 +1675,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0088",
+      "imageId": "img-0102",
       "recordId": "regional-0108",
       "state": "Rajasthan",
       "city": "Jaipur",
@@ -1454,7 +1692,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0089",
+      "imageId": "img-0103",
       "recordId": "regional-0109",
       "state": "Rajasthan",
       "city": "Jaipur",
@@ -1469,7 +1707,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0090",
+      "imageId": "img-0104",
       "recordId": "regional-0110",
       "state": "Rajasthan",
       "city": "Jaipur",
@@ -1486,7 +1724,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0091",
+      "imageId": "img-0105",
       "recordId": "regional-0111",
       "state": "Rajasthan",
       "city": "Jaipur",
@@ -1503,7 +1741,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0092",
+      "imageId": "img-0106",
       "recordId": "regional-0112",
       "state": "Rajasthan",
       "city": "Jaipur",
@@ -1520,7 +1758,41 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0093",
+      "imageId": "img-0107",
+      "recordId": "regional-0113",
+      "state": "Rajasthan",
+      "city": "Jaipur",
+      "category": "Sarees",
+      "productName": "Rani Pink Diagonal Wave Panchranga Leheriya Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "author": "Biswarup Ganguly",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Saree_Drying_-_Gangasagar_Fair_Transit_Camp_-_Kolkata_2013-01-12_2621.JPG/960px-Saree_Drying_-_Gangasagar_Fair_Transit_Camp_-_Kolkata_2013-01-12_2621.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Saree_Drying_-_Gangasagar_Fair_Transit_Camp_-_Kolkata_2013-01-12_2621.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "61755bdf8806f8b8c4c9725fa3f44520d0dc5fe1",
+      "sha256": "f4a67ad054c9c4e712a8651a8d3e70572d12cf26da9d6fcbca37d4141d7e4922",
+      "dHash": "1011001010010010100011110100111011111110011110101111101000111001",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0108",
+      "recordId": "regional-0114",
+      "state": "Rajasthan",
+      "city": "Jaipur",
+      "category": "Sarees",
+      "productName": "Crimson Diagonal Wave Panchranga Leheriya Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "author": "Biswarup Ganguly",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Saree_Drying_-_Gangasagar_Fair_Transit_Camp_-_Kolkata_2013-01-12_2622.JPG/960px-Saree_Drying_-_Gangasagar_Fair_Transit_Camp_-_Kolkata_2013-01-12_2622.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/Saree_Drying_-_Gangasagar_Fair_Transit_Camp_-_Kolkata_2013-01-12_2622.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "0fbbda8e3c12dfa0b2999ee3d2e6d1a8d93b8e00",
+      "sha256": "a252d2fca3c05291243ead05cd3a8f6ff7dcd58f8ebd244f3ca4408b18c47177",
+      "dHash": "0011010100110001101000111000101011000001100010101000011000000010",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0109",
       "recordId": "regional-0115",
       "state": "Rajasthan",
       "city": "Jaipur",
@@ -1537,7 +1809,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0094",
+      "imageId": "img-0110",
       "recordId": "regional-0116",
       "state": "Rajasthan",
       "city": "Jaipur",
@@ -1554,7 +1826,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0095",
+      "imageId": "img-0111",
       "recordId": "regional-0117",
       "state": "Rajasthan",
       "city": "Jaipur",
@@ -1571,7 +1843,41 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0096",
+      "imageId": "img-0112",
+      "recordId": "regional-0118",
+      "state": "Rajasthan",
+      "city": "Jaipur",
+      "category": "Sarees",
+      "productName": "Rani Pink Gota Patti Edge Panchranga Leheriya Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "author": "Biswarup Ganguly",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Saree_Drying_-_Gangasagar_Fair_Transit_Camp_-_Kolkata_2013-01-12_2623.JPG/960px-Saree_Drying_-_Gangasagar_Fair_Transit_Camp_-_Kolkata_2013-01-12_2623.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Saree_Drying_-_Gangasagar_Fair_Transit_Camp_-_Kolkata_2013-01-12_2623.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "7e4f32f05506f03cc4de267f41a65c3a12155778",
+      "sha256": "c7e7f3454128d51e7cc64e17d4a2a584aa7764004f77297df91f34375ea43808",
+      "dHash": "1011000110000101100001001000010010000110100001101000011111010011",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0113",
+      "recordId": "regional-0119",
+      "state": "Rajasthan",
+      "city": "Jaipur",
+      "category": "Sarees",
+      "productName": "Rani Pink Gota Patti Edge Panchranga Leheriya Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "author": "Biswarup Ganguly",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Saree_Drying_-_Gangasagar_Fair_Transit_Camp_-_Kolkata_2013-01-12_2624.JPG/960px-Saree_Drying_-_Gangasagar_Fair_Transit_Camp_-_Kolkata_2013-01-12_2624.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/97/Saree_Drying_-_Gangasagar_Fair_Transit_Camp_-_Kolkata_2013-01-12_2624.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "28456a31f978091a77dccc8b0c3ba055e5266d9b",
+      "sha256": "fd7fa9081c3f550168d2e9142fd573f4f052d99de9432ea7f66277ce4652c4a2",
+      "dHash": "1010100111011010110100101001001110010010110100101110001111000011",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0114",
       "recordId": "regional-0120",
       "state": "Rajasthan",
       "city": "Jaipur",
@@ -1588,7 +1894,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0097",
+      "imageId": "img-0115",
       "recordId": "regional-0123",
       "state": "Rajasthan",
       "city": "Jaipur",
@@ -1605,7 +1911,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0098",
+      "imageId": "img-0116",
       "recordId": "regional-0124",
       "state": "Rajasthan",
       "city": "Jaipur",
@@ -1622,7 +1928,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0099",
+      "imageId": "img-0117",
       "recordId": "regional-0131",
       "state": "Rajasthan",
       "city": "Jaipur",
@@ -1639,7 +1945,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0100",
+      "imageId": "img-0118",
       "recordId": "regional-0143",
       "state": "Rajasthan",
       "city": "Kota",
@@ -1656,7 +1962,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0101",
+      "imageId": "img-0119",
       "recordId": "regional-0146",
       "state": "Rajasthan",
       "city": "Kota",
@@ -1673,7 +1979,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0102",
+      "imageId": "img-0120",
       "recordId": "regional-0159",
       "state": "Rajasthan",
       "city": "Kota",
@@ -1690,7 +1996,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0103",
+      "imageId": "img-0121",
       "recordId": "regional-0160",
       "state": "Rajasthan",
       "city": "Kota",
@@ -1707,7 +2013,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0104",
+      "imageId": "img-0122",
       "recordId": "regional-0161",
       "state": "Rajasthan",
       "city": "Kota",
@@ -1724,7 +2030,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0105",
+      "imageId": "img-0123",
       "recordId": "regional-0163",
       "state": "Rajasthan",
       "city": "Kota",
@@ -1741,7 +2047,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0106",
+      "imageId": "img-0124",
       "recordId": "regional-0166",
       "state": "Rajasthan",
       "city": "Kota",
@@ -1758,7 +2064,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0107",
+      "imageId": "img-0125",
       "recordId": "regional-0173",
       "state": "Rajasthan",
       "city": "Jaipur",
@@ -1775,7 +2081,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0108",
+      "imageId": "img-0126",
       "recordId": "regional-0174",
       "state": "Rajasthan",
       "city": "Jaipur",
@@ -1792,7 +2098,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0109",
+      "imageId": "img-0127",
       "recordId": "regional-0175",
       "state": "Rajasthan",
       "city": "Jaipur",
@@ -1809,7 +2115,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0110",
+      "imageId": "img-0128",
       "recordId": "regional-0179",
       "state": "Rajasthan",
       "city": "Jaipur",
@@ -1826,7 +2132,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0111",
+      "imageId": "img-0129",
       "recordId": "regional-0181",
       "state": "Rajasthan",
       "city": "Jaipur",
@@ -1843,7 +2149,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0112",
+      "imageId": "img-0130",
       "recordId": "regional-0182",
       "state": "Rajasthan",
       "city": "Jaipur",
@@ -1860,7 +2166,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0113",
+      "imageId": "img-0131",
       "recordId": "regional-0186",
       "state": "Rajasthan",
       "city": "Jaipur",
@@ -1877,7 +2183,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0114",
+      "imageId": "img-0132",
       "recordId": "regional-0192",
       "state": "Rajasthan",
       "city": "Jaipur",
@@ -1894,7 +2200,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0115",
+      "imageId": "img-0133",
       "recordId": "regional-0194",
       "state": "Rajasthan",
       "city": "Jaipur",
@@ -1911,7 +2217,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0116",
+      "imageId": "img-0134",
       "recordId": "regional-0198",
       "state": "Rajasthan",
       "city": "Jaipur",
@@ -1928,7 +2234,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0117",
+      "imageId": "img-0135",
       "recordId": "regional-0199",
       "state": "Rajasthan",
       "city": "Jaipur",
@@ -1945,7 +2251,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0118",
+      "imageId": "img-0136",
       "recordId": "regional-0200",
       "state": "Rajasthan",
       "city": "Jaipur",
@@ -1962,7 +2268,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0119",
+      "imageId": "img-0137",
       "recordId": "regional-0201",
       "state": "Rajasthan",
       "city": "Jaipur",
@@ -1979,7 +2285,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0120",
+      "imageId": "img-0138",
       "recordId": "regional-0202",
       "state": "Rajasthan",
       "city": "Jaipur",
@@ -1996,7 +2302,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0121",
+      "imageId": "img-0139",
       "recordId": "regional-0203",
       "state": "Rajasthan",
       "city": "Jaipur",
@@ -2013,7 +2319,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0122",
+      "imageId": "img-0140",
       "recordId": "regional-0211",
       "state": "Rajasthan",
       "city": "Jaipur",
@@ -2030,7 +2336,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0123",
+      "imageId": "img-0141",
       "recordId": "regional-0233",
       "state": "Punjab",
       "city": "Patiala",
@@ -2047,7 +2353,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0124",
+      "imageId": "img-0142",
       "recordId": "regional-0234",
       "state": "Punjab",
       "city": "Patiala",
@@ -2064,7 +2370,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0125",
+      "imageId": "img-0143",
       "recordId": "regional-0235",
       "state": "Punjab",
       "city": "Patiala",
@@ -2081,7 +2387,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0126",
+      "imageId": "img-0144",
       "recordId": "regional-0236",
       "state": "Punjab",
       "city": "Patiala",
@@ -2098,7 +2404,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0127",
+      "imageId": "img-0145",
       "recordId": "regional-0237",
       "state": "Punjab",
       "city": "Patiala",
@@ -2115,7 +2421,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0128",
+      "imageId": "img-0146",
       "recordId": "regional-0238",
       "state": "Punjab",
       "city": "Patiala",
@@ -2132,7 +2438,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0129",
+      "imageId": "img-0147",
       "recordId": "regional-0239",
       "state": "Punjab",
       "city": "Patiala",
@@ -2149,7 +2455,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0130",
+      "imageId": "img-0148",
       "recordId": "regional-0240",
       "state": "Punjab",
       "city": "Patiala",
@@ -2166,7 +2472,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0131",
+      "imageId": "img-0149",
       "recordId": "regional-0241",
       "state": "Punjab",
       "city": "Patiala",
@@ -2183,7 +2489,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0132",
+      "imageId": "img-0150",
       "recordId": "regional-0242",
       "state": "Punjab",
       "city": "Patiala",
@@ -2200,7 +2506,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0133",
+      "imageId": "img-0151",
       "recordId": "regional-0243",
       "state": "Punjab",
       "city": "Patiala",
@@ -2217,7 +2523,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0134",
+      "imageId": "img-0152",
       "recordId": "regional-0244",
       "state": "Punjab",
       "city": "Patiala",
@@ -2234,7 +2540,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0135",
+      "imageId": "img-0153",
       "recordId": "regional-0245",
       "state": "Punjab",
       "city": "Patiala",
@@ -2251,7 +2557,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0136",
+      "imageId": "img-0154",
       "recordId": "regional-0246",
       "state": "Punjab",
       "city": "Patiala",
@@ -2268,7 +2574,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0137",
+      "imageId": "img-0155",
       "recordId": "regional-0247",
       "state": "Punjab",
       "city": "Patiala",
@@ -2285,7 +2591,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0138",
+      "imageId": "img-0156",
       "recordId": "regional-0248",
       "state": "Punjab",
       "city": "Patiala",
@@ -2302,7 +2608,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0139",
+      "imageId": "img-0157",
       "recordId": "regional-0249",
       "state": "Punjab",
       "city": "Patiala",
@@ -2319,7 +2625,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0140",
+      "imageId": "img-0158",
       "recordId": "regional-0250",
       "state": "Punjab",
       "city": "Patiala",
@@ -2336,7 +2642,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0141",
+      "imageId": "img-0159",
       "recordId": "regional-0251",
       "state": "Punjab",
       "city": "Patiala",
@@ -2353,7 +2659,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0142",
+      "imageId": "img-0160",
       "recordId": "regional-0252",
       "state": "Punjab",
       "city": "Patiala",
@@ -2370,7 +2676,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0143",
+      "imageId": "img-0161",
       "recordId": "regional-0253",
       "state": "Punjab",
       "city": "Patiala",
@@ -2387,7 +2693,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0144",
+      "imageId": "img-0162",
       "recordId": "regional-0254",
       "state": "Punjab",
       "city": "Patiala",
@@ -2404,7 +2710,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0145",
+      "imageId": "img-0163",
       "recordId": "regional-0255",
       "state": "Punjab",
       "city": "Patiala",
@@ -2421,7 +2727,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0146",
+      "imageId": "img-0164",
       "recordId": "regional-0256",
       "state": "Punjab",
       "city": "Patiala",
@@ -2438,7 +2744,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0147",
+      "imageId": "img-0165",
       "recordId": "regional-0257",
       "state": "Punjab",
       "city": "Patiala",
@@ -2455,7 +2761,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0148",
+      "imageId": "img-0166",
       "recordId": "regional-0258",
       "state": "Punjab",
       "city": "Patiala",
@@ -2472,7 +2778,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0149",
+      "imageId": "img-0167",
       "recordId": "regional-0259",
       "state": "Punjab",
       "city": "Patiala",
@@ -2489,7 +2795,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0150",
+      "imageId": "img-0168",
       "recordId": "regional-0260",
       "state": "Punjab",
       "city": "Patiala",
@@ -2506,7 +2812,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0151",
+      "imageId": "img-0169",
       "recordId": "regional-0261",
       "state": "Punjab",
       "city": "Patiala",
@@ -2523,7 +2829,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0152",
+      "imageId": "img-0170",
       "recordId": "regional-0262",
       "state": "Punjab",
       "city": "Patiala",
@@ -2540,7 +2846,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0153",
+      "imageId": "img-0171",
       "recordId": "regional-0263",
       "state": "Punjab",
       "city": "Patiala",
@@ -2557,7 +2863,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0154",
+      "imageId": "img-0172",
       "recordId": "regional-0264",
       "state": "Punjab",
       "city": "Patiala",
@@ -2574,7 +2880,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0155",
+      "imageId": "img-0173",
       "recordId": "regional-0265",
       "state": "Punjab",
       "city": "Patiala",
@@ -2591,7 +2897,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0156",
+      "imageId": "img-0174",
       "recordId": "regional-0266",
       "state": "Punjab",
       "city": "Patiala",
@@ -2608,7 +2914,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0157",
+      "imageId": "img-0175",
       "recordId": "regional-0267",
       "state": "Punjab",
       "city": "Patiala",
@@ -2625,7 +2931,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0158",
+      "imageId": "img-0176",
       "recordId": "regional-0268",
       "state": "Punjab",
       "city": "Patiala",
@@ -2642,7 +2948,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0159",
+      "imageId": "img-0177",
       "recordId": "regional-0270",
       "state": "Punjab",
       "city": "Ludhiana",
@@ -2659,7 +2965,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0160",
+      "imageId": "img-0178",
       "recordId": "regional-0271",
       "state": "Punjab",
       "city": "Ludhiana",
@@ -2676,7 +2982,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0161",
+      "imageId": "img-0179",
       "recordId": "regional-0322",
       "state": "Punjab",
       "city": "Amritsar",
@@ -2693,7 +2999,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0162",
+      "imageId": "img-0180",
       "recordId": "regional-0323",
       "state": "Punjab",
       "city": "Amritsar",
@@ -2710,7 +3016,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0163",
+      "imageId": "img-0181",
       "recordId": "regional-0324",
       "state": "Punjab",
       "city": "Amritsar",
@@ -2727,7 +3033,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0164",
+      "imageId": "img-0182",
       "recordId": "regional-0326",
       "state": "Punjab",
       "city": "Amritsar",
@@ -2744,7 +3050,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0165",
+      "imageId": "img-0183",
       "recordId": "regional-0327",
       "state": "Punjab",
       "city": "Amritsar",
@@ -2761,7 +3067,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0166",
+      "imageId": "img-0184",
       "recordId": "regional-0329",
       "state": "Punjab",
       "city": "Amritsar",
@@ -2778,7 +3084,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0167",
+      "imageId": "img-0185",
       "recordId": "regional-0330",
       "state": "Punjab",
       "city": "Amritsar",
@@ -2795,7 +3101,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0168",
+      "imageId": "img-0186",
       "recordId": "regional-0331",
       "state": "Punjab",
       "city": "Amritsar",
@@ -2812,7 +3118,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0169",
+      "imageId": "img-0187",
       "recordId": "regional-0332",
       "state": "Punjab",
       "city": "Amritsar",
@@ -2829,7 +3135,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0170",
+      "imageId": "img-0188",
       "recordId": "regional-0333",
       "state": "Punjab",
       "city": "Amritsar",
@@ -2846,7 +3152,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0171",
+      "imageId": "img-0189",
       "recordId": "regional-0334",
       "state": "Punjab",
       "city": "Amritsar",
@@ -2863,7 +3169,245 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0172",
+      "imageId": "img-0190",
+      "recordId": "regional-0417",
+      "state": "Gujarat",
+      "city": "Jamnagar",
+      "category": "Sarees",
+      "productName": "Emerald Jamnagari Ekdali Gajji Silk Bandhani Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "author": "Biswarup Ganguly",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Saree_Drying_-_Gangasagar_Fair_Transit_Camp_-_Kolkata_2013-01-12_2626.JPG/960px-Saree_Drying_-_Gangasagar_Fair_Transit_Camp_-_Kolkata_2013-01-12_2626.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Saree_Drying_-_Gangasagar_Fair_Transit_Camp_-_Kolkata_2013-01-12_2626.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "803ef426f79fef802c5d00df33423fff60e1d8ea",
+      "sha256": "8aa5c82ed1110b61fe9e240f12e29dee39d3b30b4c3c36ec020cad5999ca095f",
+      "dHash": "0001010100010101010101001000110010001100110101101101111000111110",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0191",
+      "recordId": "regional-0418",
+      "state": "Gujarat",
+      "city": "Jamnagar",
+      "category": "Sarees",
+      "productName": "Rani Pink Jamnagari Ekdali Gajji Silk Bandhani Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "author": "Biswarup Ganguly",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Saree_Drying_-_Gangasagar_Fair_Transit_Camp_-_Kolkata_2013-01-12_2739.JPG/960px-Saree_Drying_-_Gangasagar_Fair_Transit_Camp_-_Kolkata_2013-01-12_2739.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/57/Saree_Drying_-_Gangasagar_Fair_Transit_Camp_-_Kolkata_2013-01-12_2739.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "d8358a9fa6d1776d12ea2aa81e3f09f7090324e6",
+      "sha256": "a59f64d4b5677a70dfbb9ea333934f895f0a8a458060a14c335064e09c6fccfa",
+      "dHash": "0011101100111111101101011001110110101101101100011000000110010001",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0192",
+      "recordId": "regional-0419",
+      "state": "Gujarat",
+      "city": "Jamnagar",
+      "category": "Sarees",
+      "productName": "Rani Pink Jamnagari Ekdali Gajji Silk Bandhani Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "author": "Durgarao Vuddanti",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Mangalagiri_Sarees.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Mangalagiri_Sarees.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "5213b450c66f7eed73a3af57cb9f418bed7932c4",
+      "sha256": "0404ef544c6200f95ec7286a9bf35756bed7c652d0728f94de590b835faa7b61",
+      "dHash": "0101111101010011110011101110101100111101001000010010010111101111",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0193",
+      "recordId": "regional-0420",
+      "state": "Gujarat",
+      "city": "Jamnagar",
+      "category": "Sarees",
+      "productName": "Crimson Jamnagari Ekdali Gajji Silk Bandhani Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "author": "Biswarup Ganguly",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Paltu_Sarkar_Shows_Tussore_Saree_-_Phulia_2016-11-12_1930.JPG/960px-Paltu_Sarkar_Shows_Tussore_Saree_-_Phulia_2016-11-12_1930.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/58/Paltu_Sarkar_Shows_Tussore_Saree_-_Phulia_2016-11-12_1930.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "637b58cd37612f03e51d1e488d7407d21a34ad73",
+      "sha256": "a613dd2156559a9334c197dd8779412843d7c4a87080ae8805012b0cc56bf7f3",
+      "dHash": "0111011111010011011010011101001000011111101011110100111101101000",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0194",
+      "recordId": "regional-0421",
+      "state": "Gujarat",
+      "city": "Jamnagar",
+      "category": "Sarees",
+      "productName": "Crimson Gharchola Grid Gajji Silk Bandhani Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "author": "Biswarup Ganguly",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Saree_Drying_-_Gangasagar_Fair_Transit_Camp_-_Kolkata_2016-01-09_8503.JPG/960px-Saree_Drying_-_Gangasagar_Fair_Transit_Camp_-_Kolkata_2016-01-09_8503.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Saree_Drying_-_Gangasagar_Fair_Transit_Camp_-_Kolkata_2016-01-09_8503.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "c81d17cf54e802dda7d7d6fe46d212e0e2786316",
+      "sha256": "f4e2972a5fcb2c7db3952845e521ea4002594a9e5dde1e96fb58ddf97a4348db",
+      "dHash": "1001000100001000000111000100110001101110111001001100011101000111",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0195",
+      "recordId": "regional-0422",
+      "state": "Gujarat",
+      "city": "Jamnagar",
+      "category": "Sarees",
+      "productName": "Emerald Gharchola Grid Gajji Silk Bandhani Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "author": "Biswarup Ganguly",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Saree_Drying_-_Gangasagar_Fair_Transit_Camp_-_Kolkata_2016-01-09_8509.JPG/960px-Saree_Drying_-_Gangasagar_Fair_Transit_Camp_-_Kolkata_2016-01-09_8509.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Saree_Drying_-_Gangasagar_Fair_Transit_Camp_-_Kolkata_2016-01-09_8509.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "3d8efd2090624136595c648084cca3ca2de03f0c",
+      "sha256": "6a9c5062cf9e0db90edfe813b1e9a1839a344e7f12817c69890541e12e4eb23e",
+      "dHash": "0011101100111001000010010000111000011111101101111011011101100111",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0196",
+      "recordId": "regional-0423",
+      "state": "Gujarat",
+      "city": "Jamnagar",
+      "category": "Sarees",
+      "productName": "Emerald Gharchola Grid Gajji Silk Bandhani Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "author": "Sailesh Patnaik",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Tasar_Sarees.jpg/960px-Tasar_Sarees.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Tasar_Sarees.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "f7314549a05d4e35ab54fcf793649fe09c52d20f",
+      "sha256": "8046d8ee1f79f6419872c6916b0de710f229361d4b4378890ddf3cc299303f6d",
+      "dHash": "0011111100111101001111010011100100111001001110011010100110100111",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0197",
+      "recordId": "regional-0424",
+      "state": "Gujarat",
+      "city": "Jamnagar",
+      "category": "Sarees",
+      "productName": "Rani Pink Gharchola Grid Gajji Silk Bandhani Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "author": "Sajedulislam25",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Surat_sarees.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/64/Surat_sarees.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "c8323db305beac13829c9fbfc1ad9cf25ac82b4a",
+      "sha256": "b2d003f4a7feb961b522edcfd4e3a2b85dc707f08199f0a642cdf7a105660c02",
+      "dHash": "0010011010100101011100100111100101111000011011000110110011111100",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0198",
+      "recordId": "regional-0425",
+      "state": "Gujarat",
+      "city": "Jamnagar",
+      "category": "Sarees",
+      "productName": "Rani Pink Lagdi Patta Gajji Silk Bandhani Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "author": "Bhuvaneshwari kandhasamy",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Silk_sarees.jpg/960px-Silk_sarees.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Silk_sarees.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "ad6845c49013113afbeb51a71eecd1ccd4bd41be",
+      "sha256": "0d658c1602e50c060e7d7941758f224f9a05ad801db18d56897b5fb5d2c33188",
+      "dHash": "1111001011001001011010010101011110010010011011000011000000011101",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0199",
+      "recordId": "regional-0426",
+      "state": "Gujarat",
+      "city": "Jamnagar",
+      "category": "Sarees",
+      "productName": "Crimson Lagdi Patta Gajji Silk Bandhani Saree",
+      "source": "Wikimedia Commons",
+      "license": "Public domain",
+      "author": "Wikimedia Commons contributor",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Homemade_Mask_Made_From_Old_Cotton_Saree_-_DPLA_-_7173e5e8461ad2216143ef24651249d7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/72/Homemade_Mask_Made_From_Old_Cotton_Saree_-_DPLA_-_7173e5e8461ad2216143ef24651249d7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "976466c92bb98d275a91a1388ce56afaae643efe",
+      "sha256": "b45374d9b916a5f77e172d936220979cc665084e64784d1657b01640ae3c208d",
+      "dHash": "0111110000100100100001001001011110000100100010001001010111011001",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0200",
+      "recordId": "regional-0427",
+      "state": "Gujarat",
+      "city": "Jamnagar",
+      "category": "Sarees",
+      "productName": "Crimson Lagdi Patta Gajji Silk Bandhani Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "author": "Bollywood Hungama",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Shriya_Saran_in_Blue_Saree.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/62/Shriya_Saran_in_Blue_Saree.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "112d41f9556d970906fdb3581e1706a29aaf6e98",
+      "sha256": "1be671fac8212bcdd067f05a889c130d11cb8476a71124f423b2d3e6070d02b4",
+      "dHash": "0001101100011111000111100001111100001111000000110000010100000011",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0201",
+      "recordId": "regional-0428",
+      "state": "Gujarat",
+      "city": "Jamnagar",
+      "category": "Sarees",
+      "productName": "Emerald Lagdi Patta Gajji Silk Bandhani Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "author": "Nuhangsubba",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Small_girl_getting_ready_in_traditional_saree_for_laxmi_festival_in_india_%28full_frame%29.jpg/960px-Small_girl_getting_ready_in_traditional_saree_for_laxmi_festival_in_india_%28full_frame%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/Small_girl_getting_ready_in_traditional_saree_for_laxmi_festival_in_india_%28full_frame%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "10dc21a7c26442a1715565707788ab504b51e488",
+      "sha256": "78bb12a0da6d7afb7dfb5127b4af4eef1cae5158dafdbbeb92fe7695319aafb3",
+      "dHash": "0101111101011110110001010110100111100001011010100100111111110001",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0202",
+      "recordId": "regional-0429",
+      "state": "Gujarat",
+      "city": "Jamnagar",
+      "category": "Sarees",
+      "productName": "Emerald Jamnagari Ekdali Gharchola Bandhani Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "author": "M A Rangani",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Sri_Lankan_bridesmaid_wearing_a_Kandyan_saree.jpg/960px-Sri_Lankan_bridesmaid_wearing_a_Kandyan_saree.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Sri_Lankan_bridesmaid_wearing_a_Kandyan_saree.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "de43269d6cfee4ebc302029439ef5018003b34a3",
+      "sha256": "c5e6ceffc08f8eeef0ed3517eacad6dec790c7f4cbe15c4af185fd1965b30b0f",
+      "dHash": "1110000011100000110010010001101001011011000100101100110011101001",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0203",
+      "recordId": "regional-0430",
+      "state": "Gujarat",
+      "city": "Jamnagar",
+      "category": "Sarees",
+      "productName": "Rani Pink Jamnagari Ekdali Gharchola Bandhani Saree",
+      "source": "Wikimedia Commons",
+      "license": "Public domain",
+      "author": "Press Information Department",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Sheikh_Hasina_presented_Muslin_saree_at_project_inauguration_ceremony_Ganabhaban_2018-11-01_%28PID-0041678%29.jpg/960px-Sheikh_Hasina_presented_Muslin_saree_at_project_inauguration_ceremony_Ganabhaban_2018-11-01_%28PID-0041678%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Sheikh_Hasina_presented_Muslin_saree_at_project_inauguration_ceremony_Ganabhaban_2018-11-01_%28PID-0041678%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "2daf2bab163785a999ba079d75be3f26ee9a3729",
+      "sha256": "10e5b2f69088bc7276bd34c51e9d6f7ec80071a11539ff00f64d0bc287eb298f",
+      "dHash": "1010011100010110101001001100011101100111011011010100110110000111",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0204",
       "recordId": "regional-0431",
       "state": "Gujarat",
       "city": "Jamnagar",
@@ -2880,7 +3424,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0173",
+      "imageId": "img-0205",
       "recordId": "regional-0432",
       "state": "Gujarat",
       "city": "Jamnagar",
@@ -2897,7 +3441,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0174",
+      "imageId": "img-0206",
       "recordId": "regional-0433",
       "state": "Gujarat",
       "city": "Jamnagar",
@@ -2914,7 +3458,41 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0175",
+      "imageId": "img-0207",
+      "recordId": "regional-0434",
+      "state": "Gujarat",
+      "city": "Jamnagar",
+      "category": "Sarees",
+      "productName": "Emerald Gharchola Grid Gharchola Bandhani Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "author": "Vijayanrajapuram",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Saree_worn_by_Indira_Gandhi_on_the_day_of_death_-_Museum_at_Delhi.jpg/960px-Saree_worn_by_Indira_Gandhi_on_the_day_of_death_-_Museum_at_Delhi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Saree_worn_by_Indira_Gandhi_on_the_day_of_death_-_Museum_at_Delhi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "bd26a5d2bef417b2e3524207f2a0878b1736364a",
+      "sha256": "0c28c426c854acca89a413f698c7c4490f663d334dba1803d2f5d645195425f0",
+      "dHash": "1000111010010010111110001111010011010100110001100100011000000110",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0208",
+      "recordId": "regional-0435",
+      "state": "Gujarat",
+      "city": "Jamnagar",
+      "category": "Sarees",
+      "productName": "Emerald Gharchola Grid Gharchola Bandhani Saree",
+      "source": "Wikimedia Commons",
+      "license": "Public domain",
+      "author": "Unknown authorUnknown author",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Women_in_Sarees.jpg/960px-Women_in_Sarees.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/68/Women_in_Sarees.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "9cfd397c0f9b7db587a9b80337da5d3919da873a",
+      "sha256": "5cbd88c45e2483a9a8a5f94801f24113105d82197a2da5d48f89df92adcb88b3",
+      "dHash": "1001010000011100010101100101001010011101100011011000110110010010",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0209",
       "recordId": "regional-0436",
       "state": "Gujarat",
       "city": "Jamnagar",
@@ -2931,7 +3509,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0176",
+      "imageId": "img-0210",
       "recordId": "regional-0437",
       "state": "Gujarat",
       "city": "Jamnagar",
@@ -2948,7 +3526,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0177",
+      "imageId": "img-0211",
       "recordId": "regional-0438",
       "state": "Gujarat",
       "city": "Jamnagar",
@@ -2965,7 +3543,245 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0178",
+      "imageId": "img-0212",
+      "recordId": "regional-0439",
+      "state": "Gujarat",
+      "city": "Jamnagar",
+      "category": "Sarees",
+      "productName": "Crimson Lagdi Patta Gharchola Bandhani Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "author": "Biswarup Ganguly",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Cotton_Sarees_-_Kolkata_2003-10-30_00527.JPG/960px-Cotton_Sarees_-_Kolkata_2003-10-30_00527.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/Cotton_Sarees_-_Kolkata_2003-10-30_00527.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "7abe8bc2beab48b55e7c96c2d1bbbce9919e22d9",
+      "sha256": "80d0e42eabfdba2a9098ebad3e083ed99e63d9a5963483ddf3ff0417298f14e6",
+      "dHash": "0001111100011111000011110000111110000111101111110011101100001111",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0213",
+      "recordId": "regional-0440",
+      "state": "Gujarat",
+      "city": "Jamnagar",
+      "category": "Sarees",
+      "productName": "Emerald Lagdi Patta Gharchola Bandhani Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "author": "Sodabottle",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/PSR_Silk_Sarees_Coimbatore.jpg/960px-PSR_Silk_Sarees_Coimbatore.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/07/PSR_Silk_Sarees_Coimbatore.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "db8a32ca5ec23c64f4017f50cda2dc2d04c27374",
+      "sha256": "abf4218149b156759e4057cc6f811efff8c7b17f3bcabba7823fbe2862d7b94e",
+      "dHash": "1000010000001110000101110001111100101111111110100110011001100110",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0214",
+      "recordId": "regional-0441",
+      "state": "Gujarat",
+      "city": "Jamnagar",
+      "category": "Sarees",
+      "productName": "Emerald Jamnagari Ekdali Panetar Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "author": "cool_spark from Bengaluru, India",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Looms_at_Rehwa_society%2C_Maheshwari_handloom_sarees_weavers_society%2C_Maheshwar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/51/Looms_at_Rehwa_society%2C_Maheshwari_handloom_sarees_weavers_society%2C_Maheshwar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "d380aad5421dd047a581131d83b2297cf23c3791",
+      "sha256": "53dc3266919dd16a86b7b88590aa9c8977c240b08c9f23c5642c8ab48848c28b",
+      "dHash": "0001111000011001110111011001100100011101000111000001110100111111",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0215",
+      "recordId": "regional-0442",
+      "state": "Gujarat",
+      "city": "Jamnagar",
+      "category": "Sarees",
+      "productName": "Rani Pink Jamnagari Ekdali Panetar Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "author": "Nagarjun Kandukuru from Bangalore, India",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Hindu_women_in_Sarees_part_of_South_African_federation_protesting_against_Apartheid_in_1955.jpg/960px-Hindu_women_in_Sarees_part_of_South_African_federation_protesting_against_Apartheid_in_1955.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Hindu_women_in_Sarees_part_of_South_African_federation_protesting_against_Apartheid_in_1955.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "01068fa094dc2cc5679be5089b7b21155e083d19",
+      "sha256": "02c45d2b01f008f3e73ae042634c12f4031be96ccc4c0ef60f8d6884ceac77f1",
+      "dHash": "0001110010010101001010100011001010110110101101101011011010101000",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0216",
+      "recordId": "regional-0443",
+      "state": "Gujarat",
+      "city": "Jamnagar",
+      "category": "Sarees",
+      "productName": "Rani Pink Jamnagari Ekdali Panetar Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "author": "Biswarup Ganguly",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Tussore_Sarees_-_Phulia_2016-11-12_1891.JPG/960px-Tussore_Sarees_-_Phulia_2016-11-12_1891.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Tussore_Sarees_-_Phulia_2016-11-12_1891.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "44e76ce7ab9631136a09332da122b1661cb331fa",
+      "sha256": "50c1fc0a7739984939b1aedb019e5916579d41639052ec56b3ad529fe5c0de78",
+      "dHash": "0000011111100011110001001000011001111110110011001101110001101010",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0217",
+      "recordId": "regional-0444",
+      "state": "Gujarat",
+      "city": "Jamnagar",
+      "category": "Sarees",
+      "productName": "Crimson Jamnagari Ekdali Panetar Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "author": "Biswarup Ganguly",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Tussore_Sarees_-_Phulia_2016-11-12_1893.JPG/960px-Tussore_Sarees_-_Phulia_2016-11-12_1893.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/40/Tussore_Sarees_-_Phulia_2016-11-12_1893.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "72ce3894dfaeec083436157dc22f2a040c3b3114",
+      "sha256": "86e2ee4da289a3eac6beaef1dcff0adcfd31595aca201331df485a08294f119e",
+      "dHash": "0000111100101111001011111101011100011101011001101100111000111000",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0218",
+      "recordId": "regional-0445",
+      "state": "Gujarat",
+      "city": "Jamnagar",
+      "category": "Sarees",
+      "productName": "Crimson Gharchola Grid Panetar Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "author": "Biswarup Ganguly",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Customers_Selecting_Tussore_Sarees_-_2_Natun_Phulia_-_Nadia_2016-11-12_1886.JPG/960px-Customers_Selecting_Tussore_Sarees_-_2_Natun_Phulia_-_Nadia_2016-11-12_1886.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Customers_Selecting_Tussore_Sarees_-_2_Natun_Phulia_-_Nadia_2016-11-12_1886.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "e2ae07374ca5416d91f9b70f38b1675d1b97f186",
+      "sha256": "34ba96288ecf9a5d956346b7b0a1ebf485207339fc0216ba4c53b357b8c1c580",
+      "dHash": "1100011011001110010100100110110001010101100101111001011110011111",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0219",
+      "recordId": "regional-0446",
+      "state": "Gujarat",
+      "city": "Jamnagar",
+      "category": "Sarees",
+      "productName": "Emerald Gharchola Grid Panetar Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "author": "Biswarup Ganguly",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Customers_Selecting_Tussore_Sarees_-_2_Natun_Phulia_-_Nadia_2016-11-12_1887.JPG/960px-Customers_Selecting_Tussore_Sarees_-_2_Natun_Phulia_-_Nadia_2016-11-12_1887.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/40/Customers_Selecting_Tussore_Sarees_-_2_Natun_Phulia_-_Nadia_2016-11-12_1887.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "774fb9afa107e77e666bc5960d25d1553d44dc1d",
+      "sha256": "979f79fa1aabb120410dcf2b90ba3f4674b57b9a0f4e43a903b02fa821caa5ec",
+      "dHash": "0001000100010001001100110010011100101111001011100001011101000111",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0220",
+      "recordId": "regional-0447",
+      "state": "Gujarat",
+      "city": "Jamnagar",
+      "category": "Sarees",
+      "productName": "Emerald Gharchola Grid Panetar Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "author": "Biswarup Ganguly",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Customers_Selecting_Tussore_Sarees_-_2_Natun_Phulia_-_Nadia_2016-11-12_1888.JPG/960px-Customers_Selecting_Tussore_Sarees_-_2_Natun_Phulia_-_Nadia_2016-11-12_1888.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Customers_Selecting_Tussore_Sarees_-_2_Natun_Phulia_-_Nadia_2016-11-12_1888.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "d5458c6c29adaa8c345b04abc43e16dbcb30ae94",
+      "sha256": "46a2b0bbb43e60d34cb035f1329d46a4c01f11603e70eb98303ade1ab0e86ce9",
+      "dHash": "1011000100010011001101100000011100000110010001100100011111010111",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0221",
+      "recordId": "regional-0448",
+      "state": "Gujarat",
+      "city": "Jamnagar",
+      "category": "Sarees",
+      "productName": "Rani Pink Gharchola Grid Panetar Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "author": "Sgayensrci",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Devotees_drying_up_their_sarees_after_a_holy_dip_at_Gangasagar.jpg/960px-Devotees_drying_up_their_sarees_after_a_holy_dip_at_Gangasagar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Devotees_drying_up_their_sarees_after_a_holy_dip_at_Gangasagar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "a6e0d1519498a47b77f940d838261cdd1e67d394",
+      "sha256": "b17317fe7e9d0d2757cda1de95c1e3e2f56c35e3cea1c6d7b5b159cd201ff0a5",
+      "dHash": "1000000010001010100011001000100110011011100101101000011110001111",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0222",
+      "recordId": "regional-0449",
+      "state": "Gujarat",
+      "city": "Jamnagar",
+      "category": "Sarees",
+      "productName": "Rani Pink Lagdi Patta Panetar Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC0",
+      "author": "Alaksandarjesusgene",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Tindivanam_Mayana_Kollai_2025_-_Kids_dressed_in_sarees.jpg/960px-Tindivanam_Mayana_Kollai_2025_-_Kids_dressed_in_sarees.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Tindivanam_Mayana_Kollai_2025_-_Kids_dressed_in_sarees.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "5400e2dd4ab78534010bba408f8acaf85635b2ef",
+      "sha256": "04d52f392b2c2114acb8bb1ca61b258f02a067858b3dced6b822b40f43abd2e9",
+      "dHash": "0011001000010011001011100101010010110010110100001100100010001100",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0223",
+      "recordId": "regional-0450",
+      "state": "Gujarat",
+      "city": "Jamnagar",
+      "category": "Sarees",
+      "productName": "Crimson Lagdi Patta Panetar Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "author": "Yakshitha",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Saree_offered_from_groom%27s_side_to_bride_during_ghost_marriage_ceremony.jpg/960px-Saree_offered_from_groom%27s_side_to_bride_during_ghost_marriage_ceremony.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Saree_offered_from_groom%27s_side_to_bride_during_ghost_marriage_ceremony.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "7b917720f083622cddc68e382ed4208315b7774b",
+      "sha256": "63e2920c98f878c4da15863be0df0f0a4f442ada8f6dd6076d72b9ccba888386",
+      "dHash": "0001111101001111100011001010110010001100100001000100011100110111",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0224",
+      "recordId": "regional-0451",
+      "state": "Gujarat",
+      "city": "Jamnagar",
+      "category": "Sarees",
+      "productName": "Crimson Lagdi Patta Panetar Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "author": "Yakshitha",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Saree_and_Mangalsutra_offered_from_groom%27s_side_to_bride_during_ghost_marriage_ceremony.jpg/960px-Saree_and_Mangalsutra_offered_from_groom%27s_side_to_bride_during_ghost_marriage_ceremony.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Saree_and_Mangalsutra_offered_from_groom%27s_side_to_bride_during_ghost_marriage_ceremony.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "928d865472d0773dc6d326fd255a22f384f0b091",
+      "sha256": "48eb56f9c0d1ce7a58fe5e4e4858e21b14a1eb547b2fab7d4d17ebc70b877167",
+      "dHash": "0000110001001100100110011101010110010101110011001100111011000011",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0225",
+      "recordId": "regional-0452",
+      "state": "Gujarat",
+      "city": "Jamnagar",
+      "category": "Sarees",
+      "productName": "Emerald Lagdi Patta Panetar Saree",
+      "source": "Wikimedia Commons",
+      "license": "Public domain",
+      "author": "Press Information Department",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/2018-11-01_State_Minister_Mirza_Azam_presents_Prime_Minister_Sheikh_Hasina_with_muslin_saree_gift_%28PID-0041679%29.jpg/960px-2018-11-01_State_Minister_Mirza_Azam_presents_Prime_Minister_Sheikh_Hasina_with_muslin_saree_gift_%28PID-0041679%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/2018-11-01_State_Minister_Mirza_Azam_presents_Prime_Minister_Sheikh_Hasina_with_muslin_saree_gift_%28PID-0041679%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "d915bdce43c0d7c33c3ec0ca48bbec74072d07fe",
+      "sha256": "2c7b7d5103ee0446a1fb156ac9dba61416ac39085abca671435f607ebb08ff98",
+      "dHash": "0011100110101011101001011010110111101001010010010001100110011001",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0226",
       "recordId": "regional-0505",
       "state": "Uttar Pradesh",
       "city": "Varanasi",
@@ -2982,7 +3798,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0179",
+      "imageId": "img-0227",
       "recordId": "regional-0506",
       "state": "Uttar Pradesh",
       "city": "Varanasi",
@@ -2999,7 +3815,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0180",
+      "imageId": "img-0228",
       "recordId": "regional-0507",
       "state": "Uttar Pradesh",
       "city": "Varanasi",
@@ -3016,7 +3832,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0181",
+      "imageId": "img-0229",
       "recordId": "regional-0508",
       "state": "Uttar Pradesh",
       "city": "Varanasi",
@@ -3033,7 +3849,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0182",
+      "imageId": "img-0230",
       "recordId": "regional-0509",
       "state": "Uttar Pradesh",
       "city": "Varanasi",
@@ -3050,7 +3866,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0183",
+      "imageId": "img-0231",
       "recordId": "regional-0510",
       "state": "Uttar Pradesh",
       "city": "Varanasi",
@@ -3067,7 +3883,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0184",
+      "imageId": "img-0232",
       "recordId": "regional-0511",
       "state": "Uttar Pradesh",
       "city": "Varanasi",
@@ -3084,7 +3900,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0185",
+      "imageId": "img-0233",
       "recordId": "regional-0512",
       "state": "Uttar Pradesh",
       "city": "Varanasi",
@@ -3101,7 +3917,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0186",
+      "imageId": "img-0234",
       "recordId": "regional-0513",
       "state": "Uttar Pradesh",
       "city": "Varanasi",
@@ -3118,7 +3934,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0187",
+      "imageId": "img-0235",
       "recordId": "regional-0514",
       "state": "Uttar Pradesh",
       "city": "Varanasi",
@@ -3135,7 +3951,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0188",
+      "imageId": "img-0236",
       "recordId": "regional-0515",
       "state": "Uttar Pradesh",
       "city": "Varanasi",
@@ -3152,7 +3968,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0189",
+      "imageId": "img-0237",
       "recordId": "regional-0516",
       "state": "Uttar Pradesh",
       "city": "Varanasi",
@@ -3169,7 +3985,24 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0190",
+      "imageId": "img-0238",
+      "recordId": "regional-0517",
+      "state": "Uttar Pradesh",
+      "city": "Varanasi",
+      "category": "Sarees",
+      "productName": "Crimson Meenakari Pallu Jangla Brocade Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "author": "Sangramgovardhane",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/A_Pilgrim_lady_proudly_wearing_her_vibrant_red_saree_and_seating_at_the_Rajmata_Ahilyabai_Holkar_Ghat%2C_Varanasi%2C_Uttar_Pradesh.jpg/960px-A_Pilgrim_lady_proudly_wearing_her_vibrant_red_saree_and_seating_at_the_Rajmata_Ahilyabai_Holkar_Ghat%2C_Varanasi%2C_Uttar_Pradesh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/93/A_Pilgrim_lady_proudly_wearing_her_vibrant_red_saree_and_seating_at_the_Rajmata_Ahilyabai_Holkar_Ghat%2C_Varanasi%2C_Uttar_Pradesh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "bd6de0c5bf585d0c262e671c2c8eaa7930386d50",
+      "sha256": "ebd65b0391d7b798d89054461881c3f239f9b1c599ae945cd36f8884a0862544",
+      "dHash": "1110111101111111010011110010001001001110010111101000011001110000",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0239",
       "recordId": "regional-0518",
       "state": "Uttar Pradesh",
       "city": "Varanasi",
@@ -3186,7 +4019,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0191",
+      "imageId": "img-0240",
       "recordId": "regional-0519",
       "state": "Uttar Pradesh",
       "city": "Varanasi",
@@ -3203,7 +4036,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0192",
+      "imageId": "img-0241",
       "recordId": "regional-0520",
       "state": "Uttar Pradesh",
       "city": "Varanasi",
@@ -3220,7 +4053,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0193",
+      "imageId": "img-0242",
       "recordId": "regional-0521",
       "state": "Uttar Pradesh",
       "city": "Varanasi",
@@ -3237,7 +4070,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0194",
+      "imageId": "img-0243",
       "recordId": "regional-0522",
       "state": "Uttar Pradesh",
       "city": "Varanasi",
@@ -3254,7 +4087,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0195",
+      "imageId": "img-0244",
       "recordId": "regional-0523",
       "state": "Uttar Pradesh",
       "city": "Varanasi",
@@ -3271,7 +4104,24 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0196",
+      "imageId": "img-0245",
+      "recordId": "regional-0524",
+      "state": "Uttar Pradesh",
+      "city": "Varanasi",
+      "category": "Sarees",
+      "productName": "Emerald Kadwa Floral Tanchoi Silk Saree",
+      "source": "Wikimedia Commons",
+      "license": "Public domain",
+      "author": "Press Information Department",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/2023-07-17_Prime_Minister_Sheikh_Hasina_observes_handicrafts_from_banana_fiber_and_Kalabati_saree_at_office_%28PID-0014837%29.jpg/960px-2023-07-17_Prime_Minister_Sheikh_Hasina_observes_handicrafts_from_banana_fiber_and_Kalabati_saree_at_office_%28PID-0014837%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/40/2023-07-17_Prime_Minister_Sheikh_Hasina_observes_handicrafts_from_banana_fiber_and_Kalabati_saree_at_office_%28PID-0014837%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "57afe74a1d89589da98d698d05cb1ffd1f3e0f72",
+      "sha256": "5735dbf00e90504bc90a7551329f60e6f11b6fbd09feb8ee62f07cec3205607a",
+      "dHash": "1001111010011010101110010101000110010101001101010111001101111001",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0246",
       "recordId": "regional-0525",
       "state": "Uttar Pradesh",
       "city": "Varanasi",
@@ -3288,7 +4138,41 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0197",
+      "imageId": "img-0247",
+      "recordId": "regional-0526",
+      "state": "Uttar Pradesh",
+      "city": "Varanasi",
+      "category": "Sarees",
+      "productName": "Rani Pink Meenakari Pallu Tanchoi Silk Saree",
+      "source": "Wikimedia Commons",
+      "license": "Public domain",
+      "author": "Press Information Department",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Sheikh_Hasina_observing_handicrafts_and_Kalabati_sarees_2023-07-17_%28PID-0014835%29.jpg/960px-Sheikh_Hasina_observing_handicrafts_and_Kalabati_sarees_2023-07-17_%28PID-0014835%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Sheikh_Hasina_observing_handicrafts_and_Kalabati_sarees_2023-07-17_%28PID-0014835%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "2efefcadf6f3b43d65d72c611697c5042fc6dd5c",
+      "sha256": "e10438440b9b75fdac93888d2eb4b55dcd9d707d17124c698bf5abe1de57c5e8",
+      "dHash": "1001110010001110100101100110010001100110101011100111100101101001",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0248",
+      "recordId": "regional-0527",
+      "state": "Uttar Pradesh",
+      "city": "Varanasi",
+      "category": "Sarees",
+      "productName": "Rani Pink Meenakari Pallu Tanchoi Silk Saree",
+      "source": "Wikimedia Commons",
+      "license": "Public domain",
+      "author": "Press Information Department",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Sheikh_Hasina_Observes_Handicrafts_and_Kalabati_Sarees_2023-07-17_%28PID-0014833%29.jpg/960px-Sheikh_Hasina_Observes_Handicrafts_and_Kalabati_Sarees_2023-07-17_%28PID-0014833%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/08/Sheikh_Hasina_Observes_Handicrafts_and_Kalabati_Sarees_2023-07-17_%28PID-0014833%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "0471a6c9970a10e3410b65b24330ec63269fbde1",
+      "sha256": "2c4e84903329e7de25a0b74d207b260ef7af65e06d5183afcc1480f128aa16e3",
+      "dHash": "1001111110011101101111010111001001110110011111100011101000111110",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0249",
       "recordId": "regional-0528",
       "state": "Uttar Pradesh",
       "city": "Varanasi",
@@ -3305,7 +4189,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0198",
+      "imageId": "img-0250",
       "recordId": "regional-0545",
       "state": "West Bengal",
       "city": "Shantipur",
@@ -3322,7 +4206,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0199",
+      "imageId": "img-0251",
       "recordId": "regional-0546",
       "state": "West Bengal",
       "city": "Shantipur",
@@ -3339,7 +4223,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0200",
+      "imageId": "img-0252",
       "recordId": "regional-0547",
       "state": "West Bengal",
       "city": "Shantipur",
@@ -3356,7 +4240,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0201",
+      "imageId": "img-0253",
       "recordId": "regional-0548",
       "state": "West Bengal",
       "city": "Shantipur",
@@ -3373,7 +4257,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0202",
+      "imageId": "img-0254",
       "recordId": "regional-0549",
       "state": "West Bengal",
       "city": "Shantipur",
@@ -3390,7 +4274,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0203",
+      "imageId": "img-0255",
       "recordId": "regional-0550",
       "state": "West Bengal",
       "city": "Shantipur",
@@ -3407,7 +4291,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0204",
+      "imageId": "img-0256",
       "recordId": "regional-0551",
       "state": "West Bengal",
       "city": "Shantipur",
@@ -3424,7 +4308,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0205",
+      "imageId": "img-0257",
       "recordId": "regional-0552",
       "state": "West Bengal",
       "city": "Shantipur",
@@ -3441,7 +4325,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0206",
+      "imageId": "img-0258",
       "recordId": "regional-0553",
       "state": "West Bengal",
       "city": "Shantipur",
@@ -3458,7 +4342,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0207",
+      "imageId": "img-0259",
       "recordId": "regional-0554",
       "state": "West Bengal",
       "city": "Shantipur",
@@ -3475,7 +4359,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0208",
+      "imageId": "img-0260",
       "recordId": "regional-0555",
       "state": "West Bengal",
       "city": "Shantipur",
@@ -3492,7 +4376,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0209",
+      "imageId": "img-0261",
       "recordId": "regional-0556",
       "state": "West Bengal",
       "city": "Shantipur",
@@ -3509,7 +4393,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0210",
+      "imageId": "img-0262",
       "recordId": "regional-0557",
       "state": "West Bengal",
       "city": "Shantipur",
@@ -3526,7 +4410,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0211",
+      "imageId": "img-0263",
       "recordId": "regional-0558",
       "state": "West Bengal",
       "city": "Shantipur",
@@ -3543,7 +4427,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0212",
+      "imageId": "img-0264",
       "recordId": "regional-0559",
       "state": "West Bengal",
       "city": "Shantipur",
@@ -3560,7 +4444,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0213",
+      "imageId": "img-0265",
       "recordId": "regional-0560",
       "state": "West Bengal",
       "city": "Shantipur",
@@ -3577,7 +4461,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0214",
+      "imageId": "img-0266",
       "recordId": "regional-0561",
       "state": "West Bengal",
       "city": "Shantipur",
@@ -3594,7 +4478,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0215",
+      "imageId": "img-0267",
       "recordId": "regional-0562",
       "state": "West Bengal",
       "city": "Shantipur",
@@ -3611,7 +4495,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0216",
+      "imageId": "img-0268",
       "recordId": "regional-0563",
       "state": "West Bengal",
       "city": "Shantipur",
@@ -3628,7 +4512,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0217",
+      "imageId": "img-0269",
       "recordId": "regional-0564",
       "state": "West Bengal",
       "city": "Shantipur",
@@ -3645,7 +4529,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0218",
+      "imageId": "img-0270",
       "recordId": "regional-0565",
       "state": "West Bengal",
       "city": "Shantipur",
@@ -3662,7 +4546,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0219",
+      "imageId": "img-0271",
       "recordId": "regional-0566",
       "state": "West Bengal",
       "city": "Shantipur",
@@ -3679,7 +4563,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0220",
+      "imageId": "img-0272",
       "recordId": "regional-0567",
       "state": "West Bengal",
       "city": "Shantipur",
@@ -3696,7 +4580,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0221",
+      "imageId": "img-0273",
       "recordId": "regional-0568",
       "state": "West Bengal",
       "city": "Shantipur",
@@ -3713,7 +4597,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0222",
+      "imageId": "img-0274",
       "recordId": "regional-0569",
       "state": "Tamil Nadu",
       "city": "Kanchipuram",
@@ -3730,7 +4614,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0223",
+      "imageId": "img-0275",
       "recordId": "regional-0570",
       "state": "Tamil Nadu",
       "city": "Kanchipuram",
@@ -3747,7 +4631,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0224",
+      "imageId": "img-0276",
       "recordId": "regional-0571",
       "state": "Tamil Nadu",
       "city": "Kanchipuram",
@@ -3764,7 +4648,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0225",
+      "imageId": "img-0277",
       "recordId": "regional-0572",
       "state": "Tamil Nadu",
       "city": "Kanchipuram",
@@ -3781,7 +4665,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0226",
+      "imageId": "img-0278",
       "recordId": "regional-0573",
       "state": "Tamil Nadu",
       "city": "Kanchipuram",
@@ -3798,7 +4682,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0227",
+      "imageId": "img-0279",
       "recordId": "regional-0574",
       "state": "Tamil Nadu",
       "city": "Kanchipuram",
@@ -3815,7 +4699,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0228",
+      "imageId": "img-0280",
       "recordId": "regional-0575",
       "state": "Tamil Nadu",
       "city": "Kanchipuram",
@@ -3832,7 +4716,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0229",
+      "imageId": "img-0281",
       "recordId": "regional-0576",
       "state": "Tamil Nadu",
       "city": "Kanchipuram",
@@ -3849,7 +4733,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0230",
+      "imageId": "img-0282",
       "recordId": "regional-0577",
       "state": "Tamil Nadu",
       "city": "Kanchipuram",
@@ -3866,7 +4750,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0231",
+      "imageId": "img-0283",
       "recordId": "regional-0578",
       "state": "Tamil Nadu",
       "city": "Kanchipuram",
@@ -3883,7 +4767,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0232",
+      "imageId": "img-0284",
       "recordId": "regional-0579",
       "state": "Tamil Nadu",
       "city": "Kanchipuram",
@@ -3900,7 +4784,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0233",
+      "imageId": "img-0285",
       "recordId": "regional-0580",
       "state": "Tamil Nadu",
       "city": "Kanchipuram",
@@ -3917,7 +4801,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0234",
+      "imageId": "img-0286",
       "recordId": "regional-0581",
       "state": "Tamil Nadu",
       "city": "Kanchipuram",
@@ -3934,7 +4818,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0235",
+      "imageId": "img-0287",
       "recordId": "regional-0582",
       "state": "Tamil Nadu",
       "city": "Kanchipuram",
@@ -3951,7 +4835,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0236",
+      "imageId": "img-0288",
       "recordId": "regional-0583",
       "state": "Tamil Nadu",
       "city": "Kanchipuram",
@@ -3968,7 +4852,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0237",
+      "imageId": "img-0289",
       "recordId": "regional-0584",
       "state": "Tamil Nadu",
       "city": "Kanchipuram",
@@ -3985,7 +4869,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0238",
+      "imageId": "img-0290",
       "recordId": "regional-0585",
       "state": "Tamil Nadu",
       "city": "Kanchipuram",
@@ -4002,7 +4886,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0239",
+      "imageId": "img-0291",
       "recordId": "regional-0586",
       "state": "Tamil Nadu",
       "city": "Kanchipuram",
@@ -4019,7 +4903,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0240",
+      "imageId": "img-0292",
       "recordId": "regional-0587",
       "state": "Tamil Nadu",
       "city": "Kanchipuram",
@@ -4036,7 +4920,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0241",
+      "imageId": "img-0293",
       "recordId": "regional-0588",
       "state": "Tamil Nadu",
       "city": "Kanchipuram",
@@ -4053,7 +4937,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0242",
+      "imageId": "img-0294",
       "recordId": "regional-0589",
       "state": "Tamil Nadu",
       "city": "Kanchipuram",
@@ -4070,7 +4954,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0243",
+      "imageId": "img-0295",
       "recordId": "regional-0590",
       "state": "Tamil Nadu",
       "city": "Kanchipuram",
@@ -4087,7 +4971,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0244",
+      "imageId": "img-0296",
       "recordId": "regional-0591",
       "state": "Tamil Nadu",
       "city": "Kanchipuram",
@@ -4104,7 +4988,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0245",
+      "imageId": "img-0297",
       "recordId": "regional-0592",
       "state": "Tamil Nadu",
       "city": "Kanchipuram",
@@ -4121,7 +5005,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0246",
+      "imageId": "img-0298",
       "recordId": "regional-0593",
       "state": "Maharashtra",
       "city": "Yeola",
@@ -4138,7 +5022,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0247",
+      "imageId": "img-0299",
       "recordId": "regional-0594",
       "state": "Maharashtra",
       "city": "Yeola",
@@ -4155,7 +5039,24 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0248",
+      "imageId": "img-0300",
+      "recordId": "regional-0595",
+      "state": "Maharashtra",
+      "city": "Yeola",
+      "category": "Sarees",
+      "productName": "Crimson Muniya Parrot Paithani Silk Saree",
+      "source": "Wikimedia Commons",
+      "license": "Public domain",
+      "author": "Press Information Department",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/2024-02-11_Industry_Minister_Nurul_Majid_Mahmud_Humayun_hands_over_GI_certificates_for_Tangail_Saree%2C_Amrita_Sagar_Banana%2C_and_Roshogolla_to_Prime_Minister_Sheikh_Hasina_%28PID-0010762%29.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/24/2024-02-11_Industry_Minister_Nurul_Majid_Mahmud_Humayun_hands_over_GI_certificates_for_Tangail_Saree%2C_Amrita_Sagar_Banana%2C_and_Roshogolla_to_Prime_Minister_Sheikh_Hasina_%28PID-0010762%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "d98b5b78dea02096daa4663a69336969a12609f7",
+      "sha256": "dd3a587a62ad207e0e5a24a896a33044abce8c4c0ea3c6e63eb3110efe84b330",
+      "dHash": "0010110010100100101001000101010100011111100111101001111011001010",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0301",
       "recordId": "regional-0596",
       "state": "Maharashtra",
       "city": "Yeola",
@@ -4172,7 +5073,24 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0249",
+      "imageId": "img-0302",
+      "recordId": "regional-0597",
+      "state": "Maharashtra",
+      "city": "Yeola",
+      "category": "Sarees",
+      "productName": "Emerald Narali Border Paithani Silk Saree",
+      "source": "Wikimedia Commons",
+      "license": "Public domain",
+      "author": "Press Information Department",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/2024-02-11_Nurul_Majid_Mahmud_Humayun_presents_GI_Certificates_for_Tangail_Saree%2C_Narsingdi_Amritasagar_Banana%2C_and_Gopalganj_Roshogolla_to_Sheikh_Hasina_%28PID-0010761%29.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/be/2024-02-11_Nurul_Majid_Mahmud_Humayun_presents_GI_Certificates_for_Tangail_Saree%2C_Narsingdi_Amritasagar_Banana%2C_and_Gopalganj_Roshogolla_to_Sheikh_Hasina_%28PID-0010761%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "d1fc61a4b0567802c07b83d2bf9f2412cedb18f9",
+      "sha256": "d0bb9189a70ce57fa3be9235f58d8ccf3b4f3afc8fd60f96a488ec19afefc84b",
+      "dHash": "1111001111010001111001010110010101100011011000100110001001100011",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0303",
       "recordId": "regional-0598",
       "state": "Maharashtra",
       "city": "Yeola",
@@ -4189,7 +5107,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0250",
+      "imageId": "img-0304",
       "recordId": "regional-0599",
       "state": "Maharashtra",
       "city": "Yeola",
@@ -4206,7 +5124,24 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0251",
+      "imageId": "img-0305",
+      "recordId": "regional-0600",
+      "state": "Maharashtra",
+      "city": "Yeola",
+      "category": "Sarees",
+      "productName": "Crimson Narali Border Paithani Silk Saree",
+      "source": "Wikimedia Commons",
+      "license": "Public domain",
+      "author": "Press Information Department",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Distribution_of_sarees_to_underprivileged_people_at_Manikganj_Deputy_Commissioner_conference_room%2C_2026-10-19.jpg/960px-Distribution_of_sarees_to_underprivileged_people_at_Manikganj_Deputy_Commissioner_conference_room%2C_2026-10-19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Distribution_of_sarees_to_underprivileged_people_at_Manikganj_Deputy_Commissioner_conference_room%2C_2026-10-19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "0b5e58e0d8d18f07d468bbb1e0f738d0ad97c9c0",
+      "sha256": "dda26767422714729982d592ecbca42f33cc7b0ff731dc4de1d824fb4c04c7ba",
+      "dHash": "1100000000010000100100010101000100100011001100010010000000010001",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0306",
       "recordId": "regional-0601",
       "state": "Maharashtra",
       "city": "Yeola",
@@ -4223,7 +5158,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0252",
+      "imageId": "img-0307",
       "recordId": "regional-0602",
       "state": "Maharashtra",
       "city": "Yeola",
@@ -4240,7 +5175,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0253",
+      "imageId": "img-0308",
       "recordId": "regional-0603",
       "state": "Maharashtra",
       "city": "Yeola",
@@ -4257,7 +5192,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0254",
+      "imageId": "img-0309",
       "recordId": "regional-0604",
       "state": "Maharashtra",
       "city": "Yeola",
@@ -4274,7 +5209,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0255",
+      "imageId": "img-0310",
       "recordId": "regional-0605",
       "state": "Maharashtra",
       "city": "Yeola",
@@ -4291,7 +5226,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0256",
+      "imageId": "img-0311",
       "recordId": "regional-0606",
       "state": "Maharashtra",
       "city": "Yeola",
@@ -4308,7 +5243,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0257",
+      "imageId": "img-0312",
       "recordId": "regional-0607",
       "state": "Maharashtra",
       "city": "Yeola",
@@ -4325,7 +5260,24 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0258",
+      "imageId": "img-0313",
+      "recordId": "regional-0608",
+      "state": "Maharashtra",
+      "city": "Yeola",
+      "category": "Sarees",
+      "productName": "Emerald Narali Border Nauvari Drape Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "author": "Original uploader was Hullie at nl.wikipedia\n\n(Original text : Hullie)",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Indonesie_Ciater_Sari_Ater.JPG/960px-Indonesie_Ciater_Sari_Ater.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/34/Indonesie_Ciater_Sari_Ater.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "c67d22762181934d72862085ad993778de1474f4",
+      "sha256": "9cafb6f6ee24ce6b5616edde04bbcdcf20b852625ca8b0b6ba903ad2565dedfe",
+      "dHash": "0011001100001011001010110010001100100011000011100001110000000010",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0314",
       "recordId": "regional-0609",
       "state": "Andhra Pradesh",
       "city": "Mangalagiri",
@@ -4342,7 +5294,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0259",
+      "imageId": "img-0315",
       "recordId": "regional-0610",
       "state": "Andhra Pradesh",
       "city": "Mangalagiri",
@@ -4359,7 +5311,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0260",
+      "imageId": "img-0316",
       "recordId": "regional-0611",
       "state": "Andhra Pradesh",
       "city": "Uppada",
@@ -4376,7 +5328,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0261",
+      "imageId": "img-0317",
       "recordId": "regional-0612",
       "state": "Andhra Pradesh",
       "city": "Uppada",
@@ -4393,7 +5345,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0262",
+      "imageId": "img-0318",
       "recordId": "regional-0615",
       "state": "Assam",
       "city": "Sualkuchi",
@@ -4410,7 +5362,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0263",
+      "imageId": "img-0319",
       "recordId": "regional-0616",
       "state": "Assam",
       "city": "Sualkuchi",
@@ -4427,7 +5379,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0264",
+      "imageId": "img-0320",
       "recordId": "regional-0617",
       "state": "Assam",
       "city": "Kokrajhar",
@@ -4444,7 +5396,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0265",
+      "imageId": "img-0321",
       "recordId": "regional-0618",
       "state": "Assam",
       "city": "Kokrajhar",
@@ -4461,7 +5413,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0266",
+      "imageId": "img-0322",
       "recordId": "regional-0619",
       "state": "Bihar",
       "city": "Bhagalpur",
@@ -4478,7 +5430,228 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0267",
+      "imageId": "img-0323",
+      "recordId": "regional-0620",
+      "state": "Bihar",
+      "city": "Bhagalpur",
+      "category": "Sarees",
+      "productName": "Ivory Mithila Lotus Bhagalpuri Tussar Silk Saree",
+      "source": "Wikimedia Commons",
+      "license": "Public domain",
+      "author": "User: (WT-shared) Backpackersfreak at  wts wikivoyage",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Menara_Taming_Sari.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Menara_Taming_Sari.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "43582c97029f5a6183c2f2161aee068008e062d2",
+      "sha256": "15d66c6ab895bcf59fe3c0d3727cb8297f126a770ebc3d1da18f90a8ee733f10",
+      "dHash": "0000101000001000001011010100111000001100100011000010110110101101",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0324",
+      "recordId": "regional-0621",
+      "state": "Chhattisgarh",
+      "city": "Champa",
+      "category": "Sarees",
+      "productName": "Emerald Temple Kumbh Champa Kosa Silk Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC0",
+      "author": "Wikimedia Commons contributor",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Sari_Border_MET_wb-49.32.94.jpeg/960px-Sari_Border_MET_wb-49.32.94.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Sari_Border_MET_wb-49.32.94.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "0fc27f40b87169950d5daff48603ed8fb7462f5b",
+      "sha256": "8dab093da85b1d5af9039faa137e6f4462daa444b37b9e4f4d2900ca9daad0e9",
+      "dHash": "1110000010011010100001101001011010010110100110001001011010000010",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0325",
+      "recordId": "regional-0622",
+      "state": "Chhattisgarh",
+      "city": "Champa",
+      "category": "Sarees",
+      "productName": "Peacock Blue Temple Kumbh Champa Kosa Silk Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "author": "JThomas",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/The_Blue_Sari%2C_St_Osyth_Heath_-_geograph.org.uk_-_5384641.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b8/The_Blue_Sari%2C_St_Osyth_Heath_-_geograph.org.uk_-_5384641.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "4a7a9b31b55915f9eb3b37f1c6c5279609c302f7",
+      "sha256": "af0773f3177e032ab179c341d4db28b33178f4b36adec90d2ee35b70bf13c94f",
+      "dHash": "0000000100000001010010011110000111000001010000001100001000000001",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0326",
+      "recordId": "regional-0623",
+      "state": "Goa",
+      "city": "Panaji",
+      "category": "Sarees",
+      "productName": "Rani Pink Red-White Check Kunbi Checked Cotton Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "author": "JThomas",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Sign_for_the_Blue_Sari%2C_St_Osyth_Heath_-_geograph.org.uk_-_5384643.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Sign_for_the_Blue_Sari%2C_St_Osyth_Heath_-_geograph.org.uk_-_5384643.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "b2ff659f261fc85fb458de63d5196a7a5a18817f",
+      "sha256": "5caa752de7a513d9c006f7c4d882c6bee7c88bc22bf719386f3790ee45968390",
+      "dHash": "1011011110101001101001111001011110010011100100111010000111110111",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0327",
+      "recordId": "regional-0624",
+      "state": "Goa",
+      "city": "Panaji",
+      "category": "Sarees",
+      "productName": "Saffron Red-White Check Kunbi Checked Cotton Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "author": "Evelyn Simak",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/40_Cowgate_-_Sari_Shop_-_geograph.org.uk_-_5930901.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/af/40_Cowgate_-_Sari_Shop_-_geograph.org.uk_-_5930901.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "dfa42aae4b1bd58711915bb363fd4374bf632a19",
+      "sha256": "e05e22141edfa02952a40affe11e080ab18bbb438254ded9cc7e79f8d8e64944",
+      "dHash": "0001011100101111000100110001011100010101000101110000111000001111",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0328",
+      "recordId": "regional-0627",
+      "state": "Jharkhand",
+      "city": "Ranchi",
+      "category": "Sarees",
+      "productName": "Emerald Sohrai Motif Kuchai Organic Tussar Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC0",
+      "author": "Marcxosm",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/%C3%89glise_Saint-Pierre%2C_Sari%2C_Corsica%2C_2013.jpg/960px-%C3%89glise_Saint-Pierre%2C_Sari%2C_Corsica%2C_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e4/%C3%89glise_Saint-Pierre%2C_Sari%2C_Corsica%2C_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "7564574d321ad33280cc797cc9748f5b73efa9f6",
+      "sha256": "09c7ed50a65b99dd8e7dc0ae64407109b53474730ef5f684eb19a994fe0cc8d3",
+      "dHash": "1000000110110001110000011100100111001101111010001110000000010101",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0329",
+      "recordId": "regional-0628",
+      "state": "Jharkhand",
+      "city": "Ranchi",
+      "category": "Sarees",
+      "productName": "Peacock Blue Sohrai Motif Kuchai Organic Tussar Saree",
+      "source": "Wikimedia Commons",
+      "license": "Public domain",
+      "author": "KPU RI",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/DILLAH_HIKMAH_SARI_-_Cabup_Tanjung_Jabung_Timur_2024.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9c/DILLAH_HIKMAH_SARI_-_Cabup_Tanjung_Jabung_Timur_2024.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "8583c6cae2a8556832536745b60eac1078ffa3f0",
+      "sha256": "98d76b9d9238814a444e4ac7df825424151f21ef9f003b06119cc70282b516a3",
+      "dHash": "0011000001100100011011001100110011001100011011011000111110001111",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0330",
+      "recordId": "regional-0629",
+      "state": "Karnataka",
+      "city": "Mysuru",
+      "category": "Sarees",
+      "productName": "Rani Pink Gold Zari Kasab Mysore Crepe Silk Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC0",
+      "author": "Deepak-nsk",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Gumuling_Well%2C_Taman_Sari_%28Yogyakarta%29.jpg/960px-Gumuling_Well%2C_Taman_Sari_%28Yogyakarta%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Gumuling_Well%2C_Taman_Sari_%28Yogyakarta%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "155753912a7a2bf0c11412bd4933000f1d3ef49c",
+      "sha256": "8fb7987947a0bda8e44631583b53f098bb1b6d5ed080adf3a00d057fc66c025d",
+      "dHash": "0110011010010111000011110001001100001111100001100000011110011110",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0331",
+      "recordId": "regional-0630",
+      "state": "Karnataka",
+      "city": "Mysuru",
+      "category": "Sarees",
+      "productName": "Saffron Gold Zari Kasab Mysore Crepe Silk Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "author": "Dare2Leap",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Tanah_Lot_canang_sari_offering.jpg/960px-Tanah_Lot_canang_sari_offering.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Tanah_Lot_canang_sari_offering.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "678229b7aa5d19be527ec2a863c5ce5794309f0f",
+      "sha256": "891eb65e248749e2cd34afd9168def9c03d386fb33f02967449873bac3163fe9",
+      "dHash": "0001001000010000100100001001101011100010011100100110101000111001",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0332",
+      "recordId": "regional-0631",
+      "state": "Karnataka",
+      "city": "Ilkal",
+      "category": "Sarees",
+      "productName": "Crimson Tope Teni Temple Ilkal Kasuti Border Saree",
+      "source": "Wikimedia Commons",
+      "license": "Public domain",
+      "author": "Bronisława Janowska",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Bronis%C5%82awa_Rychter-Janowska_-_Portret_Ady_Sari.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Bronis%C5%82awa_Rychter-Janowska_-_Portret_Ady_Sari.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "9c9544e35d8afb4ee1219dcd2945bca2ac33e1b9",
+      "sha256": "9614620f96fe9cab80b6a227c1b3bb68907c81b5903e35ce0e73ff1e30e7a3bb",
+      "dHash": "1110010011001010110001101100010011100011111100111011000011110000",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0333",
+      "recordId": "regional-0632",
+      "state": "Karnataka",
+      "city": "Ilkal",
+      "category": "Sarees",
+      "productName": "Ivory Tope Teni Temple Ilkal Kasuti Border Saree",
+      "source": "Wikimedia Commons",
+      "license": "Public domain",
+      "author": "Kementerian Agraria dan Tata Ruang",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Direktur_Jenderal_Penataan_Agraria_Embun_Sari.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Direktur_Jenderal_Penataan_Agraria_Embun_Sari.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "cc3a0ffdabfade3ccd5b43c92a86da6263629aa1",
+      "sha256": "0cec365bf21cab574f8ac06dc85140fb4d6c1f04fa39c687c71f376ff0c11cde",
+      "dHash": "0000111100101111001001110010010100100101001001110010110100111101",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0334",
+      "recordId": "regional-0633",
+      "state": "Kerala",
+      "city": "Balaramapuram",
+      "category": "Sarees",
+      "productName": "Emerald Kara Gold Border Kasavu Zari Border Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC0",
+      "author": "Tomargulab677",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Al-Sari_ibn_al-Hakam_zutt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Al-Sari_ibn_al-Hakam_zutt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "72cc0689d084815c4937f10f134938e21aabf470",
+      "sha256": "9f4a29f6d00f2b029cfe80313f29c31e710127430f9cdc04cef87245e7fbb444",
+      "dHash": "0011001110111011001101000010110011111100101101011011001110110111",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0335",
+      "recordId": "regional-0634",
+      "state": "Kerala",
+      "city": "Balaramapuram",
+      "category": "Sarees",
+      "productName": "Peacock Blue Kara Gold Border Kasavu Zari Border Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "author": "Fandy Aprianto Rohman",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Sri_Wahyuni_Nur_Indah_Sari_at_Warunadwipa_Workshop_%282%29.jpg/960px-Sri_Wahyuni_Nur_Indah_Sari_at_Warunadwipa_Workshop_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Sri_Wahyuni_Nur_Indah_Sari_at_Warunadwipa_Workshop_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "6f6274bd6f71c651c1de4caaf7299959508612df",
+      "sha256": "3fc2139e9c3550e7207fa263e4c2c02ebebfec4e89abe96b4f0ecd71250afdde",
+      "dHash": "1001011100010001001100011010100110010001000100000111001001110110",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0336",
       "recordId": "regional-0635",
       "state": "Madhya Pradesh",
       "city": "Chanderi",
@@ -4495,7 +5668,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0268",
+      "imageId": "img-0337",
       "recordId": "regional-0636",
       "state": "Madhya Pradesh",
       "city": "Chanderi",
@@ -4512,7 +5685,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0269",
+      "imageId": "img-0338",
       "recordId": "regional-0637",
       "state": "Madhya Pradesh",
       "city": "Maheshwar",
@@ -4529,7 +5702,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0270",
+      "imageId": "img-0339",
       "recordId": "regional-0638",
       "state": "Madhya Pradesh",
       "city": "Maheshwar",
@@ -4546,7 +5719,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0271",
+      "imageId": "img-0340",
       "recordId": "regional-0639",
       "state": "Manipur",
       "city": "Imphal",
@@ -4563,7 +5736,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0272",
+      "imageId": "img-0341",
       "recordId": "regional-0640",
       "state": "Manipur",
       "city": "Imphal",
@@ -4580,7 +5753,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0273",
+      "imageId": "img-0342",
       "recordId": "regional-0643",
       "state": "Mizoram",
       "city": "Aizawl",
@@ -4597,7 +5770,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0274",
+      "imageId": "img-0343",
       "recordId": "regional-0647",
       "state": "Odisha",
       "city": "Sambalpur",
@@ -4614,7 +5787,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0275",
+      "imageId": "img-0344",
       "recordId": "regional-0648",
       "state": "Odisha",
       "city": "Sambalpur",
@@ -4631,7 +5804,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0276",
+      "imageId": "img-0345",
       "recordId": "regional-0649",
       "state": "Odisha",
       "city": "Berhampur",
@@ -4648,7 +5821,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0277",
+      "imageId": "img-0346",
       "recordId": "regional-0650",
       "state": "Odisha",
       "city": "Berhampur",
@@ -4665,7 +5838,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0278",
+      "imageId": "img-0347",
       "recordId": "regional-0653",
       "state": "Telangana",
       "city": "Pochampally",
@@ -4682,7 +5855,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0279",
+      "imageId": "img-0348",
       "recordId": "regional-0654",
       "state": "Telangana",
       "city": "Pochampally",
@@ -4699,7 +5872,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0280",
+      "imageId": "img-0349",
       "recordId": "regional-0655",
       "state": "Telangana",
       "city": "Gadwal",
@@ -4716,7 +5889,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0281",
+      "imageId": "img-0350",
       "recordId": "regional-0656",
       "state": "Telangana",
       "city": "Gadwal",
@@ -4733,7 +5906,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0282",
+      "imageId": "img-0351",
       "recordId": "regional-0661",
       "state": "Jammu and Kashmir",
       "city": "Srinagar",
@@ -4750,7 +5923,7 @@
       "status": "VERIFIED"
     },
     {
-      "imageId": "img-0283",
+      "imageId": "img-0352",
       "recordId": "regional-0662",
       "state": "Jammu and Kashmir",
       "city": "Srinagar",
@@ -4764,6 +5937,40 @@
       "sha1": "c346bc3cd0a4da89ad393ce923fce839b98aabc4",
       "sha256": "0a8ef7052384d6136ef72b7adb5f03e0a0c00b2057448f0262b9984c965cdbd9",
       "dHash": "1101101111001011011000101010001010100010101000101010101011100010",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0353",
+      "recordId": "regional-0669",
+      "state": "Puducherry",
+      "city": "Puducherry",
+      "category": "Sarees",
+      "productName": "Emerald Subtle Temple Coromandel Pastel Cotton Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "author": "Fandy Aprianto Rohman",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Sri_Wahyuni_Nur_Indah_Sari_Reviewing_Warunadwipa_Workshop_Article_%281%29.jpg/960px-Sri_Wahyuni_Nur_Indah_Sari_Reviewing_Warunadwipa_Workshop_Article_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/Sri_Wahyuni_Nur_Indah_Sari_Reviewing_Warunadwipa_Workshop_Article_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "d33331ecd31018ae9dd52e404849103f4d214ce9",
+      "sha256": "dd24f7c822b015151595239213aa83e9e2b214a29843ca1c2531f89d7570e847",
+      "dHash": "0101111101101101011011000110011101110110000011011011111111101111",
+      "status": "VERIFIED"
+    },
+    {
+      "imageId": "img-0354",
+      "recordId": "regional-0670",
+      "state": "Puducherry",
+      "city": "Puducherry",
+      "category": "Sarees",
+      "productName": "Peacock Blue Subtle Temple Coromandel Pastel Cotton Saree",
+      "source": "Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "author": "Fandy Aprianto Rohman",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Sri_Wahyuni_Nur_Indah_Sari_Reviewing_Warunadwipa_Workshop_Article_%282%29.jpg/960px-Sri_Wahyuni_Nur_Indah_Sari_Reviewing_Warunadwipa_Workshop_Article_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/37/Sri_Wahyuni_Nur_Indah_Sari_Reviewing_Warunadwipa_Workshop_Article_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "fab59b2dcdde43077857a3e4b28d1500f797961f",
+      "sha256": "d5dd3df622f4e9fe589a56ca62823189865beb4ef89b31f3b95d737e210827c1",
+      "dHash": "1001111101111111010011100100110000110110000111000001110001111111",
       "status": "VERIFIED"
     }
   ]
