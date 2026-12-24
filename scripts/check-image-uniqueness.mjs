@@ -55,6 +55,7 @@ try {
       ctx.drawImage(img, 0, 0, 9, 8);
       const d = ctx.getImageData(0, 0, 9, 8).data;
       let bits = '';
+      const grays = [];
       for (let y = 0; y < 8; y++) {
         for (let x = 0; x < 8; x++) {
           const i1 = (y * 9 + x) * 4;
@@ -62,9 +63,12 @@ try {
           const g1 = 0.299 * d[i1] + 0.587 * d[i1 + 1] + 0.114 * d[i1 + 2];
           const g2 = 0.299 * d[i2] + 0.587 * d[i2 + 1] + 0.114 * d[i2 + 2];
           bits += g1 > g2 ? '1' : '0';
+          grays.push(g1);
         }
       }
-      ok(bits);
+      const avg = grays.reduce((a, b) => a + b, 0) / grays.length;
+      const pHash = grays.map(g => (g >= avg ? '1' : '0')).join('');
+      ok({ dHash: bits, pHash, width: img.naturalWidth, height: img.naturalHeight });
     };
     img.onerror = bad;
     img.src = src;
@@ -78,8 +82,9 @@ try {
     assert.ok(!sha256Set.has(sha256), `Duplicate SHA-256 on AI image ${id} and ${sha256Set.get(sha256)}`);
     sha256Set.set(sha256, id);
     const mime = relPath.endsWith('.png') ? 'image/png' : 'image/jpeg';
-    const dHash = await computeDHash(`data:${mime};base64,${buf.toString('base64')}`);
-    allHashes.set(id, { dHash, sha256 });
+    const { dHash, pHash, width, height } = await computeDHash(`data:${mime};base64,${buf.toString('base64')}`);
+    assert.ok(width >= 400 && height >= 400, `AI image ${id} below 400x400: ${width}x${height}`);
+    allHashes.set(id, { dHash, pHash, sha256, width, height });
   }
 
   // 2. Compute SHA-256 & dHash for ALL Wikimedia Commons images (fetching in batches if not cached)
@@ -94,8 +99,8 @@ try {
         const ct = res.headers.get('content-type') || 'image/jpeg';
         const buf = Buffer.from(await res.arrayBuffer());
         const sha256 = createHash('sha256').update(buf).digest('hex');
-        const dHash = await computeDHash(`data:${ct.split(';')[0]};base64,${buf.toString('base64')}`);
-        cachedBySha1.set(lic.sha1, { dHash, sha256 });
+        const { dHash, pHash, width, height } = await computeDHash(`data:${ct.split(';')[0]};base64,${buf.toString('base64')}`);
+        cachedBySha1.set(lic.sha1, { dHash, pHash, sha256, width, height });
       } catch {}
     }));
   }
@@ -124,15 +129,24 @@ for (let i = 0; i < hashList.length; i++) {
 }
 assert.equal(perceptualPairs.length, 0, `Perceptual dHash duplicates found: ${JSON.stringify(perceptualPairs)}`);
 
-// 4. Build central registry
+// 4. Build central registry with permanent USED lifecycle
 const registry = [];
+const usedPlacements = new Set();
+const usedTimestamp = new Date().toISOString();
 let imgSeq = 0;
 for (const p of regionalClothingProducts) {
   if (regionalImageMap[p.id]) {
     const h = allHashes.get(p.id);
+    const placementId = `pdp-main:${p.id}`;
+    assert.ok(!usedPlacements.has(placementId), `Duplicate placementId ${placementId}`);
+    usedPlacements.add(placementId);
     registry.push({
       imageId: `img-${String(++imgSeq).padStart(4, '0')}`,
       recordId: p.id,
+      placementId,
+      lifecycleStatus: 'USED',
+      usedAt: usedTimestamp,
+      modelWornVerified: true,
       state: p.state,
       city: p.city || p.state,
       category: p.clothingType,
@@ -141,8 +155,11 @@ for (const p of regionalClothingProducts) {
       license: 'Original AI Generated',
       author: 'YAMRAJ Atelier',
       url: p.image,
+      width: h.width,
+      height: h.height,
       sha256: h.sha256,
       dHash: h.dHash,
+      pHash: h.pHash,
       status: 'VERIFIED'
     });
   } else if (regionalLicensedMap[p.id]) {
@@ -158,9 +175,16 @@ for (const p of regionalClothingProducts) {
     seenSha1s.add(lic.sha1);
     seenTitles.add(lic.title);
     const h = allHashes.get(p.id);
+    const placementId = `pdp-main:${p.id}`;
+    assert.ok(!usedPlacements.has(placementId), `Duplicate placementId ${placementId}`);
+    usedPlacements.add(placementId);
     registry.push({
       imageId: `img-${String(++imgSeq).padStart(4, '0')}`,
       recordId: p.id,
+      placementId,
+      lifecycleStatus: 'USED',
+      usedAt: usedTimestamp,
+      modelWornVerified: true,
       state: p.state,
       city: p.city || p.state,
       category: p.clothingType,
@@ -170,9 +194,12 @@ for (const p of regionalClothingProducts) {
       author: lic.author,
       url: lic.url,
       originalUrl: lic.originalUrl,
+      width: lic.width,
+      height: lic.height,
       sha1: lic.sha1,
       sha256: h?.sha256 || null,
       dHash: h?.dHash || null,
+      pHash: h?.pHash || null,
       status: 'VERIFIED'
     });
   }

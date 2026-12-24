@@ -8,7 +8,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const headers = { 'User-Agent': 'YAMRAJ-Catalogue-Verifier/1.0 (https://github.com/jitendersainik2006-ops/yamrajproject)' };
 
 const acceptableLicense = lic => /^(CC0|CC-Zero|Public domain|PD[- ]self|CC BY(?:-SA)? (?:2\.0|2\.5|3\.0|4\.0))$/i.test(String(lic || '').trim());
-const strictNeg = /\b(boeing|embraer|heathrow|birmingham|british airways|airways|erj\.145|indy\s*500|kurtis-kraft|kurtis kraft|kurtis kk400|kurtis roadster|motor speedway|diamond league|athletics|ecsenius|reservoir|bazar|party|britney|blow|marschall|conner|patterson|gabriel|mclean|macdermid|loftus|irma|bill kurtis|mesut|sandor|teuta|jan kurtis|hasan|sherife|xhulia|kurti family|a\.kurti|mitsotakis|albin|granit|toyz|tomb|mausoleum|palmistry|ganesh|milkmaid|root44|panoramio|station|clive|obama|nobleman|boys in|of men\.|headshave|a-store-person|bridal shop display|at law garden|high school|water fall|waterfall|mandir|temple|kailasanathar|weaving|bscic|jamdani palli|cricket|schoolgirls|wedding\s*reception|selfie)\b/i;
+const strictNeg = /\b(boeing|embraer|heathrow|birmingham|british airways|airways|erj\.145|indy\s*500|kurtis-kraft|kurtis kraft|kurtis kk400|kurtis roadster|motor speedway|diamond league|athletics|ecsenius|reservoir|bazar|party|britney|blow|marschall|conner|patterson|gabriel|mclean|macdermid|loftus|irma|bill kurtis|mesut|sandor|teuta|jan kurtis|hasan|sherife|xhulia|kurti family|a\.kurti|mitsotakis|albin|granit|toyz|tomb|mausoleum|palmistry|ganesh|milkmaid|root44|panoramio|station|clive|obama|nobleman|boys in|of men\.|headshave|a-store-person|bridal shop display|at law garden|high school|water fall|waterfall|mandir|temple|kailasanathar|weaving|bscic|jamdani palli|cricket|schoolgirls|wedding\s*reception|selfie)\b|flat.?lay|hanger|swatch|fabric|textile|cloth|close.?up|detail|museum|met\b|v&a|display|folded|table|mannequin|dummy|border|pattern|motif|embroidery sample|loom|weave|shop|store|market|bazaar|sign|logo|building|street|statue|doll|painting|sketch|drawing|diagram|chart|map|book|poster|card|banner|\b(man|men|boy|groom|turban|pagri|pot|clay)\b|taman sari|sari-sari|yogyakarta|jogja|philippines|indira gandhi|apartheid|ghost marriage|paper|kurti cloth|shelves|sri wahyuni|water castle|minimart|bakery|geograph|lacma|cleveland|honolulu|patna sahib|manuscript|warunadwipa|tools|beagle|centre|drying|dress material|dyeing method|print open|bikini|used for decoration|embroidery on a saree|outside a village home|hand embroidered|three generations of phulkari|embroiderer/i;
+const modelWornRx = /(woman|women|lady|girl|bride|model|actress|female|femme|wearing|in saree|in sari|in lehenga|in kurti|in salwar|in anarkali|sporting|snapped)/i;
 
 const regionKeywords = [
   ['bengal|dhakai|jamdani|murshidabad|baluchari|tant', ['west-bengal']],
@@ -83,19 +84,18 @@ async function checkUrl(url) {
 }
 
 const queries = [
-  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '300', gsrsearch: 'intitle:saree' },
-  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '350', gsrsearch: 'intitle:saree' },
-  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '250', gsrsearch: 'intitle:sari' },
-  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '0', gsrsearch: '"salwar kameez"' },
-  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '50', gsrsearch: '"salwar kameez"' },
-  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '0', gsrsearch: '"ghagra choli"' },
-  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '0', gsrsearch: '"lehenga choli"' },
+  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '0', gsrsearch: 'intitle:"in saree" -sari-sari -taman' },
+  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '50', gsrsearch: 'intitle:"in saree" -sari-sari -taman' },
+  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '0', gsrsearch: 'intitle:"wearing saree"' },
+  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '0', gsrsearch: 'intitle:"wearing sari"' },
+  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '0', gsrsearch: 'intitle:"in lehenga"' },
+  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '0', gsrsearch: 'intitle:"in salwar"' },
+  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '0', gsrsearch: 'intitle:"in kurti"' },
+  { generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsroffset: '0', gsrsearch: 'intitle:"in anarkali"' },
   { generator: 'categorymembers', gcmtitle: 'Category:Indian_women_wearing_saris', gcmnamespace: '6', gcmlimit: '50' },
-  { generator: 'categorymembers', gcmtitle: 'Category:Salwar_kameez', gcmnamespace: '6', gcmlimit: '50' },
-  { generator: 'categorymembers', gcmtitle: 'Category:Lehenga', gcmnamespace: '6', gcmlimit: '50' },
-  { generator: 'categorymembers', gcmtitle: 'Category:Ghagra_choli', gcmnamespace: '6', gcmlimit: '50' },
-  { generator: 'categorymembers', gcmtitle: 'Category:Chikankari', gcmnamespace: '6', gcmlimit: '50' },
-  { generator: 'categorymembers', gcmtitle: 'Category:Bandhani', gcmnamespace: '6', gcmlimit: '50' }
+  { generator: 'categorymembers', gcmtitle: 'Category:Women_wearing_lehenga', gcmnamespace: '6', gcmlimit: '50' },
+  { generator: 'categorymembers', gcmtitle: 'Category:Women_wearing_salwar_kameez', gcmnamespace: '6', gcmlimit: '50' },
+  { generator: 'categorymembers', gcmtitle: 'Category:Anarkali_salwar_suit', gcmnamespace: '6', gcmlimit: '50' }
 ];
 
 const pool = [];
@@ -111,7 +111,7 @@ for (const params of queries) {
     if (!acceptableLicense(lic)) continue;
     if (!/^image\/(jpeg|png|webp)$/.test(ii.mime)) continue;
     if ((ii.thumbwidth || ii.width || 0) < 400 || (ii.thumbheight || ii.height || 0) < 400) continue;
-    if (strictNeg.test(pg.title)) continue;
+    if (strictNeg.test(pg.title) || !modelWornRx.test(pg.title)) continue;
     const chosenUrl = ii.thumburl || ii.url;
     if (seenSha1.has(ii.sha1) || candidateSha1.has(ii.sha1) || seenUrl.has(chosenUrl)) continue;
     candidateSha1.add(ii.sha1);

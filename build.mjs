@@ -4,6 +4,7 @@ import { categoryGroups, categoryNames } from './public/catalog-data.js';
 import { fashionProducts as demoProducts } from './public/fashion-catalogue.js';
 import { lifestyleProducts } from './public/lifestyle-catalogue.js';
 import { regionalClothingProducts, regionalHierarchy } from './public/regional-catalogue.js';
+import { all36StateHierarchies } from './public/regional-states-all.js';
 
 const root = process.cwd();
 const output = join(root, 'dist');
@@ -28,7 +29,7 @@ await writeFile(join(output, 'runtime-config.js'), `window.YAMRAJ_BASE_PATH=${JS
 const routeSlug = value => value.toLowerCase().replace(/₹/g, 'under-').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 const publicRoutes = [
   '/', '/shop', '/collections', '/new-arrivals', '/best-sellers', '/about', '/contact', '/states', '/regional-catalogue', '/privacy', '/shipping', '/returns',
-  ...regionalHierarchy.flatMap(s => [`/states/${s.stateSlug}`, ...s.collections.map(c => `/states/${s.stateSlug}/collections/${c.slug}`)]),
+  ...all36StateHierarchies.flatMap(s => [`/states/${s.stateSlug}`, ...s.collections.map(c => `/states/${s.stateSlug}/collections/${c.slug}`)]),
   ...categoryGroups.map(group => `/category-group/${routeSlug(group.name)}`),
   ...categoryNames.map(name => `/category/${routeSlug(name)}`)
 ];

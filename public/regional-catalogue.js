@@ -225,7 +225,7 @@ export const regionalHierarchy = [
       {
         name: 'Bandhani',
         slug: 'gujarat-bandhani',
-        fabric: 'Gajji Silk & Modal',
+        fabric: 'Gajji Silk',
         occasion: 'Wedding',
         basePrice: 4499,
         types: [
@@ -275,7 +275,7 @@ export const regionalHierarchy = [
     priority: false,
     collections: [
       {
-        name: 'Sarees',
+        name: 'Banarasi Silk Sarees',
         slug: 'up-sarees',
         fabric: 'Katan Silk & Organza',
         occasion: 'Wedding',
@@ -290,7 +290,7 @@ export const regionalHierarchy = [
         ]
       },
       {
-        name: 'Anarkali',
+        name: 'Lucknowi Chikankari Anarkali',
         slug: 'up-anarkali',
         fabric: 'Mulmul & Georgette',
         occasion: 'Festive',
@@ -312,7 +312,7 @@ export const regionalHierarchy = [
     priority: false,
     collections: [
       {
-        name: 'Sarees',
+        name: 'Tant & Jamdani Sarees',
         slug: 'bengal-sarees',
         fabric: 'Tant cotton & Muslin',
         occasion: 'Celebration',
@@ -334,7 +334,7 @@ export const regionalHierarchy = [
     priority: false,
     collections: [
       {
-        name: 'Sarees',
+        name: 'Kanchipuram Silk Sarees',
         slug: 'tamil-nadu-sarees',
         fabric: 'Mulberry Silk & Chettinad Cotton',
         occasion: 'Wedding',
@@ -356,7 +356,7 @@ export const regionalHierarchy = [
     priority: false,
     collections: [
       {
-        name: 'Sarees',
+        name: 'Paithani & Nauvari Sarees',
         slug: 'maharashtra-sarees',
         fabric: 'Yeola Silk & Cotton',
         occasion: 'Wedding',
@@ -411,7 +411,7 @@ const collectionCityMap = {
 let regionalSerial = 0;
 const generatedProducts = [];
 
-function pushProduct({ state, stateSlug, city, citySlug, district, colName, colSlug, fabric, occasion, basePrice, clothingType, subcategory, design, fitting, colour }) {
+function pushProduct({ state, stateSlug, city, citySlug, district, colName, colSlug, fabric, occasion, basePrice, clothingType, subcategory, design, fitting, colour, multiFitting = false }) {
   regionalSerial += 1;
   const id = `regional-${String(regionalSerial).padStart(4, '0')}`;
   const slugPart = `${stateSlug}-${colSlug}-${id}`;
@@ -424,9 +424,10 @@ function pushProduct({ state, stateSlug, city, citySlug, district, colName, colS
   const hasGeneratedImage = Boolean(aiImage);
   const resolvedImage = aiImage || (licensed ? licensed.url : null);
   const fullImage = aiImage || (licensed ? (licensed.originalUrl || licensed.url) : null);
+  const displayName = multiFitting ? `${colour.name} ${design} ${subcategory} — ${fitting}` : `${colour.name} ${design} ${subcategory}`;
   generatedProducts.push({
     id,
-    name: `${colour.name} ${design} ${subcategory}`,
+    name: displayName,
     category: clothingType,
     subcategory,
     kind: 'Clothing',
@@ -445,6 +446,9 @@ function pushProduct({ state, stateSlug, city, citySlug, district, colName, colS
     colors: [colour.name],
     sizes: isSaree ? sareeSizes : clothingSizes,
     fabric,
+    care: isSaree || /silk|poshak|lehenga/i.test(`${fabric} ${clothingType}`)
+      ? 'Specialist dry clean recommended; store folded in breathable muslin away from direct light.'
+      : 'Gentle hand wash or specialist dry clean; steam press on low.',
     occasion,
     price,
     quality: qualityTier(price),
@@ -497,7 +501,8 @@ for (const stateEntry of regionalHierarchy) {
                 subcategory,
                 design,
                 fitting,
-                colour
+                colour,
+                multiFitting: typeEntry.fittings.length > 1
               });
             }
           }

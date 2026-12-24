@@ -65,7 +65,7 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
     try { return localStorage.getItem('yamraj_selected_state') || 'rajasthan'; } catch { return 'rajasthan'; }
   };
   const setSavedState = s => { try { localStorage.setItem('yamraj_selected_state', s); } catch {} };
-  const pickImg = fn => (regionalClothingProducts.find(p => p.image && fn(p)) || regionalClothingProducts.find(p => p.image))?.image || photos[0];
+  const pickImg = (fn, fallbackIdx = 0) => (regionalClothingProducts.find(p => p.image && fn(p))?.image) || photos[fallbackIdx % photos.length];
   const circularHighlightsBar = stateSlug => {
     const stateNode = all36StateHierarchies.find(s => s.stateSlug === stateSlug) || all36StateHierarchies[0];
     const stateItems = stateNode.collections.map(c => ({
@@ -87,10 +87,15 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
       { label: 'Dupatta', route: stateNode.stateSlug === 'punjab' ? '/states/punjab/collections/phulkari' : '/category/dupattas', img: statePreferredImg(p => /dupatta/i.test(p.clothingType)) }
     ];
     const separateCategories = [
-      { label: 'Chashma', route: '/category/women-s-sunglasses', img: 'photo-1511499767150-a48a237f0083', separate: true },
       { label: 'Jewellery', route: '/category-group/jewellery', img: 'photo-1515562141207-7a88fb7ce338', separate: true },
-      { label: 'Bangles', route: '/category/bangles-and-choodiyan', img: 'photo-1535632066927-ab7c9ab60908', separate: true },
-      { label: 'Footwear', route: '/category-group/footwear', img: 'photo-1543163521-1bf539c55dd2', separate: true }
+      { label: 'Jhumkas', route: '/category/jhumkas', img: 'photo-1535632066927-ab7c9ab60908', separate: true },
+      { label: 'Bangles', route: '/category/bangles-and-choodiyan', img: 'photo-1611591437281-460bfbe1220a', separate: true },
+      { label: 'Choodiyan', route: '/category/choodiyan', img: 'photo-1599643478518-a784e5dc4c8f', separate: true },
+      { label: 'Kangan', route: '/category/kangan', img: 'photo-1602173574767-37ac01994b2a', separate: true },
+      { label: 'Payal', route: '/category/payal', img: 'photo-1573408301185-9146fe634ad0', separate: true },
+      { label: 'Jutti', route: '/category/punjabi-jutti', img: 'photo-1543163521-1bf539c55dd2', separate: true },
+      { label: 'Handbags', route: '/category/handbags', img: 'photo-1584917865442-de89df76afd3', separate: true },
+      { label: 'Chashma', route: '/category/women-s-sunglasses', img: 'photo-1511499767150-a48a237f0083', separate: true }
     ];
     const seen = new Set();
     const items = [...stateItems, ...coreCategories, ...separateCategories].filter(item => {
@@ -119,14 +124,14 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
     const activeState = all36StateHierarchies.find(s => s.stateSlug === activeStateSlug) || all36StateHierarchies[0];
     const stateProducts = productsForStateCollection(activeState.stateSlug, null).slice(0, 4);
     const featuredCollections = [
-      { title: 'Kota Doria', sub: 'Rajasthan', route: '/states/rajasthan/collections/kota-doria', img: pickImg(p => p.collectionSlug === 'kota-doria') },
-      { title: 'Bandhani', sub: 'Rajasthan & Gujarat', route: '/states/rajasthan/collections/bandhani', img: pickImg(p => p.collectionSlug === 'bandhani') },
-      { title: 'Leheriya', sub: 'Rajasthan', route: '/states/rajasthan/collections/leheriya', img: pickImg(p => p.collectionSlug === 'leheriya') },
-      { title: 'Rajputi Poshak', sub: 'Rajasthan', route: '/states/rajasthan/collections/rajputi-poshak', img: pickImg(p => p.collectionSlug === 'rajputi-poshak') },
-      { title: 'Patiala Suits', sub: 'Punjab', route: '/states/punjab/collections/patiala-suits', img: pickImg(p => p.collectionSlug === 'patiala-suits') },
-      { title: 'Ghagra Choli', sub: 'Haryana & Gujarat', route: '/states/gujarat/collections/gujarat-ghagra-choli', img: pickImg(p => p.collectionSlug === 'gujarat-ghagra-choli') },
-      { title: 'Lehenga', sub: 'Bridal & Festive', route: '/states/gujarat/collections/gujarat-lehenga', img: pickImg(p => p.collectionSlug === 'gujarat-lehenga') },
-      { title: 'Heritage Sarees', sub: 'Pan-India', route: '/states/uttar-pradesh/collections/up-sarees', img: pickImg(p => p.collectionSlug === 'up-sarees') }
+      { title: 'Kota Doria', sub: 'Rajasthan', route: '/states/rajasthan/collections/kota-doria', img: pickImg(p => p.collectionSlug === 'kota-doria', 0) },
+      { title: 'Bandhani', sub: 'Rajasthan & Gujarat', route: '/states/rajasthan/collections/bandhani', img: pickImg(p => p.collectionSlug === 'bandhani', 1) },
+      { title: 'Leheriya', sub: 'Rajasthan', route: '/states/rajasthan/collections/leheriya', img: pickImg(p => p.collectionSlug === 'leheriya', 2) },
+      { title: 'Rajputi Poshak', sub: 'Rajasthan', route: '/states/rajasthan/collections/rajputi-poshak', img: pickImg(p => p.collectionSlug === 'rajputi-poshak', 3) },
+      { title: 'Patiala Suits', sub: 'Punjab', route: '/states/punjab/collections/patiala-suits', img: pickImg(p => p.collectionSlug === 'patiala-suits', 4) },
+      { title: 'Ghagra Choli', sub: 'Haryana & Gujarat', route: '/states/gujarat/collections/gujarat-ghagra-choli', img: pickImg(p => p.collectionSlug === 'gujarat-ghagra-choli', 5) },
+      { title: 'Lehenga', sub: 'Bridal & Festive', route: '/states/gujarat/collections/gujarat-lehenga', img: pickImg(p => p.collectionSlug === 'gujarat-lehenga', 6) },
+      { title: 'Heritage Sarees', sub: 'Pan-India', route: '/states/uttar-pradesh/collections/up-sarees', img: pickImg(p => p.collectionSlug === 'up-sarees', 7) }
     ];
     const routes = ['/category/salwar-suits','/category/kurtis','/category/sarees','/category/western-dresses',
       '/category/lehengas','/category/party-wear','/category/co-ord-sets','/category/tops-and-bottoms','/category/accessories'];
@@ -144,7 +149,7 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
       </section>
       ${circularHighlightsBar(activeState.stateSlug)}
       ${trendingSlider(url, image)}
-      <div class="promise-bar"><span>✳ 36 STATES & UTS</span><span>✳ 608 VERIFIED REGIONAL CONCEPTS</span><span>✳ CLOTHING SEPARATE FROM ACCESSORIES</span></div>
+      <div class="promise-bar"><span>✳ 36 STATES & UTS</span><span>✳ ${regionalClothingProducts.length} REGIONAL CONCEPTS</span><span>✳ CLOTHING SEPARATE FROM ACCESSORIES</span></div>
       <section class="section fashion-section"><div class="section-head"><div><span class="kicker">FEATURED REGIONAL COLLECTIONS</span><h2>Heritage weaves & silhouettes.</h2><p>Regional inspiration only; verified provenance requires supplier confirmation.</p></div>${link('/regional-catalogue', 'BROWSE ALL COLLECTIONS ↗')}</div>
       <div class="fashion-tiles">${featuredCollections.map(c => card(c.route, c.title, c.img, c.sub)).join('')}</div></section>
       <section class="section fashion-section"><div class="section-head"><div><span class="kicker">${activeState.state.toUpperCase()} · STATE EDIT</span><h2>Famous clothing of ${activeState.state}.</h2><p>${activeState.collections.map(c => c.name).join(' · ')}</p></div>${link(`/states/${activeState.stateSlug}`, `VIEW ${activeState.state.toUpperCase()} ↗`)}</div>
@@ -175,7 +180,7 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
 
   function listing(title, subtitle, base, initialCategory = 'All', initialSub = 'All', mode = 'all') {
     let limit = 24;
-    const fields = { q:getSearchQuery(), brand:'All', category:initialCategory, subcategory:initialSub, quality:'All', size:'All',
+    const fields = { q:getSearchQuery(), brand:'All', state:'All', category:initialCategory, subcategory:initialSub, design:'All', fitting:'All', quality:'All', size:'All',
       color:'All', fabric:'All', occasion:'All', min:0, max:50000, discount:false, available:false,
       isNew:mode === 'new', bestseller:mode === 'best', trending:mode === 'trending', sort:'featured' };
     const values = key => [...new Set(base.flatMap(p => Array.isArray(p[key]) ? p[key] : [p[key]]).filter(Boolean))].sort();
@@ -190,6 +195,9 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
         ${select('brand','Demo collection label',values('brand').length ? values('brand') : demoBrands)}
         ${select('category','Category',values('category'))}
         ${select('subcategory','Subcategory',values('subcategory'))}
+        ${values('state').length ? select('state','State',values('state')) : ''}
+        ${values('design').length ? select('design','Design',values('design')) : ''}
+        ${values('fitting').length ? select('fitting','Fit',values('fitting')) : ''}
         ${select('quality','Price tier',values('quality'))}
         <label>Min ₹<input name="min" type="number" min="1500" max="30000" placeholder="1,500"></label>
         <label>Max ₹<input name="max" type="number" min="1500" max="30000" placeholder="30,000"></label>
@@ -215,8 +223,8 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
       }
     };
     const update = () => {
-      let out = base.filter(p => p.price >= 1500 && p.price <= 30000 && [p.name,p.subcategory,p.category,p.brand,p.fabric,p.occasion,...(p.colors||[]),...(p.tags||[])].filter(Boolean).join(' ').toLocaleLowerCase().includes(fields.q.toLocaleLowerCase()) &&
-        ['brand','category','subcategory','quality','fabric','occasion'].every(k => fields[k] === 'All' || fields[k] === p[k]) &&
+      let out = base.filter(p => p.price >= 1500 && p.price <= 30000 && [p.name,p.subcategory,p.category,p.brand,p.fabric,p.occasion,p.state,p.design,p.fitting,...(p.colors||[]),...(p.tags||[])].filter(Boolean).join(' ').toLocaleLowerCase().includes(fields.q.toLocaleLowerCase()) &&
+        ['brand','state','category','subcategory','design','fitting','quality','fabric','occasion'].every(k => fields[k] === 'All' || fields[k] === p[k]) &&
         (fields.size === 'All' || (p.sizes || []).includes(fields.size)) &&
         (fields.color === 'All' || (p.colors || []).includes(fields.color)) &&
         p.price >= fields.min && p.price <= fields.max &&
@@ -268,7 +276,9 @@ export function createFashionUI({ shell, productGrid, getCatalog, url, image, bi
       }
       const typeNode = colNode.types.find(t => slug(t.clothingType) === typeSlug);
       if (!typeNode) return false;
-      crumbs.push(link(`/states/${stSlug}/collections/${colSlug}/${typeSlug}`, typeNode.clothingType, 'text-link'));
+      if (slug(typeNode.clothingType) !== slug(colNode.name)) {
+        crumbs.push(link(`/states/${stSlug}/collections/${colSlug}/${typeSlug}`, typeNode.clothingType, 'text-link'));
+      }
       if (!subSlug) {
         shell(`<main class="page-wrap regional-selection"><div class="breadcrumb">${crumbs.join(' / ')}</div><span class="kicker">${colNode.name.toUpperCase()} · CLOTHING CATEGORY</span><h1 class="page-title">${typeNode.clothingType}</h1><p>Select a subcategory to explore designs.</p><div class="region-visual-grid">${typeNode.subcategories.map(sub => visualCard(`/states/${stSlug}/collections/${colSlug}/${typeSlug}/${slug(sub)}`, typeNode.clothingType, sub, slicePhoto(stSlug, colSlug, typeSlug, slug(sub)), `${typeNode.designs.length} designs`)).join('')}</div>${link(`/states/${stSlug}/collections/${colSlug}`, `← Back to ${colNode.name}`, 'text-link')}</main>`);
         return true;
