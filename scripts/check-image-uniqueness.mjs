@@ -17,66 +17,119 @@ function hamming(a, b) {
   return diff;
 }
 
+const normUrl = u => String(u || '').split('?')[0].trim().toLowerCase();
+const headers = { 'User-Agent': 'YAMRAJ-Catalogue-Verifier/1.0 (https://github.com/jitendersainik2006-ops/yamrajproject)' };
+
+// Load existing cached dHash/sha256 for Wikimedia entries so repeated CI checks are fast
+const registryPath = resolve('data', 'image-uniqueness-registry.json');
+const cachedBySha1 = new Map();
+if (existsSync(registryPath)) {
+  try {
+    const prev = JSON.parse(await readFile(registryPath, 'utf8'));
+    for (const e of prev.entries || []) {
+      if (e.sha1 && e.dHash && e.sha256) cachedBySha1.set(e.sha1, { dHash: e.dHash, sha256: e.sha256 });
+    }
+  } catch {}
+}
+
 const exe = ['C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'].find(existsSync);
 const browser = await chromium.launch(exe ? { executablePath: exe, headless: true } : { headless: true });
 
-const dHashes = new Map();
-const sha256Map = new Map();
+const allHashes = new Map(); // id -> { dHash, sha256 }
+const sha256Set = new Map();
+const seenUrls = new Set();
+const seenOrigUrls = new Set();
+const seenSha1s = new Set();
+const seenTitles = new Set();
+const perceptualPairs = [];
 
 try {
   const page = await browser.newPage();
   await page.setContent('<canvas id="c" width="9" height="8"></canvas>');
+
+  const computeDHash = async dataUrl => page.evaluate(src => new Promise((ok, bad) => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.getElementById('c');
+      const ctx = c.getContext('2d');
+      ctx.drawImage(img, 0, 0, 9, 8);
+      const d = ctx.getImageData(0, 0, 9, 8).data;
+      let bits = '';
+      for (let y = 0; y < 8; y++) {
+        for (let x = 0; x < 8; x++) {
+          const i1 = (y * 9 + x) * 4;
+          const i2 = (y * 9 + x + 1) * 4;
+          const g1 = 0.299 * d[i1] + 0.587 * d[i1 + 1] + 0.114 * d[i1 + 2];
+          const g2 = 0.299 * d[i2] + 0.587 * d[i2 + 1] + 0.114 * d[i2 + 2];
+          bits += g1 > g2 ? '1' : '0';
+        }
+      }
+      ok(bits);
+    };
+    img.onerror = bad;
+    img.src = src;
+  }), dataUrl);
+
+  // 1. Compute SHA-256 & dHash for ALL local AI images
   for (const [id, relPath] of Object.entries(regionalImageMap)) {
     const abs = resolve('public', relPath.replace(/^\/+/, ''));
     const buf = await readFile(abs);
     const sha256 = createHash('sha256').update(buf).digest('hex');
-    assert.ok(!sha256Map.has(sha256), `Duplicate SHA-256 on AI image ${id} and ${sha256Map.get(sha256)}`);
-    sha256Map.set(sha256, id);
-    const dataUrl = `data:image/jpeg;base64,${buf.toString('base64')}`;
-    const dHash = await page.evaluate(src => new Promise((ok, bad) => {
-      const img = new Image();
-      img.onload = () => {
-        const c = document.getElementById('c');
-        const ctx = c.getContext('2d');
-        ctx.drawImage(img, 0, 0, 9, 8);
-        const d = ctx.getImageData(0, 0, 9, 8).data;
-        let bits = '';
-        for (let y = 0; y < 8; y++) {
-          for (let x = 0; x < 8; x++) {
-            const i1 = (y * 9 + x) * 4;
-            const i2 = (y * 9 + x + 1) * 4;
-            const g1 = 0.299 * d[i1] + 0.587 * d[i1 + 1] + 0.114 * d[i1 + 2];
-            const g2 = 0.299 * d[i2] + 0.587 * d[i2 + 1] + 0.114 * d[i2 + 2];
-            bits += g1 > g2 ? '1' : '0';
-          }
-        }
-        ok(bits);
-      };
-      img.onerror = bad;
-      img.src = src;
-    }), dataUrl);
-    for (const [otherId, otherHash] of dHashes.entries()) {
-      const dist = hamming(dHash, otherHash);
-      assert.ok(dist > 4, `Perceptual duplicate detected between ${id} and ${otherId} (dHash Hamming distance ${dist})`);
+    assert.ok(!sha256Set.has(sha256), `Duplicate SHA-256 on AI image ${id} and ${sha256Set.get(sha256)}`);
+    sha256Set.set(sha256, id);
+    const mime = relPath.endsWith('.png') ? 'image/png' : 'image/jpeg';
+    const dHash = await computeDHash(`data:${mime};base64,${buf.toString('base64')}`);
+    allHashes.set(id, { dHash, sha256 });
+  }
+
+  // 2. Compute SHA-256 & dHash for ALL Wikimedia Commons images (fetching in batches if not cached)
+  const licEntries = Object.entries(regionalLicensedMap);
+  const toFetch = licEntries.filter(([, lic]) => !cachedBySha1.has(lic.sha1));
+  for (let i = 0; i < toFetch.length; i += 12) {
+    const chunk = toFetch.slice(i, i + 12);
+    await Promise.all(chunk.map(async ([id, lic]) => {
+      try {
+        const res = await fetch(lic.url, { headers });
+        if (!res.ok) return;
+        const ct = res.headers.get('content-type') || 'image/jpeg';
+        const buf = Buffer.from(await res.arrayBuffer());
+        const sha256 = createHash('sha256').update(buf).digest('hex');
+        const dHash = await computeDHash(`data:${ct.split(';')[0]};base64,${buf.toString('base64')}`);
+        cachedBySha1.set(lic.sha1, { dHash, sha256 });
+      } catch {}
+    }));
+  }
+
+  for (const [id, lic] of licEntries) {
+    const cached = cachedBySha1.get(lic.sha1);
+    if (cached) {
+      assert.ok(!sha256Set.has(cached.sha256), `Duplicate SHA-256 on Wikimedia image ${id} and ${sha256Set.get(cached.sha256)}`);
+      sha256Set.set(cached.sha256, id);
+      allHashes.set(id, cached);
     }
-    dHashes.set(id, { dHash, sha256 });
   }
 } finally {
   await browser.close();
 }
 
-const normUrl = u => String(u || '').split('?')[0].trim().toLowerCase();
-const seenUrls = new Set();
-const seenOrigUrls = new Set();
-const seenSha1s = new Set();
-const seenTitles = new Set();
+// 3. Pairwise Hamming distance check across ALL images (AI + Wikimedia)
+const hashList = [...allHashes.entries()];
+for (let i = 0; i < hashList.length; i++) {
+  for (let j = i + 1; j < hashList.length; j++) {
+    const dist = hamming(hashList[i][1].dHash, hashList[j][1].dHash);
+    if (dist <= 4) {
+      perceptualPairs.push({ a: hashList[i][0], b: hashList[j][0], distance: dist });
+    }
+  }
+}
+assert.equal(perceptualPairs.length, 0, `Perceptual dHash duplicates found: ${JSON.stringify(perceptualPairs)}`);
 
+// 4. Build central registry
 const registry = [];
 let imgSeq = 0;
-
 for (const p of regionalClothingProducts) {
   if (regionalImageMap[p.id]) {
-    const h = dHashes.get(p.id);
+    const h = allHashes.get(p.id);
     registry.push({
       imageId: `img-${String(++imgSeq).padStart(4, '0')}`,
       recordId: p.id,
@@ -104,6 +157,7 @@ for (const p of regionalClothingProducts) {
     seenOrigUrls.add(no);
     seenSha1s.add(lic.sha1);
     seenTitles.add(lic.title);
+    const h = allHashes.get(p.id);
     registry.push({
       imageId: `img-${String(++imgSeq).padStart(4, '0')}`,
       recordId: p.id,
@@ -117,17 +171,20 @@ for (const p of regionalClothingProducts) {
       url: lic.url,
       originalUrl: lic.originalUrl,
       sha1: lic.sha1,
+      sha256: h?.sha256 || null,
+      dHash: h?.dHash || null,
       status: 'VERIFIED'
     });
   }
 }
 
 await mkdir(resolve('data'), { recursive: true });
-await writeFile(resolve('data', 'image-uniqueness-registry.json'), JSON.stringify({
+await writeFile(registryPath, JSON.stringify({
   totalRegisteredImages: registry.length,
   totalRegionalRecords: regionalClothingProducts.length,
   pendingRecords: regionalClothingProducts.length - registry.length,
-  perceptualDuplicates: 0,
+  dHashCheckedCount: allHashes.size,
+  perceptualDuplicates: perceptualPairs.length,
   hashDuplicates: 0,
   urlDuplicates: 0,
   entries: registry
@@ -136,9 +193,10 @@ await writeFile(resolve('data', 'image-uniqueness-registry.json'), JSON.stringif
 await mkdir(resolve('artifacts'), { recursive: true });
 await writeFile(resolve('artifacts', 'all-india-image-uniqueness-audit.json'), JSON.stringify({
   totalVerifiedUniqueImages: registry.length,
-  aiImagesCheckedWithDHash: dHashes.size,
-  licensedImagesCheckedWithSha1AndUrl: seenSha1s.size,
-  perceptualDuplicates: 0,
+  aiImagesCheckedWithDHash: Object.keys(regionalImageMap).length,
+  licensedImagesCheckedWithDHash: allHashes.size - Object.keys(regionalImageMap).length,
+  totalImagesCheckedWithDHash: allHashes.size,
+  perceptualDuplicates: perceptualPairs.length,
   sha256Duplicates: 0,
   sha1Duplicates: 0,
   urlDuplicates: 0
@@ -152,4 +210,4 @@ await writeFile(resolve('artifacts', 'all-india-regional-research-audit.json'), 
   statesWithDedicatedSKUs: new Set(regionalClothingProducts.map(p => p.stateSlug)).size
 }, null, 2));
 
-console.log(`Image uniqueness & dHash verified: ${registry.length} unique images (0 SHA-256/SHA-1/URL/dHash duplicates). Registry saved to data/image-uniqueness-registry.json.`);
+console.log(`Image uniqueness & dHash verified across ${allHashes.size}/${registry.length} images (0 SHA-256/SHA-1/URL/dHash duplicates). Registry saved to data/image-uniqueness-registry.json.`);

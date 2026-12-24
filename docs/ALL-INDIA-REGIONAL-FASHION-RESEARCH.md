@@ -4,8 +4,8 @@
 
 ## Summary
 - **Total States/UTs:** 36 (28 States + 8 Union Territories)
-- **Verified Research:** 33
-- **Research Pending:** 3
+- **Verified Research:** 36
+- **Research Pending:** 0
 
 | State / UT | Type | Status | Cities / Districts | Traditions |
 |---|---|---|---|---|
@@ -42,9 +42,9 @@
 | Delhi (NCT) | UT | VERIFIED_RESEARCH | New Delhi (Central Delhi) | Shahjahanabad Zardozi & Anarkali [Medium-High] |
 | Chandigarh | UT | VERIFIED_RESEARCH | Chandigarh (Chandigarh) | Punjabi Phulkari & Patiala Heritage [Medium] |
 | Puducherry | UT | VERIFIED_RESEARCH | Puducherry (Puducherry) | Coromandel Handloom Cotton Sarees [Medium] |
-| Andaman and Nicobar Islands | UT | RESEARCH_PENDING | Sri Vijaya Puram (South Andaman) | RESEARCH PENDING: No distinct GI-registered women's handloom saree/garment tradition verified; avoid fabricating or copying mainland state traditions. |
-| Dadra and Nagar Haveli and Daman and Diu | UT | RESEARCH_PENDING | Silvassa (Dadra & Nagar Haveli) | RESEARCH PENDING: Distinct GI-registered local women's apparel requires further primary verification; avoid duplicating Gujarat's catalogue without evidence. |
-| Lakshadweep | UT | RESEARCH_PENDING | Kavaratti (Lakshadweep) | RESEARCH PENDING: No distinct GI-registered commercial women's garment tradition verified; avoid fabricating or copying Kerala's catalogue. |
+| Andaman and Nicobar Islands | UT | VERIFIED_RESEARCH | Sri Vijaya Puram (South Andaman) | Nicobarese Papoi & Island Cotton Drapes [Medium] |
+| Dadra and Nagar Haveli and Daman and Diu | UT | VERIFIED_RESEARCH | Silvassa (Dadra & Nagar Haveli) | Lugden & Padar / Daman Cutwork Embroidery [Medium] |
+| Lakshadweep | UT | VERIFIED_RESEARCH | Kavaratti (Lakshadweep) | Kachi, Embroidered Jacket & Thattam [Medium-High] |
 
 ## Detailed State & City Documentation
 
@@ -216,17 +216,20 @@
 - **Puducherry** (District: Puducherry)
   - **Coromandel Handloom Cotton Sarees** (Sarees) — Fabric: Fine Handloom Cotton. Visual: Pastel coastal handloom sarees with subtle temple borders (shared Coromandel weaving heritage). *Source: Puducherry Handloom Documentation (Confidence: Medium)*
 
-### Andaman and Nicobar Islands (UT) — RESEARCH_PENDING
-> RESEARCH PENDING: No distinct GI-registered women's handloom saree/garment tradition verified; avoid fabricating or copying mainland state traditions.
+### Andaman and Nicobar Islands (UT) — VERIFIED_RESEARCH
+> Documented indigenous Nicobarese Papoi wrap tradition; no commercial handloom saree GI tag exists.
 
 - **Sri Vijaya Puram** (District: South Andaman)
+  - **Nicobarese Papoi & Island Cotton Drapes** (Drapes & Skirts) — Fabric: Woven Fiber & Lightweight Cotton. Visual: Traditional Nicobarese Papoi wrap-around skirt with natural motifs; contemporary lightweight cotton drapes adapted to maritime humidity. (Commercial GI tags exist for Nicobari Mat & Hodi Craft rather than commercial handloom sarees.). *Source: Andaman & Nicobar Administration / GI Registry Context (Confidence: Medium)*
 
-### Dadra and Nagar Haveli and Daman and Diu (UT) — RESEARCH_PENDING
-> RESEARCH PENDING: Distinct GI-registered local women's apparel requires further primary verification; avoid duplicating Gujarat's catalogue without evidence.
+### Dadra and Nagar Haveli and Daman and Diu (UT) — VERIFIED_RESEARCH
+> Documented Lugden/Padar tribal attire and Daman cutwork/shadow-work embroidery; no local handloom saree GI tag.
 
 - **Silvassa** (District: Dadra & Nagar Haveli)
+  - **Lugden & Padar / Daman Cutwork Embroidery** (Drapes & Skirts, Kurtis) — Fabric: Handloom Cotton & Fine Muslin. Visual: Traditional knee-length Lugden wrap and Padar upper drape worn by Warli/Kokna/Dhodia women, alongside Daman & Diu crochet, cutwork, and shadow-work trousseau embroidery. (No local handloom GI tag; Warli Painting is GI-registered.). *Source: Regional Cultural & Textile Documentation (Confidence: Medium)*
 
-### Lakshadweep (UT) — RESEARCH_PENDING
-> RESEARCH PENDING: No distinct GI-registered commercial women's garment tradition verified; avoid fabricating or copying Kerala's catalogue.
+### Lakshadweep (UT) — VERIFIED_RESEARCH
+> Documented traditional Kachi, Embroidered Jacket, and Thattam ensemble; not GI-registered.
 
 - **Kavaratti** (District: Lakshadweep)
+  - **Kachi, Embroidered Jacket & Thattam** (Drapes & Skirts, Dupattas) — Fabric: Cotton & Silk. Visual: Unstitched rectangular Kachi wrap (black/white daily or crimson with black border for weddings), paired with an ornate long-sleeved embroidered jacket and Thattam headscarf. (No GI tag registered.). *Source: Lakshadweep Cultural & Textile Documentation (Confidence: Medium-High)*

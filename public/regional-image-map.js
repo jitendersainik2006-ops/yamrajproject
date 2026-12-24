@@ -12,5 +12,18 @@ export const regionalImageMap = {
   "regional-0010": "/assets/regional/rajasthan/kota-doria/regional-0010.jpg",
   "regional-0012": "/assets/regional/rajasthan/kota-doria/regional-0012.jpg",
   "regional-0013": "/assets/regional/rajasthan/kota-doria/regional-0013.jpg",
-  "regional-0015": "/assets/regional/rajasthan/kota-doria/regional-0015.jpg"
+  "regional-0015": "/assets/regional/rajasthan/kota-doria/regional-0015.jpg",
+  "regional-0025": "/assets/regional/rajasthan/kota-doria/regional-0025.jpg",
+  "regional-0038": "/assets/regional/rajasthan/kota-doria/regional-0038.jpg",
+  "regional-0039": "/assets/regional/rajasthan/kota-doria/regional-0039.jpg",
+  "regional-0040": "/assets/regional/rajasthan/kota-doria/regional-0040.jpg",
+  "regional-0041": "/assets/regional/rajasthan/kota-doria/regional-0041.jpg",
+  "regional-0042": "/assets/regional/rajasthan/kota-doria/regional-0042.jpg",
+  "regional-0044": "/assets/regional/rajasthan/kota-doria/regional-0044.jpg",
+  "regional-0051": "/assets/regional/rajasthan/kota-doria/regional-0051.jpg",
+  "regional-0052": "/assets/regional/rajasthan/kota-doria/regional-0052.jpg",
+  "regional-0068": "/assets/regional/rajasthan/bandhani/regional-0068.jpg",
+  "regional-0071": "/assets/regional/rajasthan/bandhani/regional-0071.jpg",
+  "regional-0075": "/assets/regional/rajasthan/bandhani/regional-0075.jpg",
+  "regional-0109": "/assets/regional/rajasthan/leheriya/regional-0109.jpg"
 };

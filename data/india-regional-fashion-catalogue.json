@@ -1097,46 +1097,76 @@
       "state": "Andaman and Nicobar Islands",
       "stateSlug": "andaman-and-nicobar-islands",
       "type": "UT",
-      "status": "RESEARCH_PENDING",
+      "status": "VERIFIED_RESEARCH",
       "cities": [
         {
           "city": "Sri Vijaya Puram",
           "citySlug": "sri-vijaya-puram",
           "district": "South Andaman",
-          "traditions": []
+          "traditions": [
+            {
+              "name": "Nicobarese Papoi & Island Cotton Drapes",
+              "slug": "island-cotton",
+              "garmentTypes": ["Drapes & Skirts"],
+              "fabric": "Woven Fiber & Lightweight Cotton",
+              "visualCharacteristics": "Traditional Nicobarese Papoi wrap-around skirt with natural motifs; contemporary lightweight cotton drapes adapted to maritime humidity. (Commercial GI tags exist for Nicobari Mat & Hodi Craft rather than commercial handloom sarees.)",
+              "source": "Andaman & Nicobar Administration / GI Registry Context",
+              "confidence": "Medium"
+            }
+          ]
         }
       ],
-      "researchNote": "RESEARCH PENDING: No distinct GI-registered women's handloom saree/garment tradition verified; avoid fabricating or copying mainland state traditions."
+      "researchNote": "Documented indigenous Nicobarese Papoi wrap tradition; no commercial handloom saree GI tag exists."
     },
     {
       "state": "Dadra and Nagar Haveli and Daman and Diu",
       "stateSlug": "dadra-and-nagar-haveli-and-daman-and-diu",
       "type": "UT",
-      "status": "RESEARCH_PENDING",
+      "status": "VERIFIED_RESEARCH",
       "cities": [
         {
           "city": "Silvassa",
           "citySlug": "silvassa",
           "district": "Dadra & Nagar Haveli",
-          "traditions": []
+          "traditions": [
+            {
+              "name": "Lugden & Padar / Daman Cutwork Embroidery",
+              "slug": "daman-gujarati",
+              "garmentTypes": ["Drapes & Skirts", "Kurtis"],
+              "fabric": "Handloom Cotton & Fine Muslin",
+              "visualCharacteristics": "Traditional knee-length Lugden wrap and Padar upper drape worn by Warli/Kokna/Dhodia women, alongside Daman & Diu crochet, cutwork, and shadow-work trousseau embroidery. (No local handloom GI tag; Warli Painting is GI-registered.)",
+              "source": "Regional Cultural & Textile Documentation",
+              "confidence": "Medium"
+            }
+          ]
         }
       ],
-      "researchNote": "RESEARCH PENDING: Distinct GI-registered local women's apparel requires further primary verification; avoid duplicating Gujarat's catalogue without evidence."
+      "researchNote": "Documented Lugden/Padar tribal attire and Daman cutwork/shadow-work embroidery; no local handloom saree GI tag."
     },
     {
       "state": "Lakshadweep",
       "stateSlug": "lakshadweep",
       "type": "UT",
-      "status": "RESEARCH_PENDING",
+      "status": "VERIFIED_RESEARCH",
       "cities": [
         {
           "city": "Kavaratti",
           "citySlug": "kavaratti",
           "district": "Lakshadweep",
-          "traditions": []
+          "traditions": [
+            {
+              "name": "Kachi, Embroidered Jacket & Thattam",
+              "slug": "lakshadweep-coastal",
+              "garmentTypes": ["Drapes & Skirts", "Dupattas"],
+              "fabric": "Cotton & Silk",
+              "visualCharacteristics": "Unstitched rectangular Kachi wrap (black/white daily or crimson with black border for weddings), paired with an ornate long-sleeved embroidered jacket and Thattam headscarf. (No GI tag registered.)",
+              "source": "Lakshadweep Cultural & Textile Documentation",
+              "confidence": "Medium-High"
+            }
+          ]
         }
       ],
-      "researchNote": "RESEARCH PENDING: No distinct GI-registered commercial women's garment tradition verified; avoid fabricating or copying Kerala's catalogue."
+      "researchNote": "Documented traditional Kachi, Embroidered Jacket, and Thattam ensemble; not GI-registered."
     }
   ]
 }

@@ -540,7 +540,10 @@ const researchedExtraSKUs = [
   ['Ladakh','ladakh','Leh','leh','Leh','Ladakhi Goncha & Bok','ladakhi-goncha','Nambu wool & brocade','Festive',4499,'Dresses & Kurtis','Ladakhi Goncha Robe','Brocade Collar','Belted Fit'],
   ['Delhi (NCT)','delhi','New Delhi','new-delhi','Central Delhi','Shahjahanabad Zardozi & Anarkali','delhi-anarkali','Silk & georgette','Wedding',5999,'Anarkali','Old Delhi Zardozi Anarkali','Mughal Arch','Floor-Length'],
   ['Chandigarh','chandigarh','Chandigarh','chandigarh','Chandigarh','Punjabi Phulkari & Patiala Heritage','chandigarh-phulkari','Cotton & chiffon','Festive',2899,'Patiala Suits','Modern Pleated Patiala Suit','Bagh Floral','Tailored Kameez'],
-  ['Puducherry','puducherry','Puducherry','puducherry','Puducherry','Coromandel Handloom Cotton Sarees','puducherry-coromandel','Fine handloom cotton','Everyday',2299,'Sarees','Coromandel Pastel Cotton Saree','Subtle Temple','Standard 5.5m Drape']
+  ['Puducherry','puducherry','Puducherry','puducherry','Puducherry','Coromandel Handloom Cotton Sarees','puducherry-coromandel','Fine handloom cotton','Everyday',2299,'Sarees','Coromandel Pastel Cotton Saree','Subtle Temple','Standard 5.5m Drape'],
+  ['Andaman and Nicobar Islands','andaman-and-nicobar-islands','Sri Vijaya Puram','sri-vijaya-puram','South Andaman','Nicobarese Papoi & Island Cotton Drapes','island-cotton','Woven fiber & lightweight cotton','Everyday',2499,'Drapes & Skirts','Nicobarese Papoi Wrap Skirt','Natural Motif','Wrap Fit'],
+  ['Dadra and Nagar Haveli and Daman and Diu','dadra-and-nagar-haveli-and-daman-and-diu','Silvassa','silvassa','Dadra & Nagar Haveli','Lugden & Padar / Daman Cutwork Embroidery','daman-gujarati','Handloom cotton & fine muslin','Festive',2799,'Drapes & Skirts','Lugden & Padar Traditional Wrap','Daman Cutwork','Traditional Drape'],
+  ['Lakshadweep','lakshadweep','Kavaratti','kavaratti','Lakshadweep','Kachi, Embroidered Jacket & Thattam','lakshadweep-coastal','Cotton & silk','Festive',2999,'Drapes & Skirts','Kachi Wrap & Embroidered Jacket','Coastal Border','Traditional Drape']
 ];
 
 for (const [state, stateSlug, city, citySlug, district, colName, colSlug, fabric, occasion, basePrice, clothingType, subcategory, design, fitting] of researchedExtraSKUs) {

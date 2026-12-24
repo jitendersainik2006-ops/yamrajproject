@@ -69,14 +69,14 @@ const extraStates = [
   ], matchFilter: p => /suit|kurti|dupatta/i.test(p.clothingType) },
   // 8 Union Territories
   { state: 'Andaman and Nicobar Islands', stateSlug: 'andaman-and-nicobar-islands', type: 'UT', collections: [
-    { name: 'Island Breeze Cotton Edit', slug: 'island-cotton', types: [{ clothingType: 'Kurtis & Sarees', subcategories: ['Handloom Mulmul Kurti', 'Lightweight Cotton Saree'], designs: ['Coastal Block', 'Minimal Border'], fittings: ['Relaxed Fit', 'Standard Drape'] }] }
-  ], matchFilter: p => /kurti|saree/i.test(p.clothingType) },
+    { name: 'Nicobarese Papoi & Island Cotton Drapes', slug: 'island-cotton', types: [{ clothingType: 'Drapes & Skirts', subcategories: ['Nicobarese Papoi Wrap Skirt'], designs: ['Natural Motif'], fittings: ['Wrap Fit'] }] }
+  ], matchFilter: p => /drape|skirt/i.test(p.clothingType) },
   { state: 'Chandigarh', stateSlug: 'chandigarh', type: 'UT', collections: [
     { name: 'Patiala & Phulkari Heritage', slug: 'chandigarh-phulkari', types: [{ clothingType: 'Patiala Suits', subcategories: ['Modern Pleated Patiala Suit', 'Phulkari Dupatta Suit'], designs: ['Bagh Floral', 'Gota Trim'], fittings: ['Tailored Kameez', 'Full Pleat'] }] }
   ], matchFilter: p => /patiala|punjabi|phulkari|suit/i.test(`${p.regionalCollection} ${p.clothingType}`) },
   { state: 'Dadra and Nagar Haveli and Daman and Diu', stateSlug: 'dadra-and-nagar-haveli-and-daman-and-diu', type: 'UT', collections: [
-    { name: 'Coastal Gujarati & Daman Edit', slug: 'daman-gujarati', types: [{ clothingType: 'Sarees & Chaniya Choli', subcategories: ['Bandhani Coastal Saree', 'Festive Chaniya Choli'], designs: ['Ekdali Dot', 'Mirror Border'], fittings: ['Standard Drape', 'Flared Fit'] }] }
-  ], matchFilter: p => /bandhani|ghagra|saree/i.test(`${p.regionalCollection} ${p.clothingType}`) },
+    { name: 'Lugden & Padar / Daman Cutwork Embroidery', slug: 'daman-gujarati', types: [{ clothingType: 'Drapes & Skirts', subcategories: ['Lugden & Padar Traditional Wrap'], designs: ['Daman Cutwork'], fittings: ['Traditional Drape'] }] }
+  ], matchFilter: p => /drape|skirt/i.test(p.clothingType) },
   { state: 'Delhi (NCT)', stateSlug: 'delhi', type: 'UT', collections: [
     { name: 'Shahjahanabad Zardozi & Anarkali', slug: 'delhi-anarkali', types: [{ clothingType: 'Anarkali & Lehenga', subcategories: ['Old Delhi Zardozi Anarkali', 'Bridal Velvet Lehenga'], designs: ['Mughal Arch', 'Dabka Floral'], fittings: ['Floor-Length', 'Fitted Bodice'] }] }
   ], matchFilter: p => /anarkali|lehenga/i.test(p.clothingType) },
@@ -87,8 +87,8 @@ const extraStates = [
     { name: 'Ladakhi Goncha Inspired Edit', slug: 'ladakhi-goncha', types: [{ clothingType: 'Kurtis & Wraps', subcategories: ['High-Collar Festive Tunic', 'Sash-Belted Wool Blend Set'], designs: ['Tibetan Cloud Trim', 'Brocade Yoke'], fittings: ['Belted Fit', 'Layered Fit'] }] }
   ], matchFilter: p => /kurti|suit/i.test(p.clothingType) },
   { state: 'Lakshadweep', stateSlug: 'lakshadweep', type: 'UT', collections: [
-    { name: 'Coastal Mulmul & Kasavu Edit', slug: 'lakshadweep-coastal', types: [{ clothingType: 'Sarees & Kurtis', subcategories: ['Airy Cotton Mulmul Kurti', 'Gold-Border Coastal Saree'], designs: ['Minimal Zari', 'Breathable Weave'], fittings: ['Relaxed Fit', 'Standard Drape'] }] }
-  ], matchFilter: p => /kurti|saree/i.test(p.clothingType) },
+    { name: 'Kachi, Embroidered Jacket & Thattam', slug: 'lakshadweep-coastal', types: [{ clothingType: 'Drapes & Skirts', subcategories: ['Kachi Wrap & Embroidered Jacket'], designs: ['Coastal Border'], fittings: ['Traditional Drape'] }] }
+  ], matchFilter: p => /drape|skirt/i.test(p.clothingType) },
   { state: 'Puducherry', stateSlug: 'puducherry', type: 'UT', collections: [
     { name: 'Coromandel Handloom & Pastel Sarees', slug: 'puducherry-coromandel', types: [{ clothingType: 'Sarees', subcategories: ['Pastel Kora Cotton Saree', 'Chettinad Inspired Saree'], designs: ['Subtle Temple Border', 'Woven Check'], fittings: ['Standard 5.5m Drape'] }] }
   ], matchFilter: p => p.clothingType === 'Sarees' }
